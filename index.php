@@ -20,7 +20,7 @@ if (! defined('ABSPATH')) {
 }
 
 if ( function_exists( 'ig_fs' ) ) {
-    ig_fs()->set_basename( true, __FILE__ );
+    ig_fs()->set_basename( false, __FILE__ );
 } else {
 	// Constant
     define('BIGB_PLUGIN_VERSION', (
@@ -132,8 +132,6 @@ if ( function_exists( 'ig_fs' ) ) {
 
 	new BIGBImageGallery();
 
-}
-
 require_once BIGB_DIR_PATH . '/includes/PostType.php';
 require_once BIGB_DIR_PATH . '/includes/BlockEditor.php';
 require_once BIGB_DIR_PATH . '/includes/admin/SubMenu.php';
@@ -151,3 +149,5 @@ require_once BIGB_DIR_PATH . '/includes/review-notice.php';
 
 // BFCM promotional banner and action link.
 require_once BIGB_DIR_PATH . '/includes/bfcm-notice.php';
+
+} // Everything above uses BIGB_DIR_PATH, so it stays inside the else: when Pro is loaded, the constant points at Pro.
