@@ -53,6 +53,13 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
       {
+        version: "2.4.4 - Unreleased",
+        list: [
+          "Fix: The Black Friday offer link no longer shows on the Pro plugin's row on the Plugins screen. Pro owners already paid.",
+        ],
+        type: "fix",
+      },
+      {
         version: "2.4.3 - 17 Nov 26",
         list: [
           "Improvement: Optimized gallery image loading with responsive image attributes (srcset and sizes) for faster page rendering.",
