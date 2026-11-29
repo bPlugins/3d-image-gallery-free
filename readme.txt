@@ -256,6 +256,9 @@ As the external service functionality is handled by bpl-tools as a third-party l
 
 == Changelog ==
 
+= 2.4.4 - Unreleased =
+* Fix: The Black Friday offer link no longer shows on the Pro plugin's row on the Plugins screen. Pro owners already paid.
+
 = 2.4.3 - 17 November 2026 =
 * Improvement: Optimized gallery image loading with responsive image attributes (srcset and sizes) for faster page rendering.
 * Tweak: Enhanced block attribute migration and backward compatibility across gallery styles.
