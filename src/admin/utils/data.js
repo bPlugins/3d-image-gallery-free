@@ -53,9 +53,9 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
       {
-        version: "2.4.4 - Unreleased",
+        version: "2.4.4 - 30 Nov 26",
         list: [
-          "Fix: Links added by the free plugin no longer appear on the Pro plugin's row on the Plugins screen.",
+          "Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.",
         ],
         type: "fix",
       },
