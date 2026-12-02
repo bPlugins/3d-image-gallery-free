@@ -137,6 +137,7 @@ if ( function_exists( 'ig_fs' ) ) {
 
 require_once BIGB_DIR_PATH . '/includes/PostType.php';
 require_once __DIR__ . '/includes/plugin-links.php';
+require_once __DIR__ . '/includes/block-category.php';
 require_once BIGB_DIR_PATH . '/includes/BlockEditor.php';
 require_once BIGB_DIR_PATH . '/includes/admin/SubMenu.php';
 require_once BIGB_DIR_PATH . '/includes/admin/Pricing.php';
