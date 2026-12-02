@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { imageGalleryIcon, mediaHighlightsIcon } from "../../utils/icons";
 import welcomeBanner from "../assets/welcomeBanner";
 
@@ -52,6 +53,13 @@ export const dashboardInfo = (info) => {
       public_key: "pk_b2e7f3ea20771578177abd884c97d",
     },
     changelogs: [
+      {
+        version: "2.4.5 - 2 Dec 26",
+        type: "update",
+        list: [
+          "Tweak: Added an offers page to the plugin menu.",
+        ],
+      },
       {
         version: "2.4.4 - 30 Nov 26",
         list: [
@@ -406,4 +414,64 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BIGBDeal).
+export const dealPageInfo = (info) => {
+  const {
+    version,
+    endTime = 0,
+    discount = 0,
+    upTo = 0,
+    coupon = "",
+    dashboardUrl = "",
+  } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+  return {
+    name: "Image Gallery Block",
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __("Black Friday · Cyber Monday", "image-gallery"),
+      licenses: [1, 3, null],
+      featured: 3,
+      hero: {
+        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock 7 premium gallery layouts, sortable images, overlay and card controls and more.", "image-gallery"),
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: "lifetime",
+        items: [
+          { title: __("7 Premium Gallery Layout Styles", "image-gallery"), description: __("Masonry, 3D, hexagonal and more layouts for your photos", "image-gallery") },
+          { title: __("Sortable Image Management", "image-gallery"), description: __("Drag your images into the order you want", "image-gallery") },
+          { title: __("Title, Overlay & Padding Control", "image-gallery"), description: __("Style the caption and overlay on every image", "image-gallery") },
+          { title: __("Image Radius, Shadow & Gaps", "image-gallery"), description: __("Round the corners and set shadows and spacing", "image-gallery") },
+          { title: __("Card Size & Alignment Settings", "image-gallery"), description: __("Choose the size and alignment of each card", "image-gallery") },
+          { title: __("Container & Slider Styling Options", "image-gallery"), description: __("Style the gallery container and its slider", "image-gallery") },
+        ],
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: "https://bplugins.com/support/",
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __("Sale ends %s. Prices are in USD.", "image-gallery"),
+        endDate,
+      ),
+    },
+  };
 };
