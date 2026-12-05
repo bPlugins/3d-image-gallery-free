@@ -76,7 +76,8 @@ class igbSubMenu {
     function adminEnqueueScripts($hook)
     {
         if (false !== strpos($hook, igbPostType::POST_TYPE . '_page_3d-image-gallery-dashboard')) {
-            wp_enqueue_style('ig-admin-style', BIGB_DIR_URL . 'build/admin/dashboard.css', false, BIGB_PLUGIN_VERSION);
+            wp_register_style('ig-admin-fonts', BIGB_DIR_URL . 'assets/admin-fonts.css', [], BIGB_PLUGIN_VERSION);
+            wp_enqueue_style('ig-admin-style', BIGB_DIR_URL . 'build/admin/dashboard.css', ['ig-admin-fonts'], BIGB_PLUGIN_VERSION);
             wp_enqueue_script('ig-admin-script', BIGB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n"], BIGB_PLUGIN_VERSION, true);
             wp_set_script_translations('ig-admin-script', 'image-gallery', BIGB_DIR_PATH . 'languages');
 
