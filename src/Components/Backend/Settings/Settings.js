@@ -17,7 +17,7 @@ import { switchStyle } from "../../../utils/styleSwitch";
 import General from "./General/General";
 import Style from "./Style/Style";
 import BPlBlockPreview from "../Panel/BplBlockPreview/BplBlockPreview";
-import { AdvertiseCard } from "../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
 
 const Settings = ({
   attributes,

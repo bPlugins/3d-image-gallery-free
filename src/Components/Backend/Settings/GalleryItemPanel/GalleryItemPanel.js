@@ -23,7 +23,7 @@ import { useState, useRef } from "react";
 import { metaToItemFields } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
 import { format } from "date-fns";
-import { BControlPro } from "../../../../../../bpl-tools/ProControls";
+import BControlPro from "../../../../../../bpl-tools/ProControls/BControlPro/BControlPro";
 
 const GalleryPanel = ({
   styleSl,
