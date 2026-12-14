@@ -17,8 +17,6 @@ Responsive image gallery block for Gutenberg – photo galleries with grid & Pol
 
 [**Image Gallery Block**](https://bplugins.com/products/3d-image-gallery/) | [**Pricing**](https://bplugins.com/products/3d-image-gallery/pricing/) | [**Support**](https://bplugins.com/support/) | [**Live Demo**](https://bblockswp.com/demo/image-gallery-default/)
 
-🔥 **NEW IN PRO: Media Highlights Story Albums** — Create Facebook-style story albums that group your photos and videos into swipeable, autoplay stories with a stunning full-screen viewer!
-
 ### Why Image Gallery Block?
 
 **Image Gallery Block** is a lightweight Gutenberg gallery plugin that lets you create responsive image galleries, photo galleries, Polaroid galleries, portfolio galleries, and lightbox galleries directly inside the WordPress block editor. Display images in elegant grids, stylish cards, or Polaroid-style layouts, organize photos into albums, and open every image in a clean lightbox popup.
