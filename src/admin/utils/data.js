@@ -31,9 +31,8 @@ export const dashboardInfo = (info) => {
     licenseActiveNonce,
     uninstallNonce,
     deleteDataOnUninstall,
-    displayOurPlugins: true,
+    displayOurPlugins: false,
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
       // The Welcome hero's artwork. Vector and bundled -- see the module
       // for why it is a string rather than an imported .svg.
