@@ -13,19 +13,19 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$igb_is_delete_data = get_option( 'igb_delete_data_on_uninstall', false );
+$bigb_is_delete_data = get_option( 'igb_delete_data_on_uninstall', false );
 
-if ( ! $igb_is_delete_data ) {
+if ( ! $bigb_is_delete_data ) {
 	return;
 }
 
 // Delete plugin options.
-$igb_options_to_delete = array(
+$bigb_options_to_delete = array(
 	'igb_delete_data_on_uninstall',
 	'igb_google_fonts',
 	'bigb_review_state',
 );
 
-foreach ( $igb_options_to_delete as $igb_option ) {
-	delete_option( $igb_option );
+foreach ( $bigb_options_to_delete as $bigb_option ) {
+	delete_option( $bigb_option );
 }
