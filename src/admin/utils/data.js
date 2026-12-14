@@ -259,7 +259,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 3,
             title: "Copy the Shortcode",
-            body: "Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[image_gallery id=123]</code>).",
+            body: "Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>).",
             link: {
               url: `${adminUrl}edit.php?post_type=image-gallery`,
               label: "All Galleries",
@@ -298,7 +298,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 4,
             title: "Paste Shortcode",
-            body: "Paste your gallery shortcode (e.g. <code>[image_gallery id=123]</code>) into the widget input field and save your changes.",
+            body: "Paste your gallery shortcode (e.g. <code>[bigb_image_gallery id=123]</code>) into the widget input field and save your changes.",
           },
         ],
       },
@@ -318,7 +318,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Copy PHP Function",
-            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[image_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[bigb_image_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
           },
           {
             num: 3,
