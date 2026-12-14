@@ -97,7 +97,6 @@ export const dashboardInfo = (info) => {
       {
         version: "2.4.0 - 20 Sep 26",
         list: [
-          "New (Pro): Media Highlights — Facebook-style story albums for photos & videos with a full-screen autoplay story viewer. Available in the Pro version.",
           "New: Reusable galleries — an Image Gallery post type with a [image_gallery id=123] shortcode you can place anywhere.",
           "New: The gallery screen keeps the block editor even when Gutenberg is disabled sitewide.",
           "New: Four ready-made sections in the inserter — Photo album grid, Polaroid photo wall, Portfolio showcase, Product lookbook.",
