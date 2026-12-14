@@ -30,7 +30,7 @@ Need more? Pro unlocks advanced layouts including Masonry, Dynamic Motion, 3D Pa
 ### Free Features – Everything You Need to Get Started
 
 - **Responsive Image Gallery Block:** Clean grid layouts that automatically adapt to desktop, tablet, and mobile screens.
-- **Reusable Galleries (Shortcode):** Build a gallery once and place it anywhere—widgets, page-builder rows, or theme templates—using a simple shortcode `[image_gallery id="123"]`.
+- **Reusable Galleries (Shortcode):** Build a gallery once and place it anywhere—widgets, page-builder rows, or theme templates—using a simple shortcode `[bigb_image_gallery id="123"]`.
 - **Ready-Made Sections:** Get started instantly with four beautiful block patterns: Photo album grid, Polaroid photo wall, Portfolio showcase, and Product lookbook.
 - **Easy Gallery Creation:** Build photo galleries and photo albums directly inside the Gutenberg editor.
 - **Grid & Polaroid Layouts:** Choose from Classic Grid and Polaroid styles.
@@ -129,7 +129,7 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 
 1. Go to **Image Gallery → Add New** in your admin menu.
 2. Build the gallery and click **Publish**.
-3. Go to **Image Gallery → All Image Gallery** and click the shortcode in the **Shortcode** column to copy it, e.g. `[image_gallery id=123]`.
+3. Go to **Image Gallery → All Image Gallery** and click the shortcode in the **Shortcode** column to copy it, e.g. `[bigb_image_gallery id=123]`.
 4. Paste it into any post, page, widget, page-builder row or theme template.
 
 Edit the gallery once and every place you pasted it updates.
@@ -174,7 +174,7 @@ Yes. You can add and edit titles and subtitles for each image, customize their t
 
 = Can I use a shortcode instead of the block? =
 
-Yes. Go to **Image Gallery → Add New**, build your gallery, publish it, then copy the shortcode from the **Shortcode** column of the gallery list — it looks like `[image_gallery id=123]`.
+Yes. Go to **Image Gallery → Add New**, build your gallery, publish it, then copy the shortcode from the **Shortcode** column of the gallery list — it looks like `[bigb_image_gallery id=123]`.
 
 This is the way to reuse one gallery in several places, or to put a gallery somewhere the block editor cannot reach: a widget, a page-builder row, or a theme template. The gallery is edited in one place and every copy of the shortcode follows it.
 

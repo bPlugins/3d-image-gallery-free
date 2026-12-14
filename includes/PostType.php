@@ -4,7 +4,7 @@
  *
  * Every other block plugin in this family works this way -- Video Gallery,
  * Video Player, Text Typing -- so the shape here is deliberately theirs: one
- * gallery per post, a `[image_gallery id="12"]` shortcode, and a Shortcode
+ * gallery per post, a `[bigb_image_gallery id="12"]` shortcode, and a Shortcode
  * column in the list table you can click to copy.
  *
  * This does not replace putting the block straight into a page, and galleries
@@ -41,6 +41,8 @@ class igbPostType {
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'registerPostType' ] );
+		add_shortcode( 'bigb_image_gallery', [ $this, 'shortcode' ] );
+		// Old tag, kept so existing pages keep working.
 		add_shortcode( 'image_gallery', [ $this, 'shortcode' ] );
 
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', [ $this, 'manageColumns' ] );
@@ -91,13 +93,13 @@ class igbPostType {
 	}
 
 	/**
-	 * `[image_gallery id="12"]`
+	 * `[bigb_image_gallery id="12"]`
 	 *
 	 * @param array $atts Shortcode attributes.
 	 * @return string
 	 */
 	public function shortcode( $atts ) {
-		$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'image_gallery' );
+		$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'bigb_image_gallery' );
 
 		$post_id = absint( $atts['id'] );
 
@@ -199,7 +201,7 @@ class igbPostType {
 				<span class="tooltip">%3$s</span>
 			</div>',
 			esc_attr( $post_id ),
-			esc_attr( sprintf( '[image_gallery id=%d]', $post_id ) ),
+			esc_attr( sprintf( '[bigb_image_gallery id=%d]', $post_id ) ),
 			esc_html__( 'Copy To Clipboard', 'image-gallery' )
 		);
 	}

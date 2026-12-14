@@ -98,7 +98,7 @@ const Edit = (props) => {
         {...useBlockProps({ className: "" })}
         id={`bigbImageGallery-${clientId}`}>
         {isGalleryPostType && (
-          <FrontShortCode shortCode={`[image_gallery id=${currentPostId}]`} />
+          <FrontShortCode shortCode={`[bigb_image_gallery id=${currentPostId}]`} />
         )}
 
         <Style
