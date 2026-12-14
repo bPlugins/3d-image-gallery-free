@@ -1,4 +1,4 @@
-=== Image Gallery Block – Showcase Photos in Stunning Responsive Grids ===
+=== Image Gallery Block ===
 Contributors: bplugins, himur98, abuhayat, freemius
 Tags: gallery, image gallery, photo gallery, masonry gallery, lightbox
 Tested up to: 7.2
