@@ -1,7 +1,7 @@
 === Image Gallery Block – Showcase Photos in Stunning Responsive Grids ===
 Contributors: bplugins, himur98, abuhayat, freemius
 Tags: gallery, image gallery, photo gallery, masonry gallery, lightbox
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.4.5
 Requires PHP: 7.4
 Requires at least: 6.5
