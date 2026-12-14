@@ -1,29 +1,28 @@
 import {
   __experimentalInputControl as InputControl,
   TextareaControl,
-  __experimentalNumberControl as NumberControl,
-  PanelRow,
-  __experimentalUnitControl as UnitControl,
   TextControl,
   ToggleControl,
   SelectControl,
-  RangeControl,
   CheckboxControl,
 } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import { produce } from "immer";
 import {
-  Device,
   InlineMediaUpload,
   Label,
 } from "../../../../../../bpl-tools/Components";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
 import { useState, useRef } from "react";
 import { metaToItemFields } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
 import { format } from "date-fns";
-import BControlPro from "../../../../../../bpl-tools/ProControls/BControlPro/BControlPro";
+
+// Native date input value helpers (yyyy-MM-dd).
+const isoDay = (d) => format(d, "yyyy-MM-dd");
+const parseDay = (v) => {
+  const d = new Date(`${v}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
 
 const GalleryPanel = ({
   styleSl,
@@ -37,11 +36,6 @@ const GalleryPanel = ({
 }) => {
   const items = attributes[arrKey] || [];
   const item = items[index] || {};
-
-  const isFreeStyle = ["styleDefault", "styleOne"].includes(styleSl);
-  const InlineMediaComponent = isFreeStyle ? InlineMediaUpload : BControlPro;
-  const InputControlComponent = isFreeStyle ? InputControl : BControlPro;
-  const TextareaControlComponent = isFreeStyle ? TextareaControl : BControlPro;
 
   const [startDate, setStartDate] = useState(() => {
     const existingDate = new Date(item?.date);
@@ -116,96 +110,25 @@ const GalleryPanel = ({
 
 
 
-  const updateImagePos = (index, newX, newY) => {
-    const updatedImages = items.map((img, i) =>
-      i === index ? { ...img, pos: `${newX}% ${newY}%` } : img
-    );
-    setAttributes({ images: updatedImages });
-  };
-
-  const [x = "50%", y = "50%"] = (items[index]?.pos || "50% 50%").split(" ");
-
   return (
     <div>
-      <InlineMediaComponent
+      <InlineMediaUpload
         label={__("Image", "image-gallery")}
         value={items[index]?.url}
         onChange={changeImageUrl}
         type="image"
         size="full"
-        Component={InlineMediaUpload}
-        {...premiumProps}
       />
 
       <div style={{ marginTop: "20px" }}></div>
 
-      {styleSl === "styleFour" && (
+      {styleSl === "styleOne" && (
         <>
-          <BControlPro
-            label={__("Background", "image-gallery")}
-            value={item?.background || ""}
-            onChange={(image) => updateGalleryItems("background", image)}
-            type="image"
-            size="full"
-            Component={InlineMediaUpload}
-            {...premiumProps}
-          />
-        </>
-      )}
-
-      <div style={{ marginTop: "20px" }}></div>
-
-      {(styleSl === "styleOne" ||
-        styleSl === "styleTwo" ||
-        styleSl === "styleThree" ||
-        styleSl === "styleFour" ||
-        styleSl === "styleFive") && (
-        <>
-          <InputControlComponent
+          <InputControl
             type="text"
             label={__("Title", "image-gallery")}
             value={items[index]?.title}
             onChange={(title) => updateGalleryItems("title", title)}
-            Component={InputControl}
-            {...premiumProps}
-          />
-        </>
-      )}
-
-      <div style={{ marginTop: "20px" }}></div>
-
-      {styleSl === "styleSix" && (
-        <>
-          <BControlPro
-            label={__("Horizontal Position", "image-gallery")}
-            min={0}
-            max={100}
-            value={parseInt(x)}
-            onChange={(newX) => updateImagePos(index, newX, parseInt(y))}
-            Component={RangeControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <BControlPro
-            label={__("Vertical Position", "image-gallery")}
-            min={0}
-            max={100}
-            value={parseInt(y)}
-            onChange={(newY) => updateImagePos(index, parseInt(x), newY)}
-            Component={RangeControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <BControlPro
-            label={__("Image Link", "image-gallery")}
-            value={items[index]?.link || ""}
-            onChange={(val) => updateGalleryItems("link", val)}
-            Component={TextControl}
-            {...premiumProps}
           />
         </>
       )}
@@ -229,11 +152,9 @@ const GalleryPanel = ({
       />
       <div style={{ marginTop: "20px" }}></div>
 
-      {(styleSl === "styleOne" ||
-        styleSl === "styleTwo" ||
-        styleSl === "styleThree") && (
+      {styleSl === "styleOne" && (
         <>
-          <TextareaControlComponent
+          <TextareaControl
             type="text"
             label={__("Subtitle", "image-gallery")}
             value={items[index]?.description}
@@ -242,8 +163,6 @@ const GalleryPanel = ({
             }
             cols={10}
             rows={2}
-            Component={TextareaControl}
-            {...premiumProps}
           />
           <div style={{ marginTop: "20px" }}></div>
           <TextControl
@@ -251,36 +170,6 @@ const GalleryPanel = ({
             value={items[index]?.link || ""}
             onChange={(link) => updateGalleryItems("link", link)}
             help={__("If provided, clicking this item will open the link.", "image-gallery")}
-          />
-        </>
-      )}
-
-      <div style={{ marginTop: "20px" }}></div>
-
-      {styleSl === "styleTwo" && (
-        <>
-          <PanelRow>
-            <Label className="">{__("Image Width", "image-gallery")}</Label>
-            <Device />
-          </PanelRow>
-          <BControlPro
-            value={items[index]?.width?.[device]}
-            onChange={(width) => updateGalleryItems("width", width, device)}
-            Component={NumberControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <PanelRow>
-            <Label className="">{__("Image Height", "image-gallery")}</Label>
-            <Device />
-          </PanelRow>
-          <BControlPro
-            value={items[index]?.height?.[device]}
-            onChange={(height) => updateGalleryItems("height", height, device)}
-            Component={NumberControl}
-            {...premiumProps}
           />
         </>
       )}
@@ -303,10 +192,13 @@ const GalleryPanel = ({
               <div style={{ marginTop: "10px" }}>
                 <Label className="mb5">{__("Item Date:", "image-gallery")}</Label>
                 <div style={{ width: "100%", marginTop: "4px" }}>
-                  <DatePicker
+                  <input
+                    type="date"
                     className="ig-datepicker-input"
-                    selected={startDate}
-                    onChange={(date) => {
+                    value={isoDay(startDate)}
+                    onChange={(e) => {
+                      const date = parseDay(e.target.value);
+                      if (!date) return;
                       setStartDate(date);
                       try {
                         updateGalleryItems("date", format(date, dateFormat));
@@ -314,7 +206,6 @@ const GalleryPanel = ({
                         updateGalleryItems("date", date.toISOString());
                       }
                     }}
-                    dateFormat={dateFormat}
                   />
                 </div>
               </div>
@@ -353,73 +244,6 @@ const GalleryPanel = ({
       )}
 
       <div style={{ marginTop: "20px" }}></div>
-
-      {styleSl === "styleFour" && (
-        <>
-          <BControlPro
-            label={__("Image Top", "image-gallery")}
-            value={item?.top || ""}
-            onChange={(top) => updateGalleryItems("top", top)}
-            isUnitSelectTabbable={true}
-            allowEmpty={true}
-            step={1}
-            Component={UnitControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <BControlPro
-            label={__("Image Left", "image-gallery")}
-            value={item?.left || ""}
-            onChange={(left) => updateGalleryItems("left", left)}
-            isUnitSelectTabbable={true}
-            allowEmpty={true}
-            step={1}
-            Component={UnitControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <BControlPro
-            label={__("Image Right", "image-gallery")}
-            value={item?.right || ""}
-            onChange={(right) => updateGalleryItems("right", right)}
-            isUnitSelectTabbable={true}
-            allowEmpty={true}
-            step={1}
-            Component={UnitControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <BControlPro
-            label={__("Image Height", "image-gallery")}
-            value={item?.height || ""}
-            onChange={(height) => updateGalleryItems("height", height)}
-            isUnitSelectTabbable={true}
-            allowEmpty={true}
-            step={1}
-            Component={UnitControl}
-            {...premiumProps}
-          />
-
-          <div style={{ marginTop: "20px" }}></div>
-
-          <BControlPro
-            label={__("Image Width", "image-gallery")}
-            value={item?.width || ""}
-            onChange={(width) => updateGalleryItems("width", width)}
-            isUnitSelectTabbable={true}
-            allowEmpty={true}
-            step={1}
-            Component={UnitControl}
-            {...premiumProps}
-          />
-        </>
-      )}
     </div>
   );
 };

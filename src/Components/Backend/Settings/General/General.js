@@ -19,8 +19,6 @@ import {
 } from "@wordpress/components";
 import { produce } from "immer";
 import { format } from "date-fns";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
 
 // Settings Components
 import {
@@ -470,10 +468,13 @@ const General = ({
                     {__("Apply Global Date (Sets date for all images):", "image-gallery")}
                   </Label>
                   <div style={{ width: "100%", marginTop: "6px" }}>
-                    <DatePicker
+                    <input
+                      type="date"
                       className="ig-datepicker-input"
-                      selected={globalDate}
-                      onChange={(date) => {
+                      value={format(globalDate, "yyyy-MM-dd")}
+                      onChange={(e) => {
+                        const date = new Date(`${e.target.value}T00:00:00`);
+                        if (Number.isNaN(date.getTime())) return;
                         setGlobalDate(date);
                         try {
                           const formattedDate = format(
@@ -496,7 +497,6 @@ const General = ({
                           // ignore
                         }
                       }}
-                      dateFormat={imagesData?.globalDateFormat || "MM-dd-yyyy"}
                     />
                   </div>
                 </div>
