@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-if (!function_exists('ig_sanitize_link_attributes')) {
+if (!function_exists('bigb_sanitize_link_attributes')) {
     /**
      * Recursively drops any non-http(s) "link" value from block attributes
      * before they are JSON-encoded into data-attributes.
@@ -25,7 +25,7 @@ if (!function_exists('ig_sanitize_link_attributes')) {
      * @param mixed $value Attributes array, or a nested value while recursing.
      * @return mixed Same shape, with unsafe "link" values removed.
      */
-    function ig_sanitize_link_attributes($value) {
+    function bigb_sanitize_link_attributes($value) {
         if (!is_array($value)) {
             return $value;
         }
@@ -35,7 +35,7 @@ if (!function_exists('ig_sanitize_link_attributes')) {
                 $safe = esc_url_raw($item, ['http', 'https']);
                 $value[$key] = $safe !== '' ? $safe : '';
             } elseif (is_array($item)) {
-                $value[$key] = ig_sanitize_link_attributes($item);
+                $value[$key] = bigb_sanitize_link_attributes($item);
             }
         }
 
@@ -43,13 +43,13 @@ if (!function_exists('ig_sanitize_link_attributes')) {
     }
 }
 
-if (!function_exists('ig_get_default_card_attributes')) {
+if (!function_exists('bigb_get_default_card_attributes')) {
     /**
      * Get default card attributes for styleOne
      * 
      * @return array Default card attributes
      */
-    function ig_get_default_card_attributes() {
+    function bigb_get_default_card_attributes() {
         return [
             'width' => [
                 'desktop' => '18rem',
@@ -70,7 +70,7 @@ if (!function_exists('ig_get_default_card_attributes')) {
     }
 }
 
-if (!function_exists('ig_migrate_style_one_attributes')) {
+if (!function_exists('bigb_migrate_style_one_attributes')) {
     /**
      * Migrate attributes for styleOne blocks
      * Adds missing card attributes with defaults
@@ -78,7 +78,7 @@ if (!function_exists('ig_migrate_style_one_attributes')) {
      * @param array $attributes Block attributes
      * @return array Migrated attributes
      */
-    function ig_migrate_style_one_attributes($attributes) {
+    function bigb_migrate_style_one_attributes($attributes) {
         // Only migrate styleOne blocks
         if (!isset($attributes['styleSl']) || $attributes['styleSl'] !== 'styleOne') {
             return $attributes;
@@ -95,7 +95,7 @@ if (!function_exists('ig_migrate_style_one_attributes')) {
         }
 
         // Get default card attributes
-        $defaults = ig_get_default_card_attributes();
+        $defaults = bigb_get_default_card_attributes();
 
         // Migrate each card attribute
         foreach ($defaults as $key => $value) {
@@ -108,7 +108,7 @@ if (!function_exists('ig_migrate_style_one_attributes')) {
     }
 }
 
-if (!function_exists('ig_get_seo_images')) {
+if (!function_exists('bigb_get_seo_images')) {
     /**
      * Extract a flat, crawlable list of images from block attributes.
      *
@@ -120,7 +120,7 @@ if (!function_exists('ig_get_seo_images')) {
      * @param array $attributes Block attributes.
      * @return array List of ['url' => string, 'title' => string, 'caption' => string].
      */
-    function ig_get_seo_images($attributes) {
+    function bigb_get_seo_images($attributes) {
         $images = array();
 
         if (!is_array($attributes)) {
@@ -187,7 +187,7 @@ if (!function_exists('ig_get_seo_images')) {
     }
 }
 
-if (!function_exists('ig_render_seo_fallback')) {
+if (!function_exists('bigb_render_seo_fallback')) {
     /**
      * Echo a crawlable <noscript> image fallback + schema.org ImageGallery
      * JSON-LD for the given block attributes. Outputs nothing when there are
@@ -196,8 +196,8 @@ if (!function_exists('ig_render_seo_fallback')) {
      * @param array $attributes Block attributes.
      * @return void
      */
-    function ig_render_seo_fallback($attributes) {
-        $images = ig_get_seo_images($attributes);
+    function bigb_render_seo_fallback($attributes) {
+        $images = bigb_get_seo_images($attributes);
 
         if (empty($images)) {
             return;
@@ -251,14 +251,14 @@ if (!function_exists('ig_render_seo_fallback')) {
     }
 }
 
-if (!function_exists('ig_needs_migration')) {
+if (!function_exists('bigb_needs_migration')) {
     /**
      * Check if attributes need migration
      * 
      * @param array $attributes Block attributes
      * @return bool True if migration needed
      */
-    function ig_needs_migration($attributes) {
+    function bigb_needs_migration($attributes) {
         if (!isset($attributes['styleSl']) || $attributes['styleSl'] !== 'styleOne') {
             return false;
         }
@@ -267,7 +267,7 @@ if (!function_exists('ig_needs_migration')) {
             return true;
         }
 
-        $defaults = ig_get_default_card_attributes();
+        $defaults = bigb_get_default_card_attributes();
         foreach (array_keys($defaults) as $key) {
             if (!isset($attributes['styles']['card'][$key])) {
                 return true;
