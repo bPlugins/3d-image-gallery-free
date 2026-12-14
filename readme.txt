@@ -1,5 +1,5 @@
 === Image Gallery Block ===
-Contributors: bplugins, himur98, abuhayat, freemius
+Contributors: bplugins, himur98, abuhayat
 Tags: gallery, image gallery, photo gallery, masonry gallery, lightbox
 Tested up to: 7.2
 Stable tag: 2.4.5
@@ -270,9 +270,6 @@ This plugin uses the following third-party libraries:
 * Security: Fixed stored XSS through javascript: gallery item links.
 
 = 2.4.1 - 13 October 2026 =
-* Update: Freemius SDK updated to 2.13.5.
-* Fix: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.
-* Fix: The Freemius opt-in for Image Gallery now opens its own dashboard instead of an error page.
 * Fix: Code checked with the WordPress.org Plugin Check. Output escaping and form data notes are cleaned up.
 
 = 2.4.0 - 20 September 2026 =
@@ -315,9 +312,6 @@ This plugin uses the following third-party libraries:
 
 = 2.2.8 - 05 Feb 26 =
 * Fixed: Product landing page link not working.
-
-= 2.2.7 - 26 Feb 26 =
-* Fixed: Freemius Lite SDK Security Vulnerability.
 
 = 2.2.6 - 23 Feb 26 =
 * Added: New Dashboard.
