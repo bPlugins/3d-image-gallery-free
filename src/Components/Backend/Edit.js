@@ -142,14 +142,14 @@ const Edit = (props) => {
         {styleSl === "styleDefault" && gallery.length === 0 && (
           <Placeholder
             icon="format-gallery"
-            label={__("Image Gallery", "image-gallery")}
+            label={__("Image Gallery", "3d-image-gallery")}
             instructions={__(
               "Add photos to create your gallery or bulk import from your Media Library.",
-              "image-gallery"
+              "3d-image-gallery"
             )}>
             <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
               <Button variant="primary" onClick={addSingleFromPlaceholder}>
-                {__("Add New Item", "image-gallery")}
+                {__("Add New Item", "3d-image-gallery")}
               </Button>
               <MediaUploadCheck>
                 <MediaUpload
@@ -158,7 +158,7 @@ const Edit = (props) => {
                   multiple="add"
                   render={({ open }) => (
                     <Button variant="secondary" onClick={open}>
-                      {__("Bulk Add from Media Library", "image-gallery")}
+                      {__("Bulk Add from Media Library", "3d-image-gallery")}
                     </Button>
                   )}
                 />

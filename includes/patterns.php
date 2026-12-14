@@ -181,7 +181,7 @@ function bigb_register_patterns() {
 
 	register_block_pattern_category(
 		$category,
-		array( 'label' => __( 'Image Galleries', 'image-gallery' ) )
+		array( 'label' => __( 'Image Galleries', '3d-image-gallery' ) )
 	);
 
 	// A small stock of placeholder photographs, warm to cool.
@@ -196,20 +196,20 @@ function bigb_register_patterns() {
 
 	/* Album grid ---------------------------------------------------------- */
 	$patterns['album-grid'] = array(
-		'title'       => __( 'Photo album grid', 'image-gallery' ),
-		'description' => __( 'Three albums in a row, each opening into its own set of photographs. The classic layout for a photography or travel page.', 'image-gallery' ),
+		'title'       => __( 'Photo album grid', '3d-image-gallery' ),
+		'description' => __( 'Three albums in a row, each opening into its own set of photographs. The classic layout for a photography or travel page.', '3d-image-gallery' ),
 		'keywords'    => array( 'album', 'grid', 'photography', 'travel' ),
 		'content'     => bigb_pattern_group(
-			bigb_pattern_heading( __( 'Recent work', 'image-gallery' ) )
-			. bigb_pattern_paragraph( __( 'Three collections from the past year. Open any album to see the full set.', 'image-gallery' ) )
+			bigb_pattern_heading( __( 'Recent work', '3d-image-gallery' ) )
+			. bigb_pattern_paragraph( __( 'Three collections from the past year. Open any album to see the full set.', '3d-image-gallery' ) )
 			. bigb_pattern_spacer( 24 )
 			. bigb_pattern_block(
 				array(
 					'styleSl'    => 'styleDefault',
 					'gallery'    => array(
-						bigb_pattern_album( 1, __( 'Coastline', 'image-gallery' ), __( '18 photographs · Spring', 'image-gallery' ), array( $dawn, $noon, $dusk ) ),
-						bigb_pattern_album( 2, __( 'Highlands', 'image-gallery' ), __( '24 photographs · Summer', 'image-gallery' ), array( $forest, $noon, $sand ) ),
-						bigb_pattern_album( 3, __( 'After dark', 'image-gallery' ), __( '11 photographs · Autumn', 'image-gallery' ), array( $night, $dusk, $dawn ) ),
+						bigb_pattern_album( 1, __( 'Coastline', '3d-image-gallery' ), __( '18 photographs · Spring', '3d-image-gallery' ), array( $dawn, $noon, $dusk ) ),
+						bigb_pattern_album( 2, __( 'Highlands', '3d-image-gallery' ), __( '24 photographs · Summer', '3d-image-gallery' ), array( $forest, $noon, $sand ) ),
+						bigb_pattern_album( 3, __( 'After dark', '3d-image-gallery' ), __( '11 photographs · Autumn', '3d-image-gallery' ), array( $night, $dusk, $dawn ) ),
 					),
 					'columns'    => array( 'desktop' => 3, 'tablet' => 2, 'mobile' => 1 ),
 					'itemHeight' => '420px',
@@ -225,12 +225,12 @@ function bigb_register_patterns() {
 
 	/* Polaroid wall -------------------------------------------------------- */
 	$patterns['polaroid-wall'] = array(
-		'title'       => __( 'Polaroid photo wall', 'image-gallery' ),
-		'description' => __( 'Six tilted Polaroid frames on a wall, each with a caption and a date, for a personal, scrapbook or team page.', 'image-gallery' ),
+		'title'       => __( 'Polaroid photo wall', '3d-image-gallery' ),
+		'description' => __( 'Six tilted Polaroid frames on a wall, each with a caption and a date, for a personal, scrapbook or team page.', '3d-image-gallery' ),
 		'keywords'    => array( 'polaroid', 'wall', 'scrapbook', 'team', 'personal' ),
 		'content'     => bigb_pattern_group(
-			bigb_pattern_heading( __( 'A year on the wall', 'image-gallery' ) )
-			. bigb_pattern_paragraph( __( 'Six frames from the last twelve months. Click any one to open it full size.', 'image-gallery' ) )
+			bigb_pattern_heading( __( 'A year on the wall', '3d-image-gallery' ) )
+			. bigb_pattern_paragraph( __( 'Six frames from the last twelve months. Click any one to open it full size.', '3d-image-gallery' ) )
 			. bigb_pattern_spacer( 24 )
 			. bigb_pattern_block(
 				array(
@@ -239,15 +239,15 @@ function bigb_register_patterns() {
 					// album list the default style uses.
 					'imagesData' => array(
 						'id'       => 'polaroid',
-						'name'     => __( 'Polaroid Style', 'image-gallery' ),
+						'name'     => __( 'Polaroid Style', '3d-image-gallery' ),
 						'showDate' => true,
 						'images'   => array(
-							bigb_pattern_polaroid( 'p1', $night, __( 'Cold light', 'image-gallery' ), __( 'The river before sunrise', 'image-gallery' ), '2026-01-14' ),
-							bigb_pattern_polaroid( 'p2', $dawn, __( 'First warm week', 'image-gallery' ), __( 'Walked out at six for this one', 'image-gallery' ), '2026-04-02' ),
-							bigb_pattern_polaroid( 'p3', $forest, __( 'Under the pines', 'image-gallery' ), __( 'Two hours in, no phone signal', 'image-gallery' ), '2026-05-23' ),
-							bigb_pattern_polaroid( 'p4', $noon, __( 'Too bright to shoot', 'image-gallery' ), __( 'Shot it anyway', 'image-gallery' ), '2026-07-08' ),
-							bigb_pattern_polaroid( 'p5', $sand, __( 'Everything gold', 'image-gallery' ), __( 'The last warm afternoon', 'image-gallery' ), '2026-10-19' ),
-							bigb_pattern_polaroid( 'p6', $dusk, __( 'Blue hour', 'image-gallery' ), __( 'Twenty minutes, then gone', 'image-gallery' ), '2026-11-30' ),
+							bigb_pattern_polaroid( 'p1', $night, __( 'Cold light', '3d-image-gallery' ), __( 'The river before sunrise', '3d-image-gallery' ), '2026-01-14' ),
+							bigb_pattern_polaroid( 'p2', $dawn, __( 'First warm week', '3d-image-gallery' ), __( 'Walked out at six for this one', '3d-image-gallery' ), '2026-04-02' ),
+							bigb_pattern_polaroid( 'p3', $forest, __( 'Under the pines', '3d-image-gallery' ), __( 'Two hours in, no phone signal', '3d-image-gallery' ), '2026-05-23' ),
+							bigb_pattern_polaroid( 'p4', $noon, __( 'Too bright to shoot', '3d-image-gallery' ), __( 'Shot it anyway', '3d-image-gallery' ), '2026-07-08' ),
+							bigb_pattern_polaroid( 'p5', $sand, __( 'Everything gold', '3d-image-gallery' ), __( 'The last warm afternoon', '3d-image-gallery' ), '2026-10-19' ),
+							bigb_pattern_polaroid( 'p6', $dusk, __( 'Blue hour', '3d-image-gallery' ), __( 'Twenty minutes, then gone', '3d-image-gallery' ), '2026-11-30' ),
 						),
 					),
 					/*
@@ -292,18 +292,18 @@ function bigb_register_patterns() {
 
 	/* Portfolio ------------------------------------------------------------ */
 	$patterns['portfolio-showcase'] = array(
-		'title'       => __( 'Portfolio showcase', 'image-gallery' ),
-		'description' => __( 'Two large cards for a studio or agency, where each project gets room to breathe.', 'image-gallery' ),
+		'title'       => __( 'Portfolio showcase', '3d-image-gallery' ),
+		'description' => __( 'Two large cards for a studio or agency, where each project gets room to breathe.', '3d-image-gallery' ),
 		'keywords'    => array( 'portfolio', 'studio', 'agency', 'projects', 'case study' ),
 		'content'     => bigb_pattern_group(
-			bigb_pattern_heading( __( 'Selected projects', 'image-gallery' ) )
+			bigb_pattern_heading( __( 'Selected projects', '3d-image-gallery' ) )
 			. bigb_pattern_spacer( 24 )
 			. bigb_pattern_block(
 				array(
 					'styleSl'      => 'styleDefault',
 					'gallery'      => array(
-						bigb_pattern_album( 1, __( 'Northwind', 'image-gallery' ), __( 'Brand identity · 2026', 'image-gallery' ), array( $dusk, $night, $dawn ) ),
-						bigb_pattern_album( 2, __( 'Meridian', 'image-gallery' ), __( 'Packaging · 2025', 'image-gallery' ), array( $sand, $forest, $noon ) ),
+						bigb_pattern_album( 1, __( 'Northwind', '3d-image-gallery' ), __( 'Brand identity · 2026', '3d-image-gallery' ), array( $dusk, $night, $dawn ) ),
+						bigb_pattern_album( 2, __( 'Meridian', '3d-image-gallery' ), __( 'Packaging · 2025', '3d-image-gallery' ), array( $sand, $forest, $noon ) ),
 					),
 					'columns'      => array( 'desktop' => 2, 'tablet' => 1, 'mobile' => 1 ),
 					'itemHeight'   => '520px',
@@ -321,21 +321,21 @@ function bigb_register_patterns() {
 
 	/* Product lookbook ----------------------------------------------------- */
 	$patterns['product-lookbook'] = array(
-		'title'       => __( 'Product lookbook', 'image-gallery' ),
-		'description' => __( 'A denser four-column set with smaller cards, for a shop lookbook or catalogue page.', 'image-gallery' ),
+		'title'       => __( 'Product lookbook', '3d-image-gallery' ),
+		'description' => __( 'A denser four-column set with smaller cards, for a shop lookbook or catalogue page.', '3d-image-gallery' ),
 		'keywords'    => array( 'lookbook', 'shop', 'product', 'catalogue', 'ecommerce' ),
 		'content'     => bigb_pattern_group(
-			bigb_pattern_heading( __( 'Autumn lookbook', 'image-gallery' ) )
-			. bigb_pattern_paragraph( __( 'Four ranges, photographed on location. Tap a card for the full set.', 'image-gallery' ) )
+			bigb_pattern_heading( __( 'Autumn lookbook', '3d-image-gallery' ) )
+			. bigb_pattern_paragraph( __( 'Four ranges, photographed on location. Tap a card for the full set.', '3d-image-gallery' ) )
 			. bigb_pattern_spacer( 24 )
 			. bigb_pattern_block(
 				array(
 					'styleSl'      => 'styleDefault',
 					'gallery'      => array(
-						bigb_pattern_album( 1, __( 'Outerwear', 'image-gallery' ), __( '9 pieces', 'image-gallery' ), array( $dusk, $night ) ),
-						bigb_pattern_album( 2, __( 'Knitwear', 'image-gallery' ), __( '12 pieces', 'image-gallery' ), array( $sand, $dawn ) ),
-						bigb_pattern_album( 3, __( 'Denim', 'image-gallery' ), __( '7 pieces', 'image-gallery' ), array( $noon, $forest ) ),
-						bigb_pattern_album( 4, __( 'Accessories', 'image-gallery' ), __( '15 pieces', 'image-gallery' ), array( $forest, $sand ) ),
+						bigb_pattern_album( 1, __( 'Outerwear', '3d-image-gallery' ), __( '9 pieces', '3d-image-gallery' ), array( $dusk, $night ) ),
+						bigb_pattern_album( 2, __( 'Knitwear', '3d-image-gallery' ), __( '12 pieces', '3d-image-gallery' ), array( $sand, $dawn ) ),
+						bigb_pattern_album( 3, __( 'Denim', '3d-image-gallery' ), __( '7 pieces', '3d-image-gallery' ), array( $noon, $forest ) ),
+						bigb_pattern_album( 4, __( 'Accessories', '3d-image-gallery' ), __( '15 pieces', '3d-image-gallery' ), array( $forest, $sand ) ),
 					),
 					'columns'      => array( 'desktop' => 4, 'tablet' => 2, 'mobile' => 1 ),
 					'itemHeight'   => '300px',
@@ -357,10 +357,10 @@ function bigb_register_patterns() {
 	 * and types it into the search box would otherwise get nothing back.
 	 */
 	$base_keywords = array(
-		__( 'gallery', 'image-gallery' ),
-		__( 'image gallery', 'image-gallery' ),
-		__( 'image galleries', 'image-gallery' ),
-		__( 'photo gallery', 'image-gallery' ),
+		__( 'gallery', '3d-image-gallery' ),
+		__( 'image gallery', '3d-image-gallery' ),
+		__( 'image galleries', '3d-image-gallery' ),
+		__( 'photo gallery', '3d-image-gallery' ),
 	);
 
 	foreach ( $patterns as $slug => $pattern ) {

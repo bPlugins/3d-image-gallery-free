@@ -8,12 +8,9 @@
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain: image-gallery
- *
- * @fs_premium_only /vendor/freemius, /includes/fs.php
- * @fs_free_only /vendor/freemius-lite, /includes/fs-lite.php
+ * Text Domain: 3d-image-gallery
  */
 
 // ABS PATH
@@ -21,9 +18,23 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-if ( function_exists( 'ig_fs' ) ) {
-    ig_fs()->set_basename( false, __FILE__ );
-} else {
+// Do nothing while the Pro plugin is active, and switch this one off.
+$bigb_pro_active = ( static function ( $self ) {
+	$pro    = array_diff( array( '3d-image-gallery-pro/index.php', '3d-image-gallery/index.php' ), array( $self ) );
+	$active = (array) get_option( 'active_plugins', array() );
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	}
+	return (bool) array_intersect( $pro, $active );
+} )( plugin_basename( __FILE__ ) );
+
+if ( $bigb_pro_active ) {
+	add_action( 'admin_init', static function () {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+	} );
+	return;
+}
+
 	// Constant
     define('BIGB_PLUGIN_VERSION', (
         isset($_SERVER['HTTP_HOST'])
@@ -31,8 +42,8 @@ if ( function_exists( 'ig_fs' ) ) {
     ) ? time() : '2.4.5');
     define('BIGB_DIR_URL', plugin_dir_url(__FILE__));
     define('BIGB_DIR_PATH', plugin_dir_path(__FILE__));
-	// Freemius Lite SDK bootstrap.
-	require_once BIGB_DIR_PATH . 'includes/fs-lite.php';
+	// Clears this plugin's old entry from the fs_active_plugins option.
+	require_once BIGB_DIR_PATH . 'includes/forget-old-freemius-sdk.php';
 
 	class BIGBImageGallery
 	{
@@ -69,12 +80,6 @@ if ( function_exists( 'ig_fs' ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
 			if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
-				return;
-			}
-
-			// The Freemius opt-in screen hides this plugin's menu until it is answered, so the page below
-			// would say "not allowed". Let Freemius show its opt-in first; it opens the first page after.
-			if ( function_exists( 'ig_fs' ) && ( method_exists( ig_fs(), 'is_activation_mode' ) ? ig_fs()->is_activation_mode() : ( ! get_option( '3d-image-gallery-redirect', false ) || ( isset( $_GET['page'] ) && '3d-image-gallery-opt-in' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) ) ) ) {
 				return;
 			}
 
@@ -128,7 +133,7 @@ if ( function_exists( 'ig_fs' ) ) {
 					$asset_file['version'],
 					true
 				);
-				wp_set_script_translations('bigb-image-gallery-view', 'image-gallery', BIGB_DIR_PATH . 'languages');
+				wp_set_script_translations('bigb-image-gallery-view', '3d-image-gallery', BIGB_DIR_PATH . 'languages');
 			}
 		}
 	}
@@ -157,5 +162,3 @@ require_once BIGB_DIR_PATH . '/includes/admin/Deal.php';
 
 // BFCM promotional banner and action link.
 require_once BIGB_DIR_PATH . '/includes/bfcm-notice.php';
-
-} // Everything above uses BIGB_DIR_PATH, so it stays inside the else: when Pro is loaded, the constant points at Pro.

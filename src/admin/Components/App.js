@@ -5,13 +5,14 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Demos from "../../../../bpl-tools/Admin/Demos";
+import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
 import Activation from "../../../../bpl-tools/Admin/Activation";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import Welcome from "../../../../bpl-tools/Admin/Welcome";
 
+import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
 
@@ -59,11 +60,6 @@ const App = (props) => {
               element={
                 <Activation
                   {...props}
-                  // actions={{
-                  //   status: "igb_get_license_status",
-                  //   activate: "igb_activate_freemius_license",
-                  //   deactivate: "igb_deactivate_freemius_license",
-                  // }}
                 />
               }
             />
@@ -72,7 +68,12 @@ const App = (props) => {
 
           <Route
             path="settings"
-            element={<Settings {...props} ajaxAction="igbSaveUninstallOption" />}
+            element={
+              <>
+                <GoogleFontsSetting {...props} ajaxAction="igbSaveGoogleFonts" />
+                <Settings {...props} ajaxAction="igbSaveUninstallOption" />
+              </>
+            }
           />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />

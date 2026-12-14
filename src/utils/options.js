@@ -1,8 +1,18 @@
 import { __ } from "@wordpress/i18n";
 
+// Demo photos: WordPress Photo Directory, CC0 (https://wordpress.org/photos/).
+import cityImg from "../assets/demo/city.jpg";
+import coffeeImg from "../assets/demo/coffee.jpg";
+import autumnImg from "../assets/demo/autumn.jpg";
+import bicycleImg from "../assets/demo/bicycle.jpg";
+import colorfulImg from "../assets/demo/colorful.jpg";
+import beachImg from "../assets/demo/beach.jpg";
+import tooltipDefaultImg from "../assets/demo/tooltip-default.jpg";
+import tooltipStyleOneImg from "../assets/demo/tooltip-style-one.jpg";
+
 export const generalStyleTabs = [
-  { name: "general", title: __("General", "image-gallery") },
-  { name: "style", title: __("Style", "image-gallery") },
+  { name: "general", title: __("General", "3d-image-gallery") },
+  { name: "style", title: __("Style", "3d-image-gallery") },
 ];
 
 export const styleItems = {
@@ -109,7 +119,7 @@ export const styleItems = {
       images: [
         {
           id: "1",
-          url: "https://templates.bplugins.com/wp-content/uploads/2025/07/pexels-photo-1001990-min-scaled.jpeg",
+          url: cityImg,
           title: "Vintage City",
           description: "City street with vintage feel",
           width: {
@@ -127,7 +137,7 @@ export const styleItems = {
         },
         {
           id: "2",
-          url: "https://templates.bplugins.com/wp-content/uploads/2025/07/pexels-photo-1001991-min-scaled.jpeg",
+          url: coffeeImg,
           title: "Coffee Moment",
           description: "Cup of coffee on wooden table",
           width: {
@@ -145,7 +155,7 @@ export const styleItems = {
         },
         {
           id: "3",
-          url: "https://templates.bplugins.com/wp-content/uploads/2025/07/misurina-sunset_181624-34793-min.jpg",
+          url: autumnImg,
           title: "Autumn Leaves",
           description: "Colorful leaves in autumn",
           width: {
@@ -163,7 +173,7 @@ export const styleItems = {
         },
         {
           id: "4",
-          url: "https://templates.bplugins.com/wp-content/uploads/2025/07/old-rusty-fishing-boat-slope-along-shore-lake_181624-44902-min.jpg",
+          url: bicycleImg,
           title: "Retro Bicycle",
           description: "Vintage bicycle parked on street",
           width: {
@@ -181,7 +191,7 @@ export const styleItems = {
         },
         {
           id: "5",
-          url: "https://templates.bplugins.com/wp-content/uploads/2025/07/pexels-photo-1366931-min-scaled.jpeg",
+          url: colorfulImg,
           title: "Colorful Street",
           description: "Vibrant street with colorful buildings",
           width: {
@@ -199,7 +209,7 @@ export const styleItems = {
         },
         {
           id: "6",
-          url: "https://templates.bplugins.com/wp-content/uploads/2025/07/vestrahorn-mountains-stokksnes-iceland_335224-667-min.jpg",
+          url: beachImg,
           title: "Summer Beach",
           description: "Sandy beach with blue sky",
           width: {
@@ -435,7 +445,7 @@ export const styleItems = {
             color: "#ffffff",
             gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
             image: {
-              url: "https://plus.unsplash.com/premium_photo-1672116453118-5971acb7b93b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              url: "",
             },
             position: "center center",
             repeat: "no-repeat",
@@ -447,7 +457,7 @@ export const styleItems = {
             color: "#ffffff",
             gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
             image: {
-              url: "https://plus.unsplash.com/premium_photo-1672116453118-5971acb7b93b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              url: "",
             },
             position: "center center",
             repeat: "no-repeat",
@@ -459,7 +469,7 @@ export const styleItems = {
             color: "#ffffff",
             gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
             image: {
-              url: "https://plus.unsplash.com/premium_photo-1672116453118-5971acb7b93b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              url: "",
             },
             position: "center center",
             repeat: "no-repeat",
@@ -524,8 +534,7 @@ export const galleryAttr = [
     title: "Title 1",
     subtitle: "Subtitle 1",
     images: [],
-    background:
-      "https://s3-us-west-2.amazonaws.com/s.cdpn.io/62105/3dr_monobg.jpg",
+    background: cityImg,
     top: "50px",
     right: "-10px",
     left: "",
@@ -548,8 +557,7 @@ export const galleryAttr = [
     title: "Title 2",
     subtitle: "Subtitle 2",
     images: [],
-    background:
-      "https://s3-us-west-2.amazonaws.com/s.cdpn.io/62105/3dr_spirited.jpg",
+    background: autumnImg,
     top: "70px",
     width: "",
     right: "",
@@ -577,8 +585,7 @@ export const galleryAttr = [
     height: "110%",
     width: "",
     right: "",
-    background:
-      "https://s3-us-west-2.amazonaws.com/s.cdpn.io/62105/3dr_howlbg.jpg",
+    background: beachImg,
     pos: "center",
     colors: {
       color: "#fff",
@@ -598,7 +605,7 @@ export const getNewItemByStyle = (styleSl) => {
     case "styleOne":
       return {
         id: Math.random().toString(36).substring(2, 9),
-        url: "https://templates.bplugins.com/wp-content/uploads/2025/07/pexels-photo-1001990-min-scaled.jpeg",
+        url: cityImg,
         title: "Vintage City",
         description: "City street with vintage feel",
         width: {
@@ -623,14 +630,14 @@ export const toolTipPresets = [
   {
     label: "Default",
     value: "styleDefault",
-    img: "https://templates.bplugins.com/wp-content/uploads/2025/07/Screenshot_55.png",
+    img: tooltipDefaultImg,
     height: "auto",
     width: "160px",
   },
   {
     label: "Style One",
     value: "styleOne",
-    img: "https://templates.bplugins.com/wp-content/uploads/2025/07/Screenshot_57.png",
+    img: tooltipStyleOneImg,
     height: "auto",
     width: "160px",
   },

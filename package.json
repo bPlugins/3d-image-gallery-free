@@ -12,8 +12,7 @@
     "languages",
     "index.php",
     "uninstall.php",
-    "readme.txt",
-    "readme.md"
+    "readme.txt"
   ],
   "scripts": {
     "packages-update": "wp-scripts packages-update",
@@ -24,7 +23,7 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "node scripts/make-pot.js image-gallery",
+    "i18n-pot": "node scripts/make-pot.js 3d-image-gallery",
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n-clean": "node scripts/clean-languages.js",
@@ -33,12 +32,11 @@
     "bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
   },
   "dependencies": {
+    "date-fns": "^4.1.0",
     "immer": "^10.1.1",
     "lucide-react": "^0.525.0",
     "react-hot-toast": "^2.5.2",
-    "react-router-dom": "^7.18.7",
-    "swiper": "^11.2.10",
-    "date-fns": "^4.1.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",

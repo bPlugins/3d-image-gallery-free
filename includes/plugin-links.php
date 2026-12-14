@@ -17,7 +17,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/ind
 	$links['igb-dashboard'] = sprintf(
 		'<a href="%s" target="_blank" rel="noopener" style="font-weight:700;color:#f18500;">%s</a>',
 		esc_url( admin_url( 'edit.php?post_type=image-gallery&page=3d-image-gallery-dashboard' ) ),
-		esc_html__( 'Dashboard!', 'image-gallery' )
+		esc_html__( 'Dashboard!', '3d-image-gallery' )
 	);
 
 	return $links;
@@ -32,8 +32,8 @@ add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 		return sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( $url ), esc_html( $label ) );
 	};
 
-	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/', __( 'Support', 'image-gallery' ) );
-	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/reviews/#new-post', __( 'Rate ★★★★★', 'image-gallery' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/', __( 'Support', '3d-image-gallery' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/reviews/#new-post', __( 'Rate ★★★★★', '3d-image-gallery' ) );
 
 	return $meta;
 }, 10, 2 );

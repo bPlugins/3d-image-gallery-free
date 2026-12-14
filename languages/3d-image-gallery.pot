@@ -2,56 +2,57 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-05T04:30:20+00:00\n"
 "Project-Id-Version: Image Gallery Block 2.4.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-image-gallery\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:38:44+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
-"X-Domain: image-gallery\n"
+"X-Domain: 3d-image-gallery\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: index.php
+#: index.php:3
 msgid "Image Gallery Block"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: index.php
+#: index.php:4
+#: index.php:10
 msgid "https://bplugins.com/"
 msgstr ""
 
 #. Description of the plugin
-#: index.php
+#: index.php:5
 msgid "Create and display photo gallery/photo album"
 msgstr ""
 
 #. Author of the plugin
-#: index.php
+#: index.php:9
 msgid "bPlugins"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
 #: includes/admin/Deal.php:94
+#, php-format
 msgid "up to %d%%"
 msgstr ""
 
-#. translators: %d: Discount percentage.
 #: includes/admin/Deal.php:96
+#, php-format
 msgid "%d%%"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
 #: includes/admin/Deal.php:123
+#, php-format
 msgid "UP TO %d%%"
 msgstr ""
 
-#. translators: %d: Discount percentage.
 #: includes/admin/Deal.php:125
+#, php-format
 msgid "%d%% OFF"
 msgstr ""
 
@@ -76,53 +77,65 @@ msgstr ""
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/admin/SubMenu.php:58
+#: includes/admin/SubMenu.php:59
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/admin/SubMenu.php:62
+#: includes/admin/SubMenu.php:63
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin/SubMenu.php:70
+#: includes/admin/SubMenu.php:71
 msgid "Setting saved successfully."
 msgstr ""
 
 #. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:585
+#: includes/bfcm-notice.php:583
+#, php-format
 msgid "Biggest Black Friday Sale – Flat %s OFF!"
 msgstr ""
 
 #. translators: %s: Pro plugin name
-#: includes/bfcm-notice.php:597
+#: includes/bfcm-notice.php:595
+#, php-format
 msgid "Turn ordinary photo galleries into stunning visual experiences. Upgrade to %s to get 3D parallax effects, responsive masonry grids, interactive hexagonal layouts, and smooth story albums during this limited-time sale!"
 msgstr ""
 
-#: includes/bfcm-notice.php:618
+#: includes/bfcm-notice.php:616
 msgid "Unlock PRO Features →"
 msgstr ""
 
-#: includes/bfcm-notice.php:620
+#: includes/bfcm-notice.php:618
 msgid "Dismiss notice"
 msgstr ""
 
 #. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:683
-#: includes/bfcm-notice.php:729
+#: includes/bfcm-notice.php:681
+#: includes/bfcm-notice.php:727
+#, php-format
 msgid "Black Friday: %s OFF"
 msgstr ""
 
 #. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
-#: includes/bfcm-notice.php:739
+#: includes/bfcm-notice.php:737
+#, php-format
 msgid "Use coupon code %1$s (Ends %2$s)."
 msgstr ""
 
-#: includes/bfcm-notice.php:746
+#: includes/bfcm-notice.php:744
 msgid "Claim Discount →"
 msgstr ""
 
-#: includes/bfcm-notice.php:749
+#: includes/bfcm-notice.php:747
 msgid "Dismiss"
+msgstr ""
+
+#: includes/block-category.php:15
+#: includes/PostType.php:59
+#: includes/PostType.php:61
+#: includes/PostType.php:62
+#: src/Components/Backend/Edit.js:145
+msgid "Image Gallery"
 msgstr ""
 
 #: includes/BlockEditor.php:150
@@ -349,13 +362,6 @@ msgstr ""
 msgid "Rate ★★★★★"
 msgstr ""
 
-#: includes/PostType.php:59
-#: includes/PostType.php:61
-#: includes/PostType.php:62
-#: build/index.js
-msgid "Image Gallery"
-msgstr ""
-
 #: includes/PostType.php:63
 msgid "Add New"
 msgstr ""
@@ -414,12 +420,14 @@ msgid "Date"
 msgstr ""
 
 #: includes/PostType.php:203
-#: build/admin/post.js build/index.js
+#: src/admin/post.js:11
+#: src/Components/Backend/FrontShortCode/FrontShortCode.js:54
 msgid "Copy To Clipboard"
 msgstr ""
 
 #. translators: %s: plugin name
 #: includes/review-notice.php:165
+#, php-format
 msgid "Enjoying %s?"
 msgstr ""
 
@@ -439,750 +447,754 @@ msgstr ""
 msgid "I already did / don't show again"
 msgstr ""
 
-#: build/admin/post.js build/index.js
+#: src/admin/post.js:9
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:450
 msgid "Black Friday · Cyber Monday"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:454
 msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 7 premium gallery layouts, sortable images, overlay and card controls and more."
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:460
 msgid "7 Premium Gallery Layout Styles"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:460
 msgid "Masonry, 3D, hexagonal and more layouts for your photos"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:461
 msgid "Sortable Image Management"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:461
 msgid "Drag your images into the order you want"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:462
 msgid "Title, Overlay & Padding Control"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:462
 msgid "Style the caption and overlay on every image"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:463
 msgid "Image Radius, Shadow & Gaps"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:463
 msgid "Round the corners and set shadows and spacing"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:464
 msgid "Card Size & Alignment Settings"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:464
 msgid "Choose the size and alignment of each card"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:465
 msgid "Container & Slider Styling Options"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:465
 msgid "Style the gallery container and its slider"
 msgstr ""
 
 #. translators: %s: Last day of the sale.
-#: build/admin/dashboard.js
+#: src/admin/utils/data.js:473
+#, js-format
 msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Edit.js:146
 msgid "Add photos to create your gallery or bulk import from your Media Library."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Edit.js:152
 msgid "Add New Item"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Edit.js:161
+#: src/Components/Backend/Settings/General/General.js:393
+#: src/Components/Backend/Settings/General/General.js:396
+#: src/Components/Backend/Settings/General/General.js:726
+#: src/Components/Backend/Settings/General/General.js:729
 msgid "Bulk Add from Media Library"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/FrontShortCode/FrontShortCode.js:59
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:131
 msgid "Image"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:145
+#: src/Components/Backend/Settings/Style/Style.js:477
 msgid "Background"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:166
+#: src/Components/Backend/Settings/Style/Style.js:214
 msgid "Title"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:180
 msgid "Horizontal Position"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:192
 msgid "Vertical Position"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:204
 msgid "Image Link"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:216
 msgid "Alt Text"
 msgstr ""
 
-#: build/index.js
-msgid "Describes the image for screen readers and search engines."
-msgstr ""
-
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:226
+#: src/Components/Backend/Settings/General/General.js:589
 msgid "Decorative image (no alt text)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:238
 msgid "Subtitle"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:250
 msgid "Custom Link"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:253
 msgid "If provided, clicking this item will open the link."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:263
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:412
 msgid "Image Width"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:276
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:399
 msgid "Image Height"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:296
 msgid "Date Format"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:304
 msgid "Item Date:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:329
+#: src/Components/Backend/Settings/General/General.js:642
 msgid "Assign to Albums:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:360
 msgid "Image Top"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:373
 msgid "Image Left"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/GalleryItemPanel/GalleryItemPanel.js:386
 msgid "Image Right"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:364
+#: src/Components/Backend/Settings/Style/Style.js:56
 msgid "Gallery"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:368
 msgid "Choose a Style"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:381
 msgid "Gallery Images"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:422
 msgid "Date Stamp Settings"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:425
 msgid "Show Date on Images"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:435
 msgid "Global Date Format"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:470
 msgid "Apply Global Date (Sets date for all images):"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:513
 msgid "Add or Remove Items"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:522
 msgid "Title:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:528
 msgid "Subtitle:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:534
 msgid "Custom Link:"
 msgstr ""
 
-#: build/index.js
-msgid "If provided, clicking this item will open the link instead of the lightbox."
-msgstr ""
-
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:544
 msgid "Images:"
 msgstr ""
 
-#: build/index.js
-msgid "Enter gallery image url"
-msgstr ""
-
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:559
 msgid "Remove this Image"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:577
 msgid "Alt text"
 msgstr ""
 
-#: build/index.js
-msgid "Describes this image for screen readers and search engines."
-msgstr ""
-
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:604
+#: src/Components/Backend/Settings/General/General.js:607
 msgid "Add Image"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:629
+#: src/Components/Backend/Settings/General/General.js:632
 msgid "Bulk Add Images"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:680
+#: src/Components/Backend/Settings/General/General.js:921
 msgid "Button Colors:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:693
+#: src/Components/Backend/Settings/General/General.js:697
 msgid "Remove"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:702
+#: src/Components/Backend/Settings/General/General.js:705
 msgid "Duplicate"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:713
+#: src/Components/Backend/Settings/General/General.js:716
+#: src/Components/Backend/Settings/Settings.js:96
 msgid "Add New Gallery Item"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:739
 msgid "Gallery Settings"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:742
 msgid "Slide Speed (in seconds):"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:755
 msgid "Aspect Ratio"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:758
 msgid "Original (Custom Height)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:759
 msgid "Square (1:1)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:760
 msgid "Standard (4:3)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:761
 msgid "Widescreen (16:9)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:762
 msgid "Classic Photo (3:2)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:763
 msgid "Portrait (9:16)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:771
 msgid "Thumbnail Object Fit"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:774
 msgid "Cover (Crop to fill)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:775
 msgid "Contain (Fit inside)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:776
 msgid "Fill (Stretch)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:785
 msgid "Item Height:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:796
 msgid "Layout Settings"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:799
 msgid "Columns:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:817
 msgid "Column Gap:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:826
 msgid "Row Gap:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:840
 msgid "Advanced Settings"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:843
 msgid "Disable Right Click"
 msgstr ""
 
-#: build/index.js
-msgid "Prevent visitors from downloading images via right-click."
-msgstr ""
-
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:852
 msgid "Enable Lightbox Popup"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:859
 msgid "Show Lightbox Image Counter"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:862
 msgid "Display current image index and total count (e.g. 1 / 10)."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:868
 msgid "Show Lightbox Fullscreen Button"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:871
 msgid "Allow visitors to expand the image popup to full screen."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:877
 msgid "Show Lightbox Download Button"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:880
 msgid "Allow visitors to download the full-resolution image."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:886
 msgid "Show Lightbox Share / Copy Link Button"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:889
 msgid "Allow visitors to share or copy the direct image link."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:897
 msgid "Enable Load More"
 msgstr ""
 
-#: build/index.js
-msgid "Improve performance by loading a limited number of images initially."
-msgstr ""
-
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:908
 msgid "Images Per Load"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:915
 msgid "Load More Button Text"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:934
 msgid "Button Font Size"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:945
 msgid "Button Border Radius"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:964
 msgid "Albums & Filter Bar"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:967
 msgid "Enable Filter Bar"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:977
 msgid "\"All\" Button Text"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:984
 msgid "Filter Alignment"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:987
 msgid "Left"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:988
+#: src/Components/Backend/Settings/General/General.js:1131
 msgid "Center"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:989
 msgid "Right"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1000
 msgid "Manage Albums / Categories:"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1004
 msgid "New album name..."
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1015
 msgid "Add"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1027
 msgid "Delete album"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1039
 msgid "Watermark"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1042
 msgid "Enable Watermark"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1052
 msgid "Watermark Type"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1055
 msgid "Text"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1057
 msgid "Image / Logo"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1068
 msgid "Watermark Logo"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1078
 msgid "Watermark Text"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1086
 msgid "Font Size (px)"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1096
 msgid "Text Color"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1111
 msgid "Position"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1115
 msgid "Bottom Right"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1119
 msgid "Bottom Left"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1123
 msgid "Top Right"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1127
 msgid "Top Left"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1141
 msgid "Opacity"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1154
 msgid "Apply On"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1158
 msgid "Both Gallery & Lightbox"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1162
 msgid "Gallery Cards Only"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/General/General.js:1166
 msgid "Lightbox Popup Only"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:69
 msgid "Shadow"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:83
 msgid "Hover Shadow"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:97
 msgid "Title & Subtitle"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:100
+#: src/Components/Backend/Settings/Style/Style.js:217
 msgid "Title Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:109
 msgid "Subtitle Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:125
 msgid "Cards & Grid Layout"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:129
 msgid "Columns"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:149
 msgid "Cards Width"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:169
 msgid "Images Height"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:189
 msgid "Cards Gap"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:210
 msgid "Card Content & Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:230
 msgid "Title Color"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:242
 msgid "Title Margin"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:257
 msgid "Subtitle / Description"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:260
 msgid "Description Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:278
 msgid "Description Color"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:290
 msgid "Description Margin"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:311
 msgid "Date Badge"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:314
 msgid "Date Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:327
 msgid "Date Color"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:339
 msgid "Date Margin"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:355
 msgid "Card Shadows & Elevation"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:359
 msgid "Card Normal Shadow"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:373
 msgid "Card Hover Shadow"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:388
 msgid "Lightbox Modal Style"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:392
 msgid "Modal Title"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:395
 msgid "Modal Title Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:414
 msgid "Modal Title Color"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:432
 msgid "Modal Description"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:435
 msgid "Modal Description Typography"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:454
 msgid "Modal Description Color"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:473
 msgid "Container"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:492
 msgid "Border Radius"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:504
 msgid "Margin"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:525
 msgid "Padding"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:549
 msgid "Filter Buttons Style"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:552
 msgid "Button Colors"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:564
 msgid "Active Button Colors"
 msgstr ""
 
-#: build/index.js
+#: src/Components/Backend/Settings/Style/Style.js:578
 msgid "Button Typography"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:149
+#: src/Components/Common/Modal.js:225
 msgid "Share image link"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:178
+#: src/Components/Common/Modal.js:233
 msgid "Download image"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:209
+#: src/Components/Common/Modal.js:243
 msgid "Exit full screen"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:210
+#: src/Components/Common/Modal.js:244
 msgid "Full screen"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:251
+#: src/Components/Common/Modal.js:253
 msgid "Close"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:598
+#: src/Components/Common/Gallery.js:607
+#: src/Components/Common/Modal.js:87
+#: src/Components/Common/Modal.js:96
 msgid "Link copied to clipboard!"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:706
+#: src/Components/Common/PolaroidImageGallery/PolaroidImageGallary.js:104
 msgid "Open image"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:727
+#: src/Components/Common/Gallery.js:800
 msgid "Gallery image"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:782
+#: src/Components/Common/Modal.js:190
 msgid "Image viewer"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:853
+#: src/Components/Common/Modal.js:285
 msgid "Previous image"
 msgstr ""
 
 #. translators: %d: image number
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:871
+#, js-format
 msgid "Go to image %d"
 msgstr ""
 
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:883
+#: src/Components/Common/Modal.js:302
 msgid "Next image"
 msgstr ""
 
-#: build/index.js build/view.js
-msgid "Previous gallery item"
-msgstr ""
-
 #. translators: %d: item number
-#: build/index.js build/view.js
+#: src/Components/Common/Gallery.js:917
+#, js-format
 msgid "Go to item %d"
 msgstr ""
 
-#: build/index.js build/view.js
-msgid "Next gallery item"
-msgstr ""
-
-#: build/index.js build/view.js
+#: src/Components/Common/ImageFilter.js:14
 msgid "All"
 msgstr ""
 
-#: build/index.js
+#: src/utils/options.js:14
 msgid "General"
 msgstr ""
 
-#: build/index.js
+#: src/utils/options.js:15
 msgid "Style"
 msgstr ""
 

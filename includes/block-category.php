@@ -12,7 +12,7 @@ add_filter( 'block_categories_all', function ( $categories ) {
 	}
 	array_unshift( $categories, [
 		'slug'  => 'imagegalleryblocks',
-		'title' => __( 'Image Gallery', 'image-gallery' ),
+		'title' => __( 'Image Gallery', '3d-image-gallery' ),
 		'icon'  => 'categories-icon dashicons dashicons-format-gallery',
 	] );
 	return $categories;

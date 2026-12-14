@@ -2,22 +2,10 @@ import React, { useState } from "react";
 import { Button, Popover } from "@wordpress/components";
 import "./style.scss";
 
-const BPlBlockPreview = ({ options, value, onChange, premiumProps = {} }) => {
+const BPlBlockPreview = ({ options, value, onChange }) => {
   const [activeIndex, setActiveIndex] = useState(null);
-  const {
-    isPremium = false,
-    // setIsProModalOpen = () => {},
-    proValues = [],
-  } = premiumProps;
 
   const handleButtonClick = (blockValue, idx) => {
-    // const isPro = proValues.includes(blockValue);
-
-    // if (isPro && !isPremium) {
-    //   setIsProModalOpen(true);
-    //   return;
-    // }
-
     onChange(blockValue);
     setActiveIndex(idx);
   };
@@ -31,7 +19,6 @@ const BPlBlockPreview = ({ options, value, onChange, premiumProps = {} }) => {
       {options?.map((theme, idx) => {
         // console.log(theme, "theme");
         const isSelected = value === theme.value;
-        const isPro = proValues.includes(theme.value);
 
         return (
           <div key={theme.value || idx}>
@@ -44,14 +31,6 @@ const BPlBlockPreview = ({ options, value, onChange, premiumProps = {} }) => {
                 onMouseEnter={() => handleMouseInteraction(idx, true)}
                 onMouseLeave={() => handleMouseInteraction(idx, false)}>
                 <span className="bplOpacity75">{theme.label}</span>
-                {isPro && !isPremium && (
-                  <span
-                    className={` ${isSelected ? "activeProBtn" : "labelPro"}`}
-                    // className="labelPro"
-                  >
-                    Pro
-                  </span>
-                )}
               </Button>
             </div>
 

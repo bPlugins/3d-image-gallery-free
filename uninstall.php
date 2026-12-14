@@ -22,6 +22,7 @@ if ( ! $igb_is_delete_data ) {
 // Delete plugin options.
 $igb_options_to_delete = array(
 	'igb_delete_data_on_uninstall',
+	'igb_google_fonts',
 	'bigb_review_state',
 );
 

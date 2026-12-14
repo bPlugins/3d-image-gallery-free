@@ -12,7 +12,7 @@ import { dashboardInfo, dealPageInfo } from './utils/data';
 const mount = (id, render) => {
 	const el = document.getElementById(id);
 
-	// Freemius opt-in/licence screens render on these pages in place of the container
+	// The container is missing on other admin pages
 	if (!el) {
 		return;
 	}

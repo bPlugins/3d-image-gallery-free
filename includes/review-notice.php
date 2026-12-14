@@ -2,8 +2,8 @@
 /**
  * A polite, one-time review request.
  *
- * - Shown only to administrators, only on the Dashboard, the Plugins page and
- *   this plugin's list screen, and only after a week of use.
+ * - Shown only to administrators, only on the Plugins page and this
+ *   plugin's list screen, and only after a week of use.
  * - Three buttons: leave a review, "maybe later" (30 days), "already did / don't
  *   show again". After three "maybe later" answers it stops by itself.
  * - Shared across bPlugins plugins: only one request is shown at a time, and
@@ -35,7 +35,7 @@ if ( ! function_exists( 'bigb_review_config' ) ) {
 			'domain'  => 'image-gallery',
 			'option'  => 'bigb_review_state',
 			'param'   => 'bigb_review',
-						'screens' => array( 'dashboard', 'plugins', 'edit-image-gallery' ),
+						'screens' => array( 'plugins', 'edit-image-gallery' ),
 			'delay'   => 7 * DAY_IN_SECONDS,
 			'snooze'  => 30 * DAY_IN_SECONDS,
 			'max_later' => 3,
@@ -162,17 +162,17 @@ if ( ! function_exists( 'bigb_review_config' ) ) {
 				<strong>
 					<?php
 					/* translators: %s: plugin name */
-					echo esc_html( sprintf( __( 'Enjoying %s?', 'image-gallery' ), $cfg['name'] ) );
+					echo esc_html( sprintf( __( 'Enjoying %s?', '3d-image-gallery' ), $cfg['name'] ) );
 					?>
 				</strong>
 			</p>
 			<p style="margin:0 0 10px;">
-				<?php esc_html_e( 'A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute.', 'image-gallery' ); ?>
+				<?php esc_html_e( 'A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute.', '3d-image-gallery' ); ?>
 			</p>
 			<p style="margin:0;">
-				<a class="button button-primary" href="<?php echo $link( 'review' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>" target="_blank" rel="noopener" onclick="this.closest('.notice').style.display='none'"><?php esc_html_e( 'Leave a review', 'image-gallery' ); ?></a>
-				<a class="button" href="<?php echo $link( 'later' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( 'Maybe later', 'image-gallery' ); ?></a>
-				<a class="button-link" style="margin-left:8px;" href="<?php echo $link( 'done' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( "I already did / don't show again", 'image-gallery' ); ?></a>
+				<a class="button button-primary" href="<?php echo $link( 'review' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>" target="_blank" rel="noopener" onclick="this.closest('.notice').style.display='none'"><?php esc_html_e( 'Leave a review', '3d-image-gallery' ); ?></a>
+				<a class="button" href="<?php echo $link( 'later' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( 'Maybe later', '3d-image-gallery' ); ?></a>
+				<a class="button-link" style="margin-left:8px;" href="<?php echo $link( 'done' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( "I already did / don't show again", '3d-image-gallery' ); ?></a>
 			</p>
 		</div>
 		<?php

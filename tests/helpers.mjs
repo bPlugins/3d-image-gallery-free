@@ -10,7 +10,12 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "igb-test-"));
 
 export const loadModule = async (relPath, name) => {
   let src = fs.readFileSync(path.join(root, relPath), "utf8");
-  src = src.replace(/^import .*?;\s*$/gms, (m) => (m.includes("@wordpress/i18n") ? "const __ = (s) => s;" : ""));
+  src = src.replace(/^import .*?;\s*$/gms, (m) => {
+    if (m.includes("@wordpress/i18n")) return "const __ = (s) => s;";
+    // Image imports become their file name, as webpack would give a URL.
+    const img = m.match(/^import (\w+) from "(.+\.(?:jpe?g|png|svg|webp))";/);
+    return img ? `const ${img[1]} = "${path.basename(img[2])}";` : "";
+  });
   const out = path.join(tmp, name + ".mjs");
   fs.writeFileSync(out, src);
   return import(pathToFileURL(out).href);

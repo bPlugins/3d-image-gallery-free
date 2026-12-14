@@ -53,7 +53,7 @@ const Style = ({ setAttributes, attributes, device }) => {
         <>
           <PanelBody
             className="bPlPanelBody"
-            title={__("Gallery", "image-gallery")}
+            title={__("Gallery", "3d-image-gallery")}
             initialOpen={true}>
               <Background
                 value={background}
@@ -66,7 +66,7 @@ const Style = ({ setAttributes, attributes, device }) => {
               />
 
               <CustomShadowControl
-                label={__("Shadow", "image-gallery")}
+                label={__("Shadow", "3d-image-gallery")}
                 value={galleryShadow}
                 onChange={(val) => setAttributes({ shadow: val })}
                 defaults={[
@@ -80,7 +80,7 @@ const Style = ({ setAttributes, attributes, device }) => {
               />
 
               <CustomShadowControl
-                label={__("Hover Shadow", "image-gallery")}
+                label={__("Hover Shadow", "3d-image-gallery")}
                 value={galleryHoverShadow}
                 onChange={(val) => setAttributes({ hoverShadow: val })}
                 defaults={{
@@ -94,10 +94,10 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelBody
               className="bPlPanelBody"
-              title={__("Title & Subtitle", "image-gallery")}
+              title={__("Title & Subtitle", "3d-image-gallery")}
               initialOpen={false}>
               <Typography
-                label={__("Title Typography", "image-gallery")}
+                label={__("Title Typography", "3d-image-gallery")}
                 value={titleTypo}
                 onChange={(val) => setAttributes({ titleTypo: val })}
                 defaults={{
@@ -106,7 +106,7 @@ const Style = ({ setAttributes, attributes, device }) => {
               />
 
               <Typography
-                label={__("Subtitle Typography", "image-gallery")}
+                label={__("Subtitle Typography", "3d-image-gallery")}
                 value={subtitleTypo}
                 onChange={(val) => setAttributes({ subtitleTypo: val })}
                 defaults={{
@@ -122,11 +122,11 @@ const Style = ({ setAttributes, attributes, device }) => {
           {/* 1. Cards & Grid Layout */}
           <PanelBody
             className="bPlPanelBody"
-            title={__("Cards & Grid Layout", "image-gallery")}
+            title={__("Cards & Grid Layout", "3d-image-gallery")}
             initialOpen={true}
           >
             <PanelRow>
-              <Label>{__("Columns", "image-gallery")}</Label>
+              <Label>{__("Columns", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <NumberControl
@@ -146,7 +146,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Cards Width", "image-gallery")}</Label>
+              <Label>{__("Cards Width", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <UnitControl
@@ -166,7 +166,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Images Height", "image-gallery")}</Label>
+              <Label>{__("Images Height", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <UnitControl
@@ -186,7 +186,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Cards Gap", "image-gallery")}</Label>
+              <Label>{__("Cards Gap", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <UnitControl
@@ -207,14 +207,14 @@ const Style = ({ setAttributes, attributes, device }) => {
           {/* 2. Card Content & Typography */}
           <PanelBody
             className="bPlPanelBody"
-            title={__("Card Content & Typography", "image-gallery")}
+            title={__("Card Content & Typography", "3d-image-gallery")}
             initialOpen={false}
           >
             <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Title", "image-gallery")}</span>
+              <span className="ig-panel-section-badge">{__("Title", "3d-image-gallery")}</span>
             </div>
             <Typography
-              label={__("Title Typography", "image-gallery")}
+              label={__("Title Typography", "3d-image-gallery")}
               value={title?.typography}
               onChange={(newTypo) => {
                 setAttributes({
@@ -227,7 +227,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <ColorControl
-              label={__("Title Color", "image-gallery")}
+              label={__("Title Color", "3d-image-gallery")}
               value={title?.color}
               onChange={(newColor) => {
                 setAttributes({
@@ -239,7 +239,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Title Margin", "image-gallery")}</Label>
+              <Label>{__("Title Margin", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <BoxControl
@@ -254,10 +254,10 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div className="ig-panel-section-divider"></div>
 
             <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Subtitle / Description", "image-gallery")}</span>
+              <span className="ig-panel-section-badge">{__("Subtitle / Description", "3d-image-gallery")}</span>
             </div>
             <Typography
-              label={__("Description Typography", "image-gallery")}
+              label={__("Description Typography", "3d-image-gallery")}
               value={description?.typography}
               onChange={(newTypo) => {
                 setAttributes({
@@ -275,7 +275,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <ColorControl
-              label={__("Description Color", "image-gallery")}
+              label={__("Description Color", "3d-image-gallery")}
               value={description?.color}
               onChange={(newColor) => {
                 setAttributes({
@@ -287,7 +287,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Description Margin", "image-gallery")}</Label>
+              <Label>{__("Description Margin", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <BoxControl
@@ -308,10 +308,10 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div className="ig-panel-section-divider"></div>
 
             <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Date Badge", "image-gallery")}</span>
+              <span className="ig-panel-section-badge">{__("Date Badge", "3d-image-gallery")}</span>
             </div>
             <Typography
-              label={__("Date Typography", "image-gallery")}
+              label={__("Date Typography", "3d-image-gallery")}
               value={date?.typography}
               onChange={(newTypo) => {
                 setAttributes({
@@ -324,7 +324,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <ColorControl
-              label={__("Date Color", "image-gallery")}
+              label={__("Date Color", "3d-image-gallery")}
               value={date?.color}
               onChange={(newColor) => {
                 setAttributes({
@@ -336,7 +336,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Date Margin", "image-gallery")}</Label>
+              <Label>{__("Date Margin", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <BoxControl
@@ -352,11 +352,11 @@ const Style = ({ setAttributes, attributes, device }) => {
           {/* 3. Card Shadows & Elevation */}
           <PanelBody
             className="bPlPanelBody"
-            title={__("Card Shadows & Elevation", "image-gallery")}
+            title={__("Card Shadows & Elevation", "3d-image-gallery")}
             initialOpen={false}
           >
             <ShadowControl
-              label={__("Card Normal Shadow", "image-gallery")}
+              label={__("Card Normal Shadow", "3d-image-gallery")}
               value={shadow}
               onChange={(value) => {
                 setAttributes({
@@ -370,7 +370,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <ShadowControl
-              label={__("Card Hover Shadow", "image-gallery")}
+              label={__("Card Hover Shadow", "3d-image-gallery")}
               value={hoverShadow}
               onChange={(value) => {
                 setAttributes({
@@ -385,14 +385,14 @@ const Style = ({ setAttributes, attributes, device }) => {
           {/* 4. Lightbox Modal Style */}
           <PanelBody
             className="bPlPanelBody"
-            title={__("Lightbox Modal Style", "image-gallery")}
+            title={__("Lightbox Modal Style", "3d-image-gallery")}
             initialOpen={false}
           >
             <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Modal Title", "image-gallery")}</span>
+              <span className="ig-panel-section-badge">{__("Modal Title", "3d-image-gallery")}</span>
             </div>
             <Typography
-              label={__("Modal Title Typography", "image-gallery")}
+              label={__("Modal Title Typography", "3d-image-gallery")}
               value={modal?.title?.typography}
               onChange={(newTypo) => {
                 setAttributes({
@@ -411,7 +411,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <ColorControl
-              label={__("Modal Title Color", "image-gallery")}
+              label={__("Modal Title Color", "3d-image-gallery")}
               value={modal?.title?.color}
               onChange={(newColor) => {
                 setAttributes({
@@ -429,10 +429,10 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div className="ig-panel-section-divider"></div>
 
             <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Modal Description", "image-gallery")}</span>
+              <span className="ig-panel-section-badge">{__("Modal Description", "3d-image-gallery")}</span>
             </div>
             <Typography
-              label={__("Modal Description Typography", "image-gallery")}
+              label={__("Modal Description Typography", "3d-image-gallery")}
               value={modal?.description?.typography}
               onChange={(newTypo) => {
                 setAttributes({
@@ -451,7 +451,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <ColorControl
-              label={__("Modal Description Color", "image-gallery")}
+              label={__("Modal Description Color", "3d-image-gallery")}
               value={modal?.description?.color}
               onChange={(newColor) => {
                 setAttributes({
@@ -470,11 +470,11 @@ const Style = ({ setAttributes, attributes, device }) => {
           {/* 5. Container */}
           <PanelBody
             className="bPlPanelBody"
-            title={__("Container", "image-gallery")}
+            title={__("Container", "3d-image-gallery")}
             initialOpen={false}
           >
             <PanelRow>
-              <Label>{__("Background", "image-gallery")}</Label>
+              <Label>{__("Background", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <Background
@@ -489,7 +489,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <BoxControl
-              label={__("Border Radius", "image-gallery")}
+              label={__("Border Radius", "3d-image-gallery")}
               values={container?.borderRadius}
               onChange={(values) =>
                 setAttributes({
@@ -501,7 +501,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Margin", "image-gallery")}</Label>
+              <Label>{__("Margin", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <BoxControl
@@ -522,7 +522,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <div style={{ marginTop: "16px" }}></div>
 
             <PanelRow>
-              <Label>{__("Padding", "image-gallery")}</Label>
+              <Label>{__("Padding", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <BoxControl
@@ -546,10 +546,10 @@ const Style = ({ setAttributes, attributes, device }) => {
       {(styleSl === "styleDefault" || styleSl === "styleOne") && filter?.display && albums?.length > 0 && (
         <PanelBody
           className="bPlPanelBody"
-          title={__("Filter Buttons Style", "image-gallery")}
+          title={__("Filter Buttons Style", "3d-image-gallery")}
           initialOpen={false}>
           <ColorsControl
-            label={__("Button Colors", "image-gallery")}
+            label={__("Button Colors", "3d-image-gallery")}
             value={filterBtnColors}
             onChange={(val) => setAttributes({ filterBtnColors: val })}
             defaults={{
@@ -561,7 +561,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
           <ColorsControl
             className="mt20"
-            label={__("Active Button Colors", "image-gallery")}
+            label={__("Active Button Colors", "3d-image-gallery")}
             value={filterBtnActiveColors}
             onChange={(val) =>
               setAttributes({ filterBtnActiveColors: val })
@@ -575,7 +575,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
           <Typography
             className="mt20"
-            label={__("Button Typography", "image-gallery")}
+            label={__("Button Typography", "3d-image-gallery")}
             value={filterBtnTypo}
             onChange={(val) => setAttributes({ filterBtnTypo: val })}
             defaults={{

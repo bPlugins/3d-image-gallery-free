@@ -12,8 +12,11 @@ export const dashboardInfo = (info) => {
     licenseActiveNonce,
     nonce,
     adminUrl,
+    logo = "",
     uninstallNonce,
     deleteDataOnUninstall,
+    googleFonts,
+    googleFontsNonce,
   } = info;
 
   const proSuffix = isPremium ? " Pro" : "";
@@ -31,9 +34,11 @@ export const dashboardInfo = (info) => {
     licenseActiveNonce,
     uninstallNonce,
     deleteDataOnUninstall,
+    googleFonts,
+    googleFontsNonce,
     displayOurPlugins: false,
     media: {
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+      logo,
       // The Welcome hero's artwork. Vector and bundled -- see the module
       // for why it is a string rather than an imported .svg.
       thumbnail: welcomeBanner,
@@ -57,6 +62,7 @@ export const dashboardInfo = (info) => {
         type: "update",
         list: [
           "Tweak: Added an offers page to the plugin menu.",
+          "Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.",
         ],
       },
       {
@@ -402,7 +408,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
   pluginId: 19835,
   planId: 32910,
   licenses: [1, 3, null],
@@ -418,13 +423,14 @@ export const pricingInfo = {
 export const dealPageInfo = (info) => {
   const {
     version,
+    logo = "",
     endTime = 0,
     discount = 0,
     upTo = 0,
     coupon = "",
     dashboardUrl = "",
   } = info;
-  const { media, freemius } = dashboardInfo({ version });
+  const { media, freemius } = dashboardInfo({ version, logo });
   const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
 
   const endDate = new Date(endTime).toLocaleDateString(undefined, {
@@ -444,22 +450,22 @@ export const dealPageInfo = (info) => {
       discount,
       upTo,
       coupon,
-      label: __("Black Friday · Cyber Monday", "image-gallery"),
+      label: __("Black Friday · Cyber Monday", "3d-image-gallery"),
       licenses: [1, 3, null],
       featured: 3,
       hero: {
-        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock 7 premium gallery layouts, sortable images, overlay and card controls and more.", "image-gallery"),
+        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock 7 premium gallery layouts, sortable images, overlay and card controls and more.", "3d-image-gallery"),
       },
       spotlight: {
         licenses: 1,
         cycle: "lifetime",
         items: [
-          { title: __("7 Premium Gallery Layout Styles", "image-gallery"), description: __("Masonry, 3D, hexagonal and more layouts for your photos", "image-gallery") },
-          { title: __("Sortable Image Management", "image-gallery"), description: __("Drag your images into the order you want", "image-gallery") },
-          { title: __("Title, Overlay & Padding Control", "image-gallery"), description: __("Style the caption and overlay on every image", "image-gallery") },
-          { title: __("Image Radius, Shadow & Gaps", "image-gallery"), description: __("Round the corners and set shadows and spacing", "image-gallery") },
-          { title: __("Card Size & Alignment Settings", "image-gallery"), description: __("Choose the size and alignment of each card", "image-gallery") },
-          { title: __("Container & Slider Styling Options", "image-gallery"), description: __("Style the gallery container and its slider", "image-gallery") },
+          { title: __("7 Premium Gallery Layout Styles", "3d-image-gallery"), description: __("Masonry, 3D, hexagonal and more layouts for your photos", "3d-image-gallery") },
+          { title: __("Sortable Image Management", "3d-image-gallery"), description: __("Drag your images into the order you want", "3d-image-gallery") },
+          { title: __("Title, Overlay & Padding Control", "3d-image-gallery"), description: __("Style the caption and overlay on every image", "3d-image-gallery") },
+          { title: __("Image Radius, Shadow & Gaps", "3d-image-gallery"), description: __("Round the corners and set shadows and spacing", "3d-image-gallery") },
+          { title: __("Card Size & Alignment Settings", "3d-image-gallery"), description: __("Choose the size and alignment of each card", "3d-image-gallery") },
+          { title: __("Container & Slider Styling Options", "3d-image-gallery"), description: __("Style the gallery container and its slider", "3d-image-gallery") },
         ],
       },
       pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
@@ -467,7 +473,7 @@ export const dealPageInfo = (info) => {
       dashboardUrl,
       terms: sprintf(
         /* translators: %s: Last day of the sale. */
-        __("Sale ends %s. Prices are in USD.", "image-gallery"),
+        __("Sale ends %s. Prices are in USD.", "3d-image-gallery"),
         endDate,
       ),
     },
