@@ -1,5 +1,5 @@
 import { useState, useRef } from "@wordpress/element";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { ItemsPanel } from "../../../../../../bpl-tools/Components";
 import GalleryPanel from "../GalleryItemPanel/GalleryItemPanel";
 import { MediaUpload, MediaUploadCheck } from "@wordpress/block-editor";
@@ -359,11 +359,11 @@ const General = ({
       />
       <PanelBody
         className="bPlPanelBody"
-        title={__("Gallery", "image-gallery")}
+        title={__("Gallery", "3d-image-gallery")}
         initialOpen={true}>
         <SelectControl
           className="chooseStyle mb10"
-          label={__("Choose a Style", "image-gallery")}
+          label={__("Choose a Style", "3d-image-gallery")}
           labelPosition="left"
           value={styleSl}
           options={galleryOptions}
@@ -376,7 +376,7 @@ const General = ({
         <>
           <PanelBody
             className="bPlPanelBody"
-            title={`${__("Gallery Images", "image-gallery")} (${(imagesData?.images || []).length})`}
+            title={`${__("Gallery Images", "3d-image-gallery")} (${(imagesData?.images || []).length})`}
             initialOpen={true}>
             <div className="bulkAddItem mb10">
               <MediaUploadCheck>
@@ -388,10 +388,10 @@ const General = ({
                     <Button
                       variant="secondary"
                       className="ig-bulk-add-btn"
-                      label={__("Bulk Add from Media Library", "image-gallery")}
+                      label={__("Bulk Add from Media Library", "3d-image-gallery")}
                       onClick={open}>
                       <Dashicon icon="admin-media" />
-                      {__("Bulk Add from Media Library", "image-gallery")}
+                      {__("Bulk Add from Media Library", "3d-image-gallery")}
                     </Button>
                   )}
                 />
@@ -417,10 +417,10 @@ const General = ({
 
           <PanelBody
             className="bPlPanelBody"
-            title={__("Date Stamp Settings", "image-gallery")}
+            title={__("Date Stamp Settings", "3d-image-gallery")}
             initialOpen={false}>
             <ToggleControl
-              label={__("Show Date on Images", "image-gallery")}
+              label={__("Show Date on Images", "3d-image-gallery")}
               checked={imagesData?.showDate}
               onChange={(showDate) => {
                 setAttributes({ imagesData: { ...imagesData, showDate } });
@@ -430,7 +430,7 @@ const General = ({
             {imagesData?.showDate && (
               <>
                 <SelectControl
-                  label={__("Global Date Format", "image-gallery")}
+                  label={__("Global Date Format", "3d-image-gallery")}
                   value={imagesData?.globalDateFormat || "MM-dd-yyyy"}
                   options={[
                     { value: "MM-dd-yyyy", label: "MM-DD-YYYY" },
@@ -465,7 +465,7 @@ const General = ({
                 />
                 <div style={{ marginTop: "12px" }}>
                   <Label className="mb5">
-                    {__("Apply Global Date (Sets date for all images):", "image-gallery")}
+                    {__("Apply Global Date (Sets date for all images):", "3d-image-gallery")}
                   </Label>
                   <div style={{ width: "100%", marginTop: "6px" }}>
                     <input
@@ -510,38 +510,38 @@ const General = ({
         <>
           <PanelBody
             className="bPlPanelBody addRemoveItems"
-            title={__("Add or Remove Items", "image-gallery")}>
+            title={__("Add or Remove Items", "3d-image-gallery")}>
             {activeIndex !== null &&
               activeIndex >= 0 &&
               activeIndex < gallery.length && (
                 <div className="editItem">
                   <Label className="mb5 editItemHeading">
-                    {__(`Item ${activeIndex + 1}:`, "image-gallery")}
+                    {sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)}
                   </Label>
 
-                  <Label className="mb5">{__("Title:", "image-gallery")}</Label>
+                  <Label className="mb5">{__("Title:", "3d-image-gallery")}</Label>
                   <TextControl
                     value={title}
                     onChange={(val) => updateGallery("title", val)}
                   />
 
-                  <Label>{__("Subtitle:", "image-gallery")}</Label>
+                  <Label>{__("Subtitle:", "3d-image-gallery")}</Label>
                   <TextControl
                     value={subtitle}
                     onChange={(val) => updateGallery("subtitle", val)}
                   />
 
-                  <Label>{__("Custom Link:", "image-gallery")}</Label>
+                  <Label>{__("Custom Link:", "3d-image-gallery")}</Label>
                   <TextControl
                     value={activeItem?.link || ""}
                     onChange={(val) => updateGallery("link", val)}
                     help={__(
                       "If provided, clicking this item will open the link instead of the lightbox.",
-                      "image-gallery",
+                      "3d-image-gallery",
                     )}
                   />
 
-                  <Label>{__("Images:", "image-gallery")}</Label>
+                  <Label>{__("Images:", "3d-image-gallery")}</Label>
                   {images?.map((img, i) => (
                     <div key={i} className="igbImageRow">
                     <PanelRow>
@@ -551,12 +551,12 @@ const General = ({
                         onChange={(val) => updateGallery("images", val, i)}
                         placeholder={__(
                           "Enter gallery image url",
-                          "image-gallery",
+                          "3d-image-gallery",
                         )}
                       />
 
                       <Tooltip
-                        text={__("Remove this Image", "image-gallery")}
+                        text={__("Remove this Image", "3d-image-gallery")}
                         placement="top"
                         position="top">
                         <Button
@@ -574,7 +574,7 @@ const General = ({
                     {img && (
                       <>
                         <TextControl
-                          label={__("Alt text", "image-gallery")}
+                          label={__("Alt text", "3d-image-gallery")}
                           value={activeItem?.imageMeta?.[i]?.alt || ""}
                           disabled={Boolean(activeItem?.imageMeta?.[i]?.decorative)}
                           onChange={(val) =>
@@ -582,11 +582,11 @@ const General = ({
                           }
                           help={__(
                             "Describes this image for screen readers and search engines.",
-                            "image-gallery",
+                            "3d-image-gallery",
                           )}
                         />
                         <ToggleControl
-                          label={__("Decorative image (no alt text)", "image-gallery")}
+                          label={__("Decorative image (no alt text)", "3d-image-gallery")}
                           checked={Boolean(activeItem?.imageMeta?.[i]?.decorative)}
                           onChange={(val) =>
                             setImageMetaField(activeIndex, i, "decorative", val)
@@ -601,10 +601,10 @@ const General = ({
                     className="addItem bulkAddItem"
                     style={{ marginTop: "8px", gap: "8px" }}>
                     <Button
-                      label={__("Add Image", "image-gallery")}
+                      label={__("Add Image", "3d-image-gallery")}
                       onClick={() => updateGallery("images", [...images, ""])}>
                       <Dashicon icon="plus" />
-                      {__("Add Image", "image-gallery")}
+                      {__("Add Image", "3d-image-gallery")}
                     </Button>
 
                     <MediaUploadCheck>
@@ -626,10 +626,10 @@ const General = ({
                         multiple="add"
                         render={({ open }) => (
                           <Button
-                            label={__("Bulk Add Images", "image-gallery")}
+                            label={__("Bulk Add Images", "3d-image-gallery")}
                             onClick={open}>
                             <Dashicon icon="images-alt2" />
-                            {__("Bulk Add Images", "image-gallery")}
+                            {__("Bulk Add Images", "3d-image-gallery")}
                           </Button>
                         )}
                       />
@@ -639,7 +639,7 @@ const General = ({
                   {albums?.length > 0 && (
                     <div className="ig-item-albums mt20">
                       <Label className="mb5">
-                        {__("Assign to Albums:", "image-gallery")}
+                        {__("Assign to Albums:", "3d-image-gallery")}
                       </Label>
                       <div className="ig-item-album-list">
                         {albums.map((albumName) => {
@@ -677,7 +677,7 @@ const General = ({
                   />
 
                   <ColorsControl
-                    label={__("Button Colors:", "image-gallery")}
+                    label={__("Button Colors:", "3d-image-gallery")}
                     value={btnColors}
                     onChange={(val) => updateGallery("btnColors", val)}
                     defaults={{
@@ -690,19 +690,19 @@ const General = ({
                   <PanelRow className="itemAction mt20">
                     <Button
                       className="removeItem"
-                      label={__("Remove", "image-gallery")}
+                      label={__("Remove", "3d-image-gallery")}
                       onClick={removeGallery}>
                       {/* <Dashicon icon="no" /> */}
                       {closeIcon}
-                      {__("Remove", "image-gallery")}
+                      {__("Remove", "3d-image-gallery")}
                     </Button>
 
                     <Button
                       className="duplicateItem"
-                      label={__("Duplicate", "image-gallery")}
+                      label={__("Duplicate", "3d-image-gallery")}
                       onClick={duplicateGallery}>
                       {gearIcon}
-                      {__("Duplicate", "image-gallery")}
+                      {__("Duplicate", "3d-image-gallery")}
                     </Button>
                   </PanelRow>
                 </div>
@@ -710,10 +710,10 @@ const General = ({
 
             <div className="addItem bulkAddItem">
               <Button
-                label={__("Add New Gallery Item", "image-gallery")}
+                label={__("Add New Gallery Item", "3d-image-gallery")}
                 onClick={addGalleryItem}>
                 <Dashicon icon="plus" />
-                {__("Add New Gallery Item", "image-gallery")}
+                {__("Add New Gallery Item", "3d-image-gallery")}
               </Button>
 
               <MediaUploadCheck>
@@ -723,10 +723,10 @@ const General = ({
                   multiple="add"
                   render={({ open }) => (
                     <Button
-                      label={__("Bulk Add from Media Library", "image-gallery")}
+                      label={__("Bulk Add from Media Library", "3d-image-gallery")}
                       onClick={open}>
                       <Dashicon icon="admin-media" />
-                      {__("Bulk Add from Media Library", "image-gallery")}
+                      {__("Bulk Add from Media Library", "3d-image-gallery")}
                     </Button>
                   )}
                 />
@@ -736,10 +736,10 @@ const General = ({
 
           <PanelBody
             className="bPlPanelBody"
-            title={__("Gallery Settings", "image-gallery")}
+            title={__("Gallery Settings", "3d-image-gallery")}
             initialOpen={false}>
             <Label className="mb5">
-              {__("Slide Speed (in seconds):", "image-gallery")}
+              {__("Slide Speed (in seconds):", "3d-image-gallery")}
             </Label>
             <RangeControl
               value={slideSpeed}
@@ -752,15 +752,15 @@ const General = ({
 
             <SelectControl
               className="mt20"
-              label={__("Aspect Ratio", "image-gallery")}
+              label={__("Aspect Ratio", "3d-image-gallery")}
               value={aspectRatio}
               options={[
-                { label: __("Original (Custom Height)", "image-gallery"), value: "original" },
-                { label: __("Square (1:1)", "image-gallery"), value: "1 / 1" },
-                { label: __("Standard (4:3)", "image-gallery"), value: "4 / 3" },
-                { label: __("Widescreen (16:9)", "image-gallery"), value: "16 / 9" },
-                { label: __("Classic Photo (3:2)", "image-gallery"), value: "3 / 2" },
-                { label: __("Portrait (9:16)", "image-gallery"), value: "9 / 16" },
+                { label: __("Original (Custom Height)", "3d-image-gallery"), value: "original" },
+                { label: __("Square (1:1)", "3d-image-gallery"), value: "1 / 1" },
+                { label: __("Standard (4:3)", "3d-image-gallery"), value: "4 / 3" },
+                { label: __("Widescreen (16:9)", "3d-image-gallery"), value: "16 / 9" },
+                { label: __("Classic Photo (3:2)", "3d-image-gallery"), value: "3 / 2" },
+                { label: __("Portrait (9:16)", "3d-image-gallery"), value: "9 / 16" },
               ]}
               onChange={(val) => setAttributes({ aspectRatio: val })}
             />
@@ -768,12 +768,12 @@ const General = ({
             {aspectRatio !== "original" && (
               <SelectControl
                 className="mt10"
-                label={__("Thumbnail Object Fit", "image-gallery")}
+                label={__("Thumbnail Object Fit", "3d-image-gallery")}
                 value={objectFit}
                 options={[
-                  { label: __("Cover (Crop to fill)", "image-gallery"), value: "cover" },
-                  { label: __("Contain (Fit inside)", "image-gallery"), value: "contain" },
-                  { label: __("Fill (Stretch)", "image-gallery"), value: "fill" },
+                  { label: __("Cover (Crop to fill)", "3d-image-gallery"), value: "cover" },
+                  { label: __("Contain (Fit inside)", "3d-image-gallery"), value: "contain" },
+                  { label: __("Fill (Stretch)", "3d-image-gallery"), value: "fill" },
                 ]}
                 onChange={(val) => setAttributes({ objectFit: val })}
               />
@@ -782,7 +782,7 @@ const General = ({
             {(!aspectRatio || aspectRatio === "original") && (
               <UnitControl
                 className="mt20"
-                label={__("Item Height:", "image-gallery")}
+                label={__("Item Height:", "3d-image-gallery")}
                 labelPosition="left"
                 value={itemHeight}
                 onChange={(val) => setAttributes({ itemHeight: val })}
@@ -793,10 +793,10 @@ const General = ({
 
           <PanelBody
             className="bPlPanelBody"
-            title={__("Layout Settings", "image-gallery")}
+            title={__("Layout Settings", "3d-image-gallery")}
             initialOpen={false}>
             <PanelRow>
-              <Label className="mb5">{__("Columns:", "image-gallery")}</Label>
+              <Label className="mb5">{__("Columns:", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <RangeControl
@@ -814,7 +814,7 @@ const General = ({
 
             <UnitControl
               className="mt20"
-              label={__("Column Gap:", "image-gallery")}
+              label={__("Column Gap:", "3d-image-gallery")}
               labelPosition="left"
               value={columnGap}
               onChange={(val) => setAttributes({ columnGap: val })}
@@ -823,7 +823,7 @@ const General = ({
 
             <UnitControl
               className="mt20"
-              label={__("Row Gap:", "image-gallery")}
+              label={__("Row Gap:", "3d-image-gallery")}
               labelPosition="left"
               value={rowGap}
               onChange={(val) => setAttributes({ rowGap: val })}
@@ -837,88 +837,88 @@ const General = ({
         <>
           <PanelBody
             className="bPlPanelBody"
-            title={__("Advanced Settings", "image-gallery")}
+            title={__("Advanced Settings", "3d-image-gallery")}
             initialOpen={false}>
             <ToggleControl
-              label={__("Disable Right Click", "image-gallery")}
+              label={__("Disable Right Click", "3d-image-gallery")}
               checked={disableRightClick}
               onChange={(val) => setAttributes({ disableRightClick: val })}
               help={__(
                 "Prevent visitors from downloading images via right-click.",
-                "image-gallery",
+                "3d-image-gallery",
               )}
             />
             <ToggleControl
-              label={__("Enable Lightbox Popup", "image-gallery")}
+              label={__("Enable Lightbox Popup", "3d-image-gallery")}
               checked={enableLightbox}
               onChange={(val) => setAttributes({ enableLightbox: val })}
             />
             {enableLightbox && (
               <>
                 <ToggleControl
-                  label={__("Show Lightbox Image Counter", "image-gallery")}
+                  label={__("Show Lightbox Image Counter", "3d-image-gallery")}
                   checked={showLightboxCounter}
                   onChange={(val) => setAttributes({ showLightboxCounter: val })}
                   help={__(
                     "Display current image index and total count (e.g. 1 / 10).",
-                    "image-gallery"
+                    "3d-image-gallery"
                   )}
                 />
                 <ToggleControl
-                  label={__("Show Lightbox Fullscreen Button", "image-gallery")}
+                  label={__("Show Lightbox Fullscreen Button", "3d-image-gallery")}
                   checked={showLightboxFullscreen}
                   onChange={(val) => setAttributes({ showLightboxFullscreen: val })}
                   help={__(
                     "Allow visitors to expand the image popup to full screen.",
-                    "image-gallery"
+                    "3d-image-gallery"
                   )}
                 />
                 <ToggleControl
-                  label={__("Show Lightbox Download Button", "image-gallery")}
+                  label={__("Show Lightbox Download Button", "3d-image-gallery")}
                   checked={showLightboxDownload}
                   onChange={(val) => setAttributes({ showLightboxDownload: val })}
                   help={__(
                     "Allow visitors to download the full-resolution image.",
-                    "image-gallery"
+                    "3d-image-gallery"
                   )}
                 />
                 <ToggleControl
-                  label={__("Show Lightbox Share / Copy Link Button", "image-gallery")}
+                  label={__("Show Lightbox Share / Copy Link Button", "3d-image-gallery")}
                   checked={showLightboxShare}
                   onChange={(val) => setAttributes({ showLightboxShare: val })}
                   help={__(
                     "Allow visitors to share or copy the direct image link.",
-                    "image-gallery"
+                    "3d-image-gallery"
                   )}
                 />
               </>
             )}
             <ToggleControl
-              label={__("Enable Load More", "image-gallery")}
+              label={__("Enable Load More", "3d-image-gallery")}
               checked={enableLoadMore}
               onChange={(val) => setAttributes({ enableLoadMore: val })}
               help={__(
                 "Improve performance by loading a limited number of images initially.",
-                "image-gallery",
+                "3d-image-gallery",
               )}
             />
             {enableLoadMore && (
               <>
                 <RangeControl
-                  label={__("Images Per Load", "image-gallery")}
+                  label={__("Images Per Load", "3d-image-gallery")}
                   value={imagesPerLoad}
                   onChange={(val) => setAttributes({ imagesPerLoad: val })}
                   min={1}
                   max={50}
                 />
                 <TextControl
-                  label={__("Load More Button Text", "image-gallery")}
+                  label={__("Load More Button Text", "3d-image-gallery")}
                   value={loadMoreBtnText}
                   onChange={(val) => setAttributes({ loadMoreBtnText: val })}
                 />
                 <div style={{ marginTop: "15px" }}>
                   <ColorsControl
-                    label={__("Button Colors:", "image-gallery")}
+                    label={__("Button Colors:", "3d-image-gallery")}
                     value={loadMoreBtnColors}
                     onChange={(val) =>
                       setAttributes({ loadMoreBtnColors: val })
@@ -931,7 +931,7 @@ const General = ({
                   />
                 </div>
                 <RangeControl
-                  label={__("Button Font Size", "image-gallery")}
+                  label={__("Button Font Size", "3d-image-gallery")}
                   value={loadMoreBtnTypo?.fontSize}
                   onChange={(val) =>
                     setAttributes({
@@ -942,7 +942,7 @@ const General = ({
                   max={50}
                 />
                 <RangeControl
-                  label={__("Button Border Radius", "image-gallery")}
+                  label={__("Button Border Radius", "3d-image-gallery")}
                   value={loadMoreBtnTypo?.borderRadius}
                   onChange={(val) =>
                     setAttributes({
@@ -961,10 +961,10 @@ const General = ({
 
           <PanelBody
             className="bPlPanelBody"
-            title={__("Albums & Filter Bar", "image-gallery")}
+            title={__("Albums & Filter Bar", "3d-image-gallery")}
             initialOpen={false}>
             <ToggleControl
-              label={__("Enable Filter Bar", "image-gallery")}
+              label={__("Enable Filter Bar", "3d-image-gallery")}
               checked={filter?.display || false}
               onChange={(display) =>
                 setAttributes({ filter: { ...filter, display } })
@@ -974,19 +974,19 @@ const General = ({
             {filter?.display && (
               <>
                 <TextControl
-                  label={__('"All" Button Text', "image-gallery")}
+                  label={__('"All" Button Text', "3d-image-gallery")}
                   value={filter?.allText || "All"}
                   onChange={(allText) =>
                     setAttributes({ filter: { ...filter, allText } })
                   }
                 />
                 <SelectControl
-                  label={__("Filter Alignment", "image-gallery")}
+                  label={__("Filter Alignment", "3d-image-gallery")}
                   value={filter?.align || "center"}
                   options={[
-                    { label: __("Left", "image-gallery"), value: "left" },
-                    { label: __("Center", "image-gallery"), value: "center" },
-                    { label: __("Right", "image-gallery"), value: "right" },
+                    { label: __("Left", "3d-image-gallery"), value: "left" },
+                    { label: __("Center", "3d-image-gallery"), value: "center" },
+                    { label: __("Right", "3d-image-gallery"), value: "right" },
                   ]}
                   onChange={(align) =>
                     setAttributes({ filter: { ...filter, align } })
@@ -997,11 +997,11 @@ const General = ({
 
             <div className="ig-album-manager">
               <Label className="mb5">
-                {__("Manage Albums / Categories:", "image-gallery")}
+                {__("Manage Albums / Categories:", "3d-image-gallery")}
               </Label>
               <div className="ig-album-add-row">
                 <TextControl
-                  placeholder={__("New album name...", "image-gallery")}
+                  placeholder={__("New album name...", "3d-image-gallery")}
                   value={newAlbumName}
                   onChange={setNewAlbumName}
                   onKeyDown={(e) => {
@@ -1012,7 +1012,7 @@ const General = ({
                   }}
                 />
                 <Button isPrimary onClick={addAlbum}>
-                  {__("Add", "image-gallery")}
+                  {__("Add", "3d-image-gallery")}
                 </Button>
               </div>
 
@@ -1024,7 +1024,7 @@ const General = ({
                       <Button
                         className="ig-album-remove"
                         onClick={() => removeAlbum(i)}
-                        label={__("Delete album", "image-gallery")}>
+                        label={__("Delete album", "3d-image-gallery")}>
                         <Dashicon icon="no" size={14} />
                       </Button>
                     </span>
@@ -1036,10 +1036,10 @@ const General = ({
 
           <PanelBody
             className="bPlPanelBody"
-            title={__("Watermark", "image-gallery")}
+            title={__("Watermark", "3d-image-gallery")}
             initialOpen={false}>
             <ToggleControl
-              label={__("Enable Watermark", "image-gallery")}
+              label={__("Enable Watermark", "3d-image-gallery")}
               checked={watermark?.enable || false}
               onChange={(enable) =>
                 setAttributes({ watermark: { ...watermark, enable } })
@@ -1049,12 +1049,12 @@ const General = ({
             {watermark?.enable && (
               <>
                 <SelectControl
-                  label={__("Watermark Type", "image-gallery")}
+                  label={__("Watermark Type", "3d-image-gallery")}
                   value={watermark?.type || "text"}
                   options={[
-                    { label: __("Text", "image-gallery"), value: "text" },
+                    { label: __("Text", "3d-image-gallery"), value: "text" },
                     {
-                      label: __("Image / Logo", "image-gallery"),
+                      label: __("Image / Logo", "3d-image-gallery"),
                       value: "image",
                     },
                   ]}
@@ -1065,7 +1065,7 @@ const General = ({
 
                 {watermark?.type === "image" ? (
                   <InlineMediaUpload
-                    label={__("Watermark Logo", "image-gallery")}
+                    label={__("Watermark Logo", "3d-image-gallery")}
                     value={watermark?.image || ""}
                     types={["image"]}
                     onChange={(image) =>
@@ -1075,7 +1075,7 @@ const General = ({
                 ) : (
                   <>
                     <TextControl
-                      label={__("Watermark Text", "image-gallery")}
+                      label={__("Watermark Text", "3d-image-gallery")}
                       value={watermark?.text || ""}
                       onChange={(text) =>
                         setAttributes({ watermark: { ...watermark, text } })
@@ -1083,7 +1083,7 @@ const General = ({
                     />
 
                     <RangeControl
-                      label={__("Font Size (px)", "image-gallery")}
+                      label={__("Font Size (px)", "3d-image-gallery")}
                       value={watermark?.fontSize || 14}
                       onChange={(fontSize) =>
                         setAttributes({ watermark: { ...watermark, fontSize } })
@@ -1093,7 +1093,7 @@ const General = ({
                     />
 
                     <ColorsControl
-                      label={__("Text Color", "image-gallery")}
+                      label={__("Text Color", "3d-image-gallery")}
                       value={{ color: watermark?.color || "#ffffff" }}
                       onChange={(col) =>
                         setAttributes({
@@ -1108,27 +1108,27 @@ const General = ({
                 )}
 
                 <SelectControl
-                  label={__("Position", "image-gallery")}
+                  label={__("Position", "3d-image-gallery")}
                   value={watermark?.position || "bottom-right"}
                   options={[
                     {
-                      label: __("Bottom Right", "image-gallery"),
+                      label: __("Bottom Right", "3d-image-gallery"),
                       value: "bottom-right",
                     },
                     {
-                      label: __("Bottom Left", "image-gallery"),
+                      label: __("Bottom Left", "3d-image-gallery"),
                       value: "bottom-left",
                     },
                     {
-                      label: __("Top Right", "image-gallery"),
+                      label: __("Top Right", "3d-image-gallery"),
                       value: "top-right",
                     },
                     {
-                      label: __("Top Left", "image-gallery"),
+                      label: __("Top Left", "3d-image-gallery"),
                       value: "top-left",
                     },
                     {
-                      label: __("Center", "image-gallery"),
+                      label: __("Center", "3d-image-gallery"),
                       value: "center",
                     },
                   ]}
@@ -1138,7 +1138,7 @@ const General = ({
                 />
 
                 <RangeControl
-                  label={__("Opacity", "image-gallery")}
+                  label={__("Opacity", "3d-image-gallery")}
                   value={
                     watermark?.opacity !== undefined ? watermark.opacity : 0.7
                   }
@@ -1151,19 +1151,19 @@ const General = ({
                 />
 
                 <SelectControl
-                  label={__("Apply On", "image-gallery")}
+                  label={__("Apply On", "3d-image-gallery")}
                   value={watermark?.applyOn || "both"}
                   options={[
                     {
-                      label: __("Both Gallery & Lightbox", "image-gallery"),
+                      label: __("Both Gallery & Lightbox", "3d-image-gallery"),
                       value: "both",
                     },
                     {
-                      label: __("Gallery Cards Only", "image-gallery"),
+                      label: __("Gallery Cards Only", "3d-image-gallery"),
                       value: "gallery",
                     },
                     {
-                      label: __("Lightbox Popup Only", "image-gallery"),
+                      label: __("Lightbox Popup Only", "3d-image-gallery"),
                       value: "popup",
                     },
                   ]}

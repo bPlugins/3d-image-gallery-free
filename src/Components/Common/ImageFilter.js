@@ -11,7 +11,7 @@ const ImageFilter = ({
     return null;
   }
 
-  const { allText = __("All", "image-gallery"), align = "center", margin = {} } =
+  const { allText = __("All", "3d-image-gallery"), align = "center", margin = {} } =
     filter;
 
   return (

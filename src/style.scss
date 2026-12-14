@@ -5,58 +5,6 @@ $primaryColor: #146ef5;
   font-family: dashicons !important;
 }
 
-// Premium Overlay
-.bpl-premium-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  border-radius: inherit;
-  pointer-events: all;
-
-  .bpl-premium-badge {
-    background: #00a0d2;
-    color: #fff !important;
-    padding: 10px 20px;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    font-weight: 600;
-    font-size: 14px;
-    white-space: nowrap;
-    text-decoration: none !important;
-    cursor: pointer;
-    transition: all 0.3s ease;
-
-    &:hover {
-      background: #008cb8;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-
-    .dashicons {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-      color: #fff !important;
-    }
-  }
-}
-
 /*
  * `minmax(0, 1fr)`, not `minmax(240px, 1fr)`. A track's minimum in CSS Grid
  * is a hard floor -- when `columns * 240px` doesn't fit the block's own

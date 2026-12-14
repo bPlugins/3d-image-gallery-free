@@ -146,7 +146,7 @@ const GalleryHeader = ({
         <button
           className="btnShare"
           onClick={onShare}
-          aria-label={__("Share image link", "image-gallery")}
+          aria-label={__("Share image link", "3d-image-gallery")}
           style={{
             width: "24px",
             height: "24px",
@@ -175,7 +175,7 @@ const GalleryHeader = ({
         <button
           className="btnDownload"
           onClick={onDownload}
-          aria-label={__("Download image", "image-gallery")}
+          aria-label={__("Download image", "3d-image-gallery")}
           style={{
             width: "24px",
             height: "24px",
@@ -206,8 +206,8 @@ const GalleryHeader = ({
           onClick={onFullscreen}
           aria-label={
             isFullscreen
-              ? __("Exit full screen", "image-gallery")
-              : __("Full screen", "image-gallery")
+              ? __("Exit full screen", "3d-image-gallery")
+              : __("Full screen", "3d-image-gallery")
           }
           style={{
             width: "24px",
@@ -248,7 +248,7 @@ const GalleryHeader = ({
         <button
           className="btnClose"
           onClick={onClick}
-          aria-label={__("Close", "image-gallery")}>
+          aria-label={__("Close", "3d-image-gallery")}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -595,7 +595,7 @@ const Gallery = ({
           url,
         })
         .catch(() => {
-          setToastMessage(__("Link copied to clipboard!", "image-gallery"));
+          setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
           setTimeout(() => setToastMessage(null), 2500);
           if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(url).catch(() => {});
@@ -604,7 +604,7 @@ const Gallery = ({
       return;
     }
 
-    setToastMessage(__("Link copied to clipboard!", "image-gallery"));
+    setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
     setTimeout(() => setToastMessage(null), 2500);
 
     if (navigator.clipboard?.writeText) {
@@ -703,7 +703,7 @@ const Gallery = ({
               tabIndex={isPopup ? 0 : undefined}
               aria-label={
                 isPopup
-                  ? item?.title || __("Open image", "image-gallery")
+                  ? item?.title || __("Open image", "3d-image-gallery")
                   : undefined
               }
               onKeyDown={
@@ -724,7 +724,7 @@ const Gallery = ({
                 wrapper={galleryItemRefs.current[originalIndex]}
                 container={galleryImgContainerRefs.current[originalIndex]}
                 loadCount={galleryImgLoadCountRefs.current[originalIndex]}
-                altText={item?.title || __("Gallery image", "image-gallery")}
+                altText={item?.title || __("Gallery image", "3d-image-gallery")}
                 watermark={watermark}
                 location="gallery"
               />
@@ -779,7 +779,7 @@ const Gallery = ({
           onTouchEnd={onTouchEnd}
           role="dialog"
           aria-modal="true"
-          aria-label={popupItem?.title || __("Image viewer", "image-gallery")}>
+          aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}>
           <div className="popupContent">
             <div
               className={`galleryItem ${
@@ -797,7 +797,7 @@ const Gallery = ({
                 container={popupImgContainer}
                 loadCount={popupImgLoadCount}
                 altText={
-                  popupItem?.title || __("Gallery image", "image-gallery")
+                  popupItem?.title || __("Gallery image", "3d-image-gallery")
                 }
                 eager
                 watermark={watermark}
@@ -850,7 +850,7 @@ const Gallery = ({
                         <nav className="controls">
                           <button
                             className="control controlArrow"
-                            aria-label={__("Previous image", "image-gallery")}
+                            aria-label={__("Previous image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
                                 startPopupInterval,
@@ -868,7 +868,7 @@ const Gallery = ({
                               }`}
                               aria-label={sprintf(
                                 /* translators: %d: image number */
-                                __("Go to image %d", "image-gallery"),
+                                __("Go to image %d", "3d-image-gallery"),
                                 i + 1,
                               )}
                               aria-current={
@@ -880,7 +880,7 @@ const Gallery = ({
                           ))}
                           <button
                             className="control controlArrow"
-                            aria-label={__("Next image", "image-gallery")}
+                            aria-label={__("Next image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
                                 startPopupInterval,
@@ -899,7 +899,7 @@ const Gallery = ({
                             className="control controlArrow"
                             aria-label={__(
                               "Previous gallery item",
-                              "image-gallery",
+                              "3d-image-gallery",
                             )}
                             onClick={() => navigateItem(-1)}>
                             &#8592;
@@ -914,7 +914,7 @@ const Gallery = ({
                               }`}
                               aria-label={sprintf(
                                 /* translators: %d: item number */
-                                __("Go to item %d", "image-gallery"),
+                                __("Go to item %d", "3d-image-gallery"),
                                 i + 1,
                               )}
                               aria-current={
@@ -933,7 +933,7 @@ const Gallery = ({
                             className="control controlArrow"
                             aria-label={__(
                               "Next gallery item",
-                              "image-gallery",
+                              "3d-image-gallery",
                             )}
                             onClick={() => navigateItem(1)}>
                             &#8594;

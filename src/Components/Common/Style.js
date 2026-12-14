@@ -12,6 +12,10 @@ import {
   tabBreakpoint,
 } from "../../../../bpl-tools/utils/data";
 
+// Google Fonts load only after the site owner turns them on in the dashboard.
+const googleFontLink = (typo) =>
+  window.igbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
+
 const Style = ({ attributes, clientId }) => {
   const {
     gallery = [],
@@ -214,22 +218,20 @@ const Style = ({ attributes, clientId }) => {
         dangerouslySetInnerHTML={safeStyleHtml({
           __html: `
           
-            ${getTypoCSS("", titleTypo)?.googleFontLink || ""}
-            ${getTypoCSS("", subtitleTypo)?.googleFontLink || ""}
+            ${googleFontLink(titleTypo)}
+            ${googleFontLink(subtitleTypo)}
           
-			${getTypoCSS("", title?.typography)?.googleFontLink}
-			${getTypoCSS("", description?.typography)?.googleFontLink}
+			${googleFontLink(title?.typography)}
+			${googleFontLink(description?.typography)}
 
      
-      ${getTypoCSS("", date?.typography)?.googleFontLink}
-      ${getTypoCSS("", modalTitle?.typography)?.googleFontLink}
-      ${getTypoCSS("", modalDescription?.typography)?.googleFontLink}
+      ${googleFontLink(date?.typography)}
+      ${googleFontLink(modalTitle?.typography)}
+      ${googleFontLink(modalDescription?.typography)}
 
 
-      ${getTypoCSS("", title?.typography)?.googleFontLink}
 
    
-      ${getTypoCSS("", title?.typography)?.googleFontLink}
        
 
 

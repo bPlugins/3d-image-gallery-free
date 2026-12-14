@@ -113,7 +113,7 @@ const GalleryPanel = ({
   return (
     <div>
       <InlineMediaUpload
-        label={__("Image", "image-gallery")}
+        label={__("Image", "3d-image-gallery")}
         value={items[index]?.url}
         onChange={changeImageUrl}
         type="image"
@@ -126,7 +126,7 @@ const GalleryPanel = ({
         <>
           <InputControl
             type="text"
-            label={__("Title", "image-gallery")}
+            label={__("Title", "3d-image-gallery")}
             value={items[index]?.title}
             onChange={(title) => updateGalleryItems("title", title)}
           />
@@ -136,17 +136,17 @@ const GalleryPanel = ({
       <div style={{ marginTop: "20px" }}></div>
 
       <TextControl
-        label={__("Alt Text", "image-gallery")}
+        label={__("Alt Text", "3d-image-gallery")}
         value={items[index]?.alt || ""}
         disabled={Boolean(items[index]?.decorative)}
         onChange={(val) => updateGalleryItems("alt", val)}
         help={__(
           "Describes the image for screen readers and search engines.",
-          "image-gallery",
+          "3d-image-gallery",
         )}
       />
       <ToggleControl
-        label={__("Decorative image (no alt text)", "image-gallery")}
+        label={__("Decorative image (no alt text)", "3d-image-gallery")}
         checked={Boolean(items[index]?.decorative)}
         onChange={(val) => updateGalleryItems("decorative", val)}
       />
@@ -156,7 +156,7 @@ const GalleryPanel = ({
         <>
           <TextareaControl
             type="text"
-            label={__("Subtitle", "image-gallery")}
+            label={__("Subtitle", "3d-image-gallery")}
             value={items[index]?.description}
             onChange={(description) =>
               updateGalleryItems("description", description)
@@ -166,10 +166,10 @@ const GalleryPanel = ({
           />
           <div style={{ marginTop: "20px" }}></div>
           <TextControl
-            label={__("Custom Link", "image-gallery")}
+            label={__("Custom Link", "3d-image-gallery")}
             value={items[index]?.link || ""}
             onChange={(link) => updateGalleryItems("link", link)}
-            help={__("If provided, clicking this item will open the link.", "image-gallery")}
+            help={__("If provided, clicking this item will open the link.", "3d-image-gallery")}
           />
         </>
       )}
@@ -182,7 +182,7 @@ const GalleryPanel = ({
           {(attributes?.showDate ?? premiumProps?.rootAttributes?.imagesData?.showDate) && (
             <div className="ig-item-date-section">
               <SelectControl
-                label={__("Date Format", "image-gallery")}
+                label={__("Date Format", "3d-image-gallery")}
                 id={`format-select-${index}`}
                 value={dateFormat}
                 options={formatOptions}
@@ -190,7 +190,7 @@ const GalleryPanel = ({
               />
               
               <div style={{ marginTop: "10px" }}>
-                <Label className="mb5">{__("Item Date:", "image-gallery")}</Label>
+                <Label className="mb5">{__("Item Date:", "3d-image-gallery")}</Label>
                 <div style={{ width: "100%", marginTop: "4px" }}>
                   <input
                     type="date"
@@ -217,7 +217,7 @@ const GalleryPanel = ({
           {premiumProps?.rootAttributes?.albums?.length > 0 && (
             <div className="ig-item-albums">
               <Label className="mb5">
-                {__("Assign to Albums:", "image-gallery")}
+                {__("Assign to Albums:", "3d-image-gallery")}
               </Label>
               <div className="ig-item-album-list">
                 {premiumProps.rootAttributes.albums.map((albumName) => {

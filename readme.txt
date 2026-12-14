@@ -75,7 +75,7 @@ Need more? Pro unlocks advanced layouts including Masonry, Dynamic Motion, 3D Pa
 4. Add titles and subtitles, set columns, styling, and enable the lightbox popup from the block settings panel.
 5. Preview your gallery on different devices, then hit **Publish**.
 
-**Note:** If you select a Pro layout (such as Masonry or 3D Parallax) in the free version, a placeholder block appears with a [Get Premium](https://bplugins.com/products/3d-image-gallery/pricing/) button – you can remove it if you choose not to upgrade.
+**Note:** Layouts that are only in Image Gallery Block Pro do not appear in the free plugin. You can see them on the [pricing page](https://bplugins.com/products/3d-image-gallery/pricing/).
 
 [**Live Demo**](https://bblockswp.com/demo/image-gallery-default/) | [**Get Image Gallery Block PRO**](https://bplugins.com/products/3d-image-gallery/pricing/)
 
@@ -222,45 +222,40 @@ To build the plugin from source:
 
 Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 
+== External Services ==
+
+Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photos ship with the plugin.
+
+= Google Fonts =
+* (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Load Google Fonts for typography" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
+* Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+
+= Plugin dashboard (Help & Demos) =
+They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
+
 == Third-Party Libraries ==
 
 This plugin uses the following third-party libraries:
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
+* [Lucide](https://lucide.dev) icons via lucide-react 0.525.0 - ISC License (bundled in the block scripts, used in the lightbox).
+* [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker).
+* [react-datepicker](https://github.com/Hacker0x01/react-datepicker) 8.4.0 - MIT License (bundled in the block editor script, used for the date field).
+* Sample photos - [WordPress Photo Directory](https://wordpress.org/photos/), CC0 (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-As the external service functionality is handled by bpl-tools as a third-party library, the following services are utilized:
-
-= bPlugins API =
-* Service URL: https://api.bplugins.com
-* Purpose: The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* Data Sent: Only the plugin slug is transmitted; no personal or site data is collected.
-* Terms of Service: https://bplugins.com/terms-of-service/
-* Privacy Policy: https://bplugins.com/privacy-policy/
-
-= WordPress.org Plugins API =
-* Service URL: https://api.wordpress.org/plugins/info/1.2/
-* Purpose: The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* Data Sent: Plugin slugs and author name; no personal or site data is collected.
-* Terms of Service: https://wordpress.org/about/tos/
-* Privacy Policy: https://wordpress.org/about/privacy/
-
-= Freemius API =
-* Service URL: https://api.freemius.com
-* Purpose: Handles license activation, premium feature verification, update checks, and opt-in telemetry for both free and pro versions.
-* Data Sent: Site URL, admin email, license keys, and version numbers.
-* Terms of Service: https://freemius.com/terms/
-* Privacy Policy: https://freemius.com/privacy/
+* External Services: None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
 
 == Changelog ==
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
+* Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
 = 2.4.4 - 30 November 2026 =
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.

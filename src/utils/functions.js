@@ -17,7 +17,7 @@ import { gearIcon } from "../../../bpl-tools/utils/icons";
 const CustomShadowControl = (props) => {
   const {
     className = "",
-    label = __("Shadow"),
+    label = __("Shadow", "3d-image-gallery"),
     value,
     onChange,
     type = "box",
@@ -129,7 +129,7 @@ const CustomShadowControl = (props) => {
           <>
             {shadow.length > 1 && (
               <PanelRow>
-                <Label>{__("Shadow:")}</Label>
+                <Label>{__("Shadow:", "3d-image-gallery")}</Label>
                 <BButtonGroup
                   value={activeIndex}
                   onChange={(val) => setActiveIndex(val)}
@@ -146,7 +146,7 @@ const CustomShadowControl = (props) => {
               <>
                 <PanelRow>
                   <UnitControl
-                    label={__("Horizontal Offset:")}
+                    label={__("Horizontal Offset:", "3d-image-gallery")}
                     labelPosition="left"
                     value={hOffset}
                     onChange={(val) => updateShadow("hOffset", val)}
@@ -159,7 +159,7 @@ const CustomShadowControl = (props) => {
 
                 <PanelRow>
                   <UnitControl
-                    label={__("Vertical Offset:")}
+                    label={__("Vertical Offset:", "3d-image-gallery")}
                     labelPosition="left"
                     value={vOffset}
                     onChange={(val) => updateShadow("vOffset", val)}
@@ -172,7 +172,7 @@ const CustomShadowControl = (props) => {
 
                 <PanelRow>
                   <UnitControl
-                    label={__("Blur:")}
+                    label={__("Blur:", "3d-image-gallery")}
                     labelPosition="left"
                     value={blur}
                     onChange={(val) => updateShadow("blur", val)}
@@ -181,12 +181,12 @@ const CustomShadowControl = (props) => {
                   {blur && blur !== getDefault("blur") && resetValue("blur")}
                 </PanelRow>
 
-                <small>{__("Blur cannot be negative value!")}</small>
+                <small>{__("Blur cannot be negative value!", "3d-image-gallery")}</small>
 
                 {type === "box" && (
                   <PanelRow>
                     <UnitControl
-                      label={__("Spreed:")}
+                      label={__("Spreed:", "3d-image-gallery")}
                       labelPosition="left"
                       value={spreed}
                       onChange={(val) => updateShadow("spreed", val)}
@@ -199,7 +199,7 @@ const CustomShadowControl = (props) => {
                 )}
 
                 <ColorControl
-                  label={__("Color:")}
+                  label={__("Color:", "3d-image-gallery")}
                   value={color}
                   onChange={(val) => updateShadow("color", val)}
                   defaultColor={getDefault("color")}
@@ -207,7 +207,7 @@ const CustomShadowControl = (props) => {
 
                 {type === "box" && (
                   <ToggleControl
-                    label={__("Shadow Inset?")}
+                    label={__("Shadow Inset?", "3d-image-gallery")}
                     checked={isInset}
                     onChange={(val) => updateShadow("isInset", val)}
                   />
@@ -216,13 +216,13 @@ const CustomShadowControl = (props) => {
                 <PanelRow className="itemAction mt20">
                   {shadow.length > 1 && (
                     <Button className="removeItem" onClick={removeShadow}>
-                      <Dashicon icon="no" /> {__("Remove")}
+                      <Dashicon icon="no" /> {__("Remove", "3d-image-gallery")}
                     </Button>
                   )}
 
                   <Button className="duplicateItem" onClick={duplicateShadow}>
                     {gearIcon}
-                    {__("Duplicate")}
+                    {__("Duplicate", "3d-image-gallery")}
                   </Button>
                 </PanelRow>
               </>
@@ -231,7 +231,7 @@ const CustomShadowControl = (props) => {
             <br />
             <div className="addItem">
               <Button onClick={addNewShadow}>
-                <Dashicon icon="plus" /> {__("Add New Shadow")}
+                <Dashicon icon="plus" /> {__("Add New Shadow", "3d-image-gallery")}
               </Button>
             </div>
           </>

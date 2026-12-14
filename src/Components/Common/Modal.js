@@ -84,7 +84,7 @@ export const Modal = ({
         title: title || document.title,
         url,
       }).catch(() => {
-        setToastMessage(__("Link copied to clipboard!", "image-gallery"));
+        setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
         setTimeout(() => setToastMessage(null), 2500);
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(url).catch(() => {});
@@ -93,7 +93,7 @@ export const Modal = ({
       return;
     }
 
-    setToastMessage(__("Link copied to clipboard!", "image-gallery"));
+    setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
     setTimeout(() => setToastMessage(null), 2500);
 
     if (navigator.clipboard?.writeText) {
@@ -187,7 +187,7 @@ export const Modal = ({
       className="fixed modal-container inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 transition-opacity duration-300"
       role="dialog"
       aria-modal="true"
-      aria-label={currentImage?.title || __("Image viewer", "image-gallery")}
+      aria-label={currentImage?.title || __("Image viewer", "3d-image-gallery")}
     >
       <div
         ref={modalRef}
@@ -222,7 +222,7 @@ export const Modal = ({
           {showShare && (
             <button
               onClick={() => handleShare(typeof currentImage === "string" ? currentImage : currentImage?.url, currentImage?.title)}
-              aria-label={__("Share image link", "image-gallery")}
+              aria-label={__("Share image link", "3d-image-gallery")}
               className="p-2 bg-black bg-opacity-50 icon-white rounded-full hover:bg-opacity-75 transition-all duration-200">
               <Share2 size={24} />
             </button>
@@ -230,7 +230,7 @@ export const Modal = ({
           {showDownload && (
             <button
               onClick={() => handleDownload(typeof currentImage === "string" ? currentImage : currentImage?.url, currentImage?.title)}
-              aria-label={__("Download image", "image-gallery")}
+              aria-label={__("Download image", "3d-image-gallery")}
               className="p-2 bg-black bg-opacity-50 icon-white rounded-full hover:bg-opacity-75 transition-all duration-200">
               <Download size={24} />
             </button>
@@ -240,8 +240,8 @@ export const Modal = ({
               onClick={toggleFullscreen}
               aria-label={
                 isFullscreen
-                  ? __("Exit full screen", "image-gallery")
-                  : __("Full screen", "image-gallery")
+                  ? __("Exit full screen", "3d-image-gallery")
+                  : __("Full screen", "3d-image-gallery")
               }
               className="p-2 bg-black bg-opacity-50 icon-white rounded-full hover:bg-opacity-75 transition-all duration-200">
               {isFullscreen ? <Minimize2 size={24} /> : <Maximize2 size={24} />}
@@ -250,7 +250,7 @@ export const Modal = ({
           <button
             ref={closeBtnRef}
             onClick={handleClose}
-            aria-label={__("Close", "image-gallery")}
+            aria-label={__("Close", "3d-image-gallery")}
             className="p-2 bg-black bg-opacity-50 icon-white rounded-full hover:bg-opacity-75 transition-all duration-200">
             <X size={24} />
           </button>
@@ -282,7 +282,7 @@ export const Modal = ({
         <div className="flex items-center justify-between w-full h-full">
           <button
             onClick={onPrev}
-            aria-label={__("Previous image", "image-gallery")}
+            aria-label={__("Previous image", "3d-image-gallery")}
             className="p-2 bg-black bg-opacity-50 icon-white rounded-full hover:bg-opacity-75 transition-all duration-200">
             <ChevronLeft size={32} />
           </button>
@@ -299,7 +299,7 @@ export const Modal = ({
 
           <button
             onClick={onNext}
-            aria-label={__("Next image", "image-gallery")}
+            aria-label={__("Next image", "3d-image-gallery")}
             className="p-2 bg-black bg-opacity-50 icon-white rounded-full hover:bg-opacity-75 transition-all duration-200">
             <ChevronRight size={32} />
           </button>

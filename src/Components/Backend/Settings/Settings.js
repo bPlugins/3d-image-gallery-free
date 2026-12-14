@@ -93,7 +93,7 @@ const Settings = ({
         {styleSl === "styleDefault" && (
           <ToolbarGroup className="bPlToolbar">
             <ToolbarButton
-              label={__("Add New Gallery Item", "image-gallery")}
+              label={__("Add New Gallery Item", "3d-image-gallery")}
               onClick={addGalleryItem}>
               <Dashicon icon="plus" />
             </ToolbarButton>

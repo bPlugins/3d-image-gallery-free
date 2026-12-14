@@ -9,9 +9,8 @@
  * product's dashboard reads as one family.
  *
  * The bPlugins mark (blue + orange) and the "bPlugins" wordmark are the paths
- * from the brand file, copied verbatim so the logo cannot drift from the
- * official one:
- * https://bplugins.com/wp-content/themes/b-technologies/assets/images/logo/logo-2-dark.svg
+ * from the bPlugins brand file (logo-2-dark.svg), copied verbatim so the logo
+ * cannot drift from the official one.
  *
  * Kept as a string rather than an imported .svg because `media.thumbnail`
  * takes a URL: @wordpress/scripts turns an SVG import into a React component,

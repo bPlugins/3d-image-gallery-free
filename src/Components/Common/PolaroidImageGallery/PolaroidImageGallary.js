@@ -101,7 +101,7 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
                 onClick={() => openModal(index)}
                 role="button"
                 tabIndex={0}
-                aria-label={image?.title || __("Open image", "image-gallery")}
+                aria-label={image?.title || __("Open image", "3d-image-gallery")}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();

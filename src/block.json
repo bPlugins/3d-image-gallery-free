@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "version": "2.4.5",
   "name": "bigb/image-gallery",
   "title": "Image Gallery",
@@ -18,7 +18,7 @@
     "3d gallery",
     "responsive gallery"
   ],
-  "textdomain": "image-gallery",
+  "textdomain": "3d-image-gallery",
   "attributes": {
     "align": {
       "type": "string",

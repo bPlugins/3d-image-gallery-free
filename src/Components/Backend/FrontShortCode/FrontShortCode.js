@@ -15,13 +15,13 @@ const FrontShortCode = ({ shortCode }) => {
         if (tooltip.current) {
           tooltip.current.innerHTML = __(
             "Copied Successfully!",
-            "image-gallery",
+            "3d-image-gallery",
           );
           setTimeout(() => {
             if (tooltip.current) {
               tooltip.current.innerHTML = __(
                 "Copy To Clipboard",
-                "image-gallery",
+                "3d-image-gallery",
               );
             }
           }, 1500);
@@ -51,12 +51,12 @@ const FrontShortCode = ({ shortCode }) => {
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
           <span ref={tooltip} className="igb-tooltip">
-            {__("Copy To Clipboard", "image-gallery")}
+            {__("Copy To Clipboard", "3d-image-gallery")}
           </span>
         </button>
       </div>
       <span className="igb-shortcode-label">
-        {__("Copy the shortcode and use it anywhere.", "image-gallery")}
+        {__("Copy the shortcode and use it anywhere.", "3d-image-gallery")}
       </span>
     </div>
   );

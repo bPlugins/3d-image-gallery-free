@@ -3,8 +3,8 @@
  * Keeping the block editor on for the Image Gallery post type.
  *
  * A gallery post is not a document with a block in it. PostType.php registers
- * it with `template => [['bigb/image-gallery']]` and `template_lock => 'all'`:
- * the editing screen IS that one block, inserted for you and not removable.
+ * it with `template => [['bigb/image-gallery']]`: the editing screen
+ * starts with that one block, inserted for you. Other blocks can be added.
  *
  * So when a site has the block editor switched off, this screen does not fall
  * back to a simpler version of itself -- it falls back to an empty TinyMCE box
@@ -147,8 +147,8 @@ class igbBlockEditor {
 
 		printf(
 			'<div class="notice notice-error"><p><strong>%s</strong></p><p>%s</p></div>',
-			esc_html__( 'The gallery builder cannot load.', 'image-gallery' ),
-			esc_html__( 'Image Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work.', 'image-gallery' )
+			esc_html__( 'The gallery builder cannot load.', '3d-image-gallery' ),
+			esc_html__( 'Image Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work.', '3d-image-gallery' )
 		);
 	}
 }

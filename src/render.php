@@ -6,7 +6,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Ensure $attributes is defined and is an array
 $attributes = ( isset( $attributes ) && is_array( $attributes ) ) ? $attributes : array();
 
-$clientId = isset( $attributes['cId'] ) ? $attributes['cId'] : wp_unique_id();
+// Only [A-Za-z0-9_-] is allowed in the DOM id. Anything else falls back to a generated id.
+$clientId = ( isset( $attributes['cId'] ) && is_string( $attributes['cId'] ) && preg_match( '/^[A-Za-z0-9_-]+$/', $attributes['cId'] ) ) ? $attributes['cId'] : wp_unique_id();
+if ( isset( $attributes['cId'] ) ) {
+	$attributes['cId'] = $clientId;
+}
 $id       = 'bigbImageGallery-' . $clientId;
 
 // Migrate old blocks using centralized utility

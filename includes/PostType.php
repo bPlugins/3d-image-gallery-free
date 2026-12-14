@@ -13,9 +13,8 @@
  * page-builder row, a theme template or six different pages -- edited in one
  * place, changing everywhere.
  *
- * The post type carries `template` and `template_lock`, so the editing screen
- * IS the gallery block: inserted for you, not removable, nothing else on the
- * page. See BlockEditor.php for what that means when a site has switched the
+ * The post type carries a `template`, so the editing screen starts with the
+ * gallery block already inserted. See BlockEditor.php for what that means when a site has switched the
  * block editor off, and why this file registers that guard alongside.
  *
  * @package image-gallery
@@ -58,28 +57,27 @@ class igbPostType {
 		register_post_type(
 			self::POST_TYPE,
 			[
-				'label'  => __( 'Image Gallery', 'image-gallery' ),
+				'label'  => __( 'Image Gallery', '3d-image-gallery' ),
 				'labels' => [
-					'name'               => __( 'Image Gallery', 'image-gallery' ),
-					'singular_name'      => __( 'Image Gallery', 'image-gallery' ),
-					'add_new'            => __( 'Add New', 'image-gallery' ),
-					'add_new_item'       => __( 'Add New Image Gallery', 'image-gallery' ),
-					'edit_item'          => __( 'Edit Image Gallery', 'image-gallery' ),
-					'new_item'           => __( 'New Image Gallery', 'image-gallery' ),
-					'view_item'          => __( 'View Image Gallery', 'image-gallery' ),
-					'view_items'         => __( 'View Image Gallery', 'image-gallery' ),
-					'search_items'       => __( 'Search Image Gallery', 'image-gallery' ),
-					'not_found'          => __( 'No Image Gallery found.', 'image-gallery' ),
-					'not_found_in_trash' => __( 'No Image Gallery found in Trash.', 'image-gallery' ),
-					'all_items'          => __( 'All Image Gallery', 'image-gallery' ),
-					'archives'           => __( 'Image Gallery Archives', 'image-gallery' ),
-					'item_published'     => __( 'Image Gallery Published', 'image-gallery' ),
-					'item_updated'       => __( 'Image Gallery Updated', 'image-gallery' ),
+					'name'               => __( 'Image Gallery', '3d-image-gallery' ),
+					'singular_name'      => __( 'Image Gallery', '3d-image-gallery' ),
+					'add_new'            => __( 'Add New', '3d-image-gallery' ),
+					'add_new_item'       => __( 'Add New Image Gallery', '3d-image-gallery' ),
+					'edit_item'          => __( 'Edit Image Gallery', '3d-image-gallery' ),
+					'new_item'           => __( 'New Image Gallery', '3d-image-gallery' ),
+					'view_item'          => __( 'View Image Gallery', '3d-image-gallery' ),
+					'view_items'         => __( 'View Image Gallery', '3d-image-gallery' ),
+					'search_items'       => __( 'Search Image Gallery', '3d-image-gallery' ),
+					'not_found'          => __( 'No Image Gallery found.', '3d-image-gallery' ),
+					'not_found_in_trash' => __( 'No Image Gallery found in Trash.', '3d-image-gallery' ),
+					'all_items'          => __( 'All Image Gallery', '3d-image-gallery' ),
+					'archives'           => __( 'Image Gallery Archives', '3d-image-gallery' ),
+					'item_published'     => __( 'Image Gallery Published', '3d-image-gallery' ),
+					'item_updated'       => __( 'Image Gallery Updated', '3d-image-gallery' ),
 				],
 				'show_in_rest'       => true,
 				'public'             => true,
 				'menu_icon'          => 'dashicons-format-gallery',
-				'menu_position'      => 25,
 				// A gallery post is a container to be placed by shortcode, not a
 				// page to be visited. Without this it would answer on its own URL
 				// as a bare gallery with no theme around it, and land in search
@@ -87,7 +85,6 @@ class igbPostType {
 				'publicly_queryable' => false,
 				'has_archive'        => false,
 				'template'           => [ [ self::BLOCK ] ],
-				'template_lock'      => 'all',
 			]
 		);
 	}
@@ -178,8 +175,8 @@ class igbPostType {
 		// Unset and re-add so Shortcode sits before Date rather than after it.
 		unset( $columns['date'] );
 
-		$columns['shortcode'] = __( 'Shortcode', 'image-gallery' );
-		$columns['date']      = __( 'Date', 'image-gallery' );
+		$columns['shortcode'] = __( 'Shortcode', '3d-image-gallery' );
+		$columns['date']      = __( 'Date', '3d-image-gallery' );
 
 		return $columns;
 	}
@@ -202,7 +199,7 @@ class igbPostType {
 			</div>',
 			esc_attr( $post_id ),
 			esc_attr( sprintf( '[bigb_image_gallery id=%d]', $post_id ) ),
-			esc_html__( 'Copy To Clipboard', 'image-gallery' )
+			esc_html__( 'Copy To Clipboard', '3d-image-gallery' )
 		);
 	}
 
