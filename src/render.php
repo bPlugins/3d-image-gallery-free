@@ -10,14 +10,14 @@ $clientId = isset( $attributes['cId'] ) ? $attributes['cId'] : wp_unique_id();
 $id       = 'bigbImageGallery-' . $clientId;
 
 // Migrate old blocks using centralized utility
-$attributes = ig_migrate_style_one_attributes( $attributes );
+$attributes = bigb_migrate_style_one_attributes( $attributes );
 
 // Drop any non-http(s) "link" value (e.g. a javascript: URI set via the
 // block's Code Editor) before it reaches the front end.
-$attributes = ig_sanitize_link_attributes( $attributes );
+$attributes = bigb_sanitize_link_attributes( $attributes );
 
 // Add srcset data for Media Library images (render-time only, not stored).
-$attributes = ig_add_responsive_sources( $attributes );
+$attributes = bigb_add_responsive_sources( $attributes );
 
 $json_attributes = wp_json_encode($attributes);
 
@@ -36,5 +36,5 @@ wp_enqueue_script('bigb-image-gallery-view');
 <?php
 // Crawlable image fallback + structured data for SEO (the gallery itself is
 // rendered client-side, so the wrapper above is empty in the server HTML).
-ig_render_seo_fallback($attributes);
+bigb_render_seo_fallback($attributes);
 ?>

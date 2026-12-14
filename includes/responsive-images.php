@@ -34,29 +34,29 @@ if ( ! defined( 'IGB_RESPONSIVE_MAX_IMAGES' ) ) {
 	define( 'IGB_RESPONSIVE_MAX_IMAGES', 200 );
 }
 
-if ( ! function_exists( 'ig_responsive_cache_version' ) ) {
+if ( ! function_exists( 'bigb_responsive_cache_version' ) ) {
 
-	function ig_responsive_cache_version() {
+	function bigb_responsive_cache_version() {
 		$ver = get_option( 'igb_responsive_ver', '' );
 		return $ver ? $ver : '1';
 	}
 
-	function ig_responsive_bump_cache() {
+	function bigb_responsive_bump_cache() {
 		update_option( 'igb_responsive_ver', (string) time(), false );
 	}
 
-	add_action( 'edit_attachment', 'ig_responsive_bump_cache' );
-	add_action( 'delete_attachment', 'ig_responsive_bump_cache' );
+	add_action( 'edit_attachment', 'bigb_responsive_bump_cache' );
+	add_action( 'delete_attachment', 'bigb_responsive_bump_cache' );
 	add_filter(
 		'wp_update_attachment_metadata',
 		static function ( $data ) {
-			ig_responsive_bump_cache();
+			bigb_responsive_bump_cache();
 			return $data;
 		}
 	);
 }
 
-if ( ! function_exists( 'ig_responsive_source_for' ) ) {
+if ( ! function_exists( 'bigb_responsive_source_for' ) ) {
 
 	/**
 	 * srcset for one image URL, or '' when the image is not eligible.
@@ -65,12 +65,12 @@ if ( ! function_exists( 'ig_responsive_source_for' ) ) {
 	 * @param int    $attachment_id Attachment id recorded by the editor, 0 if unknown.
 	 * @return string
 	 */
-	function ig_responsive_source_for( $url, $attachment_id = 0 ) {
+	function bigb_responsive_source_for( $url, $attachment_id = 0 ) {
 		if ( ! is_string( $url ) || ! preg_match( '#^https?://#i', $url ) || strlen( $url ) > 2048 ) {
 			return '';
 		}
 
-		$key    = 'igb_rs_' . md5( $url . '|' . (int) $attachment_id . '|' . ig_responsive_cache_version() );
+		$key    = 'igb_rs_' . md5( $url . '|' . (int) $attachment_id . '|' . bigb_responsive_cache_version() );
 		$cached = wp_cache_get( $key, 'image-gallery' );
 		if ( false === $cached ) {
 			$cached = get_transient( $key );
@@ -105,7 +105,7 @@ if ( ! function_exists( 'ig_responsive_source_for' ) ) {
 	}
 }
 
-if ( ! function_exists( 'ig_add_responsive_sources' ) ) {
+if ( ! function_exists( 'bigb_add_responsive_sources' ) ) {
 
 	/**
 	 * Add the `responsive` map to block attributes (render-time only).
@@ -113,7 +113,7 @@ if ( ! function_exists( 'ig_add_responsive_sources' ) ) {
 	 * @param array $attributes Block attributes.
 	 * @return array
 	 */
-	function ig_add_responsive_sources( $attributes ) {
+	function bigb_add_responsive_sources( $attributes ) {
 		if ( ! is_array( $attributes ) ) {
 			return $attributes;
 		}
@@ -152,7 +152,7 @@ if ( ! function_exists( 'ig_add_responsive_sources' ) ) {
 
 		$map = array();
 		foreach ( array_slice( $candidates, 0, IGB_RESPONSIVE_MAX_IMAGES, true ) as $url => $id ) {
-			$srcset = ig_responsive_source_for( $url, $id );
+			$srcset = bigb_responsive_source_for( $url, $id );
 			if ( '' !== $srcset ) {
 				$map[ $url ] = array( 'srcset' => $srcset );
 			}
