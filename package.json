@@ -2,7 +2,7 @@
   "name": "3d-image-gallery",
   "version": "1.0.0",
   "description": "Create and display photo gallery/photo album.",
-  "license": "GPL-2.0-or-later",
+  "license": "GPL-3.0-or-later",
   "main": "build/index.js",
   "author": "Wasek Bellah, Himangsu Roy",
   "files": [
