@@ -19,9 +19,15 @@ if ( ! $bigb_is_delete_data ) {
 	return;
 }
 
-// The Pro plugin uses the same posts and options. Keep them while it is installed.
-if ( file_exists( WP_PLUGIN_DIR . '/3d-image-gallery-pro/index.php' ) ) {
-	return;
+// Pro uses the same posts and options, and so does a second copy of this plugin.
+// Keep everything while another plugin with this text domain is installed, whatever its folder is called.
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+foreach ( get_plugins() as $bigb_file => $bigb_data ) {
+	if ( WP_UNINSTALL_PLUGIN !== $bigb_file && in_array( $bigb_data['TextDomain'] ?? '', array( '3d-image-gallery', 'image-gallery' ), true ) ) {
+		return;
+	}
 }
 
 // Delete plugin options.
