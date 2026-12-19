@@ -3,31 +3,31 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-// Ensure $attributes is defined and is an array
-$attributes = ( isset( $attributes ) && is_array( $attributes ) ) ? $attributes : array();
+// Work on a local copy; $attributes itself is passed in by WordPress.
+$bigb_attributes = ( isset( $attributes ) && is_array( $attributes ) ) ? $attributes : array();
 
 // Only [A-Za-z0-9_-] is allowed in the DOM id. Anything else falls back to a generated id.
-$clientId = ( isset( $attributes['cId'] ) && is_string( $attributes['cId'] ) && preg_match( '/^[A-Za-z0-9_-]+$/', $attributes['cId'] ) ) ? $attributes['cId'] : wp_unique_id();
-if ( isset( $attributes['cId'] ) ) {
-	$attributes['cId'] = $clientId;
+$bigb_client_id = ( isset( $bigb_attributes['cId'] ) && is_string( $bigb_attributes['cId'] ) && preg_match( '/^[A-Za-z0-9_-]+$/', $bigb_attributes['cId'] ) ) ? $bigb_attributes['cId'] : wp_unique_id();
+if ( isset( $bigb_attributes['cId'] ) ) {
+	$bigb_attributes['cId'] = $bigb_client_id;
 }
-$id       = 'bigbImageGallery-' . $clientId;
+$id       = 'bigbImageGallery-' . $bigb_client_id;
 
 // Migrate old blocks using centralized utility
-$attributes = bigb_migrate_style_one_attributes( $attributes );
+$bigb_attributes = bigb_migrate_style_one_attributes( $bigb_attributes );
 
 // Drop any non-http(s) "link" value (e.g. a javascript: URI set via the
 // block's Code Editor) before it reaches the front end.
-$attributes = bigb_sanitize_link_attributes( $attributes );
+$bigb_attributes = bigb_sanitize_link_attributes( $bigb_attributes );
 
 // Add srcset data for Media Library images (render-time only, not stored).
-$attributes = bigb_add_responsive_sources( $attributes );
+$bigb_attributes = bigb_add_responsive_sources( $bigb_attributes );
 
-$json_attributes = wp_json_encode($attributes);
+$bigb_json = wp_json_encode($bigb_attributes);
 
 // Fallback in case wp_json_encode fails
-if (false === $json_attributes) {
-    $json_attributes = '{}';
+if (false === $bigb_json) {
+    $bigb_json = '{}';
 }
 
 // Enqueue frontend assets
@@ -35,10 +35,10 @@ wp_enqueue_script('bigb-image-gallery-view');
 ?>
 
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by get_block_wrapper_attributes(). ?> id="<?php echo esc_attr($id); ?>"
-    data-attributes="<?php echo esc_attr($json_attributes); ?>">
+    data-attributes="<?php echo esc_attr($bigb_json); ?>">
 </div>
 <?php
 // Crawlable image fallback + structured data for SEO (the gallery itself is
 // rendered client-side, so the wrapper above is empty in the server HTML).
-bigb_render_seo_fallback($attributes);
+bigb_render_seo_fallback($bigb_attributes);
 ?>

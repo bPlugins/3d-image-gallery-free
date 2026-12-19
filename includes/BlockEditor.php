@@ -68,7 +68,7 @@ class igbBlockEditor {
 		 * @param bool $force Whether to force the block editor on.
 		 */
 		// The old igb_ name still runs first, so sites already using it keep working.
-		$force = apply_filters( 'igb_force_block_editor', true );
+		$force = apply_filters( 'igb_force_block_editor', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- old name kept so existing sites keep working
 
 		return (bool) apply_filters( 'bigb_force_block_editor', $force );
 	}
