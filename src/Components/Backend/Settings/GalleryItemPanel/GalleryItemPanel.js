@@ -31,7 +31,6 @@ const GalleryPanel = ({
   arrKey,
   index,
   setActiveIndex = false,
-  device,
   premiumProps,
 }) => {
   const items = attributes[arrKey] || [];
