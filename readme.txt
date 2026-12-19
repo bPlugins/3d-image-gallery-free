@@ -173,13 +173,6 @@ Please report security vulnerabilities found in the source code of the Image Gal
 1. Image Gallery Block Settings
 2. Responsive Image Gallery
 3. Polaroid Photo Gallery
-4. Masonry Image Gallery
-5. Dynamic Motion Gallery
-6. 3D Parallax Gallery
-7. 3D Image Slider Gallery
-8. Hexagonal Gallery Layout
-9. Responsive Gallery Slider
-10. Media Highlights Story Albums
 
 == Source Code ==
 
