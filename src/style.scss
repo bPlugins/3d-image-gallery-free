@@ -38,7 +38,7 @@ $primaryColor: #146ef5;
 }
 
 // Animations
-@keyframes loaderBar {
+@keyframes bigbLoaderBar {
   0% {
     transform: scaleX(0);
     transform-origin: 0 0;
@@ -163,7 +163,7 @@ $primaryColor: #146ef5;
         height: 4px;
         background-color: $primaryColor;
         margin-bottom: 4px;
-        animation: loaderBar 2s ease-in-out alternate infinite;
+        animation: bigbLoaderBar 2s ease-in-out alternate infinite;
         transform: translateX(-100%);
 
         @for $i from 1 through 5 {
