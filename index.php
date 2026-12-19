@@ -185,5 +185,3 @@ require_once BIGB_DIR_PATH . '/includes/review-notice.php';
 // Black Friday sale: its facts, its submenu page, and its page container.
 require_once BIGB_DIR_PATH . '/includes/admin/Deal.php';
 
-// BFCM promotional banner and action link.
-require_once BIGB_DIR_PATH . '/includes/bfcm-notice.php';
