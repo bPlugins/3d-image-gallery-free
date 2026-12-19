@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 // Run on a WordPress site: studio wp eval-file tests/link-sanitize.php
 // Fails (exit 1) if an unsafe gallery link survives bigb_sanitize_link_attributes().
 require_once dirname( __DIR__ ) . '/includes/attribute-migration.php';
@@ -27,7 +30,7 @@ $attrs['imagesData']['images'][]     = array( 'link' => 'http://example.com/ok' 
 $out    = bigb_sanitize_link_attributes( $attrs );
 $failed = 0;
 $check  = function ( $label, $ok ) use ( &$failed ) {
-	echo ( $ok ? 'PASS ' : 'FAIL ' ) . $label . "\n";
+	echo esc_html( ( $ok ? 'PASS ' : 'FAIL ' ) . $label ) . "\n";
 	if ( ! $ok ) {
 		++$failed;
 	}
@@ -41,5 +44,5 @@ for ( $i = 0; $i < $n; $i++ ) {
 $check( 'https link kept', 'https://example.com/ok' === $out['gallery'][ $n ]['link'] );
 $check( 'http link kept', 'http://example.com/ok' === $out['imagesData']['images'][ $n ]['link'] );
 
-echo $failed ? "FAILED: $failed\n" : "ALL PASSED\n";
+echo $failed ? "FAILED: " . (int) $failed . "\n" : "ALL PASSED\n";
 exit( $failed ? 1 : 0 );
