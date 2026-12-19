@@ -1,4 +1,3 @@
-import { __ } from "@wordpress/i18n";
 import { imageGalleryIcon, mediaHighlightsIcon } from "../../utils/icons";
 import welcomeBanner from "../assets/welcomeBanner";
 
