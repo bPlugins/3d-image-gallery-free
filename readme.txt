@@ -1,6 +1,6 @@
 === Image Gallery Block ===
 Contributors: bplugins, himur98, abuhayat
-Tags: gallery, image gallery, photo gallery, masonry gallery, lightbox
+Tags: gallery, image gallery, photo gallery, portfolio, lightbox
 Tested up to: 7.2
 Stable tag: 2.4.5
 Requires PHP: 7.4
@@ -9,11 +9,11 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Responsive image gallery block for Gutenberg – photo galleries with grid & Polaroid layouts, albums, lightbox popups, and Pro Masonry & 3D layouts.
+Responsive image gallery block for Gutenberg - photo galleries with grid and Polaroid layouts, albums and lightbox popups.
 
 == Description ==
 
-**Turn plain photo collections into beautiful responsive galleries your visitors can browse in a smooth lightbox – right inside the block editor, no code required.**
+**Turn plain photo collections into beautiful responsive galleries your visitors can browse in a smooth lightbox - right inside the block editor, no code required.**
 
 [**Image Gallery Block**](https://bplugins.com/products/3d-image-gallery/) | [**Pricing**](https://bplugins.com/products/3d-image-gallery/pricing/) | [**Support**](https://bplugins.com/support/) | [**Live Demo**](https://bblockswp.com/demo/image-gallery-default/)
 
@@ -21,19 +21,17 @@ Responsive image gallery block for Gutenberg – photo galleries with grid & Pol
 
 **Image Gallery Block** is a lightweight Gutenberg gallery plugin that lets you create responsive image galleries, photo galleries, Polaroid galleries, portfolio galleries, and lightbox galleries directly inside the WordPress block editor. Display images in elegant grids, stylish cards, or Polaroid-style layouts, organize photos into albums, and open every image in a clean lightbox popup.
 
-Everything adapts automatically to desktop, tablet, and mobile, and scripts only load on pages that actually use the block – so your galleries look great without slowing your site down. Titles, subtitles, dates, typography, gradients, shadows, and hover effects are all configurable from the block sidebar.
+Everything adapts automatically to desktop, tablet, and mobile, and scripts only load on pages that actually use the block - so your galleries look great without slowing your site down. Titles, subtitles, dates, typography, gradients, shadows, and hover effects are all configurable from the block sidebar.
 
-Need more? Pro unlocks advanced layouts including Masonry, Dynamic Motion, 3D Parallax, Hexagonal grids, and interactive 3D Image Sliders – perfect for photography portfolios, product showcases, and visual storytelling pages.
-
-### Free Features – Everything You Need to Get Started
+### Free Features - Everything You Need to Get Started
 
 - **Responsive Image Gallery Block:** Clean grid layouts that automatically adapt to desktop, tablet, and mobile screens.
-- **Reusable Galleries (Shortcode):** Build a gallery once and place it anywhere—widgets, page-builder rows, or theme templates—using a simple shortcode `[bigb_image_gallery id="123"]`.
+- **Reusable Galleries (Shortcode):** Build a gallery once and place it anywhere-widgets, page-builder rows, or theme templates-using a simple shortcode `[bigb_image_gallery id="123"]`.
 - **Ready-Made Sections:** Get started instantly with four beautiful block patterns: Photo album grid, Polaroid photo wall, Portfolio showcase, and Product lookbook.
 - **Easy Gallery Creation:** Build photo galleries and photo albums directly inside the Gutenberg editor.
 - **Grid & Polaroid Layouts:** Choose from Classic Grid and Polaroid styles.
 - **Built-in Lightbox Popup:** Visitors open images in a clean popup for a better viewing experience.
-- **Flexible Grid Controls:** Adjust gallery columns (1–6) and spacing.
+- **Flexible Grid Controls:** Adjust gallery columns (1-6) and spacing.
 - **Image & Content Management:** Add, remove, duplicate, and edit gallery images, titles, and subtitles.
 - **Typography Controls:** Responsive text sizing for titles and subtitles on every device.
 - **Custom Styling Controls:** Design gallery cards with gradients, shadows, and hover effects.
@@ -49,25 +47,11 @@ Need more? Pro unlocks advanced layouts including Masonry, Dynamic Motion, 3D Pa
 - **Optimized Script Loading:** Scripts load only when the block is used, keeping pages fast.
 - **Translation Ready:** Fully compatible with multilingual websites.
 
-### Pro Version – Unlock Advanced Gallery Layouts
+### Image Gallery Block Pro
 
-[**Image Gallery Block Pro**](https://bplugins.com/products/3d-image-gallery/pricing/) extends the plugin with advanced layouts, enhanced design controls, and interactive gallery experiences.
+[Image Gallery Block Pro](https://bplugins.com/products/3d-image-gallery/pricing/) is a separate plugin with more gallery layouts. The free plugin does not need it and works fully on its own.
 
-**Pro features include:**
-
-- **Advanced Gallery Layouts:** Masonry, Dynamic Motion, 3D Parallax, and Hexagonal layouts.
-- **3D Image Slider Galleries:** Engaging 3D sliders with navigation controls.
-- **Drag-and-Drop Image Sorting:** Reorder gallery images with sortable controls.
-- **Custom Overlay Effects:** Stylish hover overlays with adjustable colors, margins, and padding.
-- **Card Design Customization:** Control card borders, radius, widths, and layout appearance.
-- **Button & Element Positioning:** Fine-tune button placement and alignment.
-- **Global Container Controls:** Advanced background, margin, and padding settings.
-- **Media Highlights Story Albums:** Facebook-style story albums that group photos and videos, opening in a full-screen autoplay story viewer.
-- **Priority Support:** Faster assistance and updates.
-
-[**Try Image Gallery Block Pro**](https://bplugins.com/products/3d-image-gallery/pricing/) – unlock all premium features now!
-
-### How to Use Image Gallery Block – Quick Start
+### How to Use Image Gallery Block - Quick Start
 
 1. Open any page or post in the WordPress block editor (Gutenberg).
 2. Click the **+ (Add Block)** button and search for **"Image Gallery"**.
@@ -75,13 +59,11 @@ Need more? Pro unlocks advanced layouts including Masonry, Dynamic Motion, 3D Pa
 4. Add titles and subtitles, set columns, styling, and enable the lightbox popup from the block settings panel.
 5. Preview your gallery on different devices, then hit **Publish**.
 
-**Note:** Layouts that are only in Image Gallery Block Pro do not appear in the free plugin. You can see them on the [pricing page](https://bplugins.com/products/3d-image-gallery/pricing/).
-
-[**Live Demo**](https://bblockswp.com/demo/image-gallery-default/) | [**Get Image Gallery Block PRO**](https://bplugins.com/products/3d-image-gallery/pricing/)
+[**Live Demo**](https://bblockswp.com/demo/image-gallery-default/)
 
 ### Use Cases
 
-- **Photography Portfolios:** Present your best shots in grids, Masonry, or Polaroid styles.
+- **Photography Portfolios:** Present your best shots in grids or Polaroid styles.
 - **WooCommerce Product Galleries:** Build product showcases and visual collections on shop sites.
 - **Travel Photo Galleries:** Share trip albums with dates, titles, and lightbox viewing.
 - **Blog Image Galleries:** Enrich articles with responsive photo collections.
@@ -92,27 +74,27 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 
 ### Check Out The Parent Plugin of This Plugin-
 
-[**B Blocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
+[**B Blocks**](https://bblockswp.com) - A blocks collection and page building tool for Gutenberg.
 
 ### Check Out Our Other WordPress Plugins-
 
-[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
+[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) - Display videos as single and playlist in multiple skins.
 
-[**PDF Poster**](https://bplugins.com/products/pdf-poster/) – Display/Embed PDF files with different styles.
+[**PDF Poster**](https://bplugins.com/products/pdf-poster/) - Display/Embed PDF files with different styles.
 
-[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) – Listen audios with awesome visuals.
+[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) - Listen audios with awesome visuals.
 
-[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) – Customizable radio player with different skins.
+[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) - Customizable radio player with different skins.
 
-[**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
+[**3D Viewer**](https://bplugins.com/products/3d-viewer/) - Embed 3D models and 3D products with interaction.
 
-[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
+[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) - Show posts and custom posts in different layouts.
 
 == Installation ==
 
 **From your WordPress dashboard (recommended):**
 
-1. Go to **Plugins → Add New**.
+1. Go to **Plugins > Add New**.
 2. Search for **"Image Gallery Block"**.
 3. Click **Install Now**, then **Activate**.
 4. Open any page or post in the block editor and add the **Image Gallery** block.
@@ -120,14 +102,14 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 **Manual installation:**
 
 1. Download the plugin ZIP file.
-2. Go to **Plugins → Add New → Upload Plugin**, upload `3d-image-gallery.zip`, and click **Install Now**.
+2. Go to **Plugins > Add New > Upload Plugin**, upload `3d-image-gallery.zip`, and click **Install Now**.
 3. Activate the plugin through the **Plugins** menu in WordPress.
 
 **Using the shortcode (for reusable galleries):**
 
-1. Go to **Image Gallery → Add New** in your admin menu.
+1. Go to **Image Gallery > Add New** in your admin menu.
 2. Build the gallery and click **Publish**.
-3. Go to **Image Gallery → All Image Gallery** and click the shortcode in the **Shortcode** column to copy it, e.g. `[bigb_image_gallery id=123]`.
+3. Go to **Image Gallery > All Image Gallery** and click the shortcode in the **Shortcode** column to copy it, e.g. `[bigb_image_gallery id=123]`.
 4. Paste it into any post, page, widget, page-builder row or theme template.
 
 Edit the gallery once and every place you pasted it updates.
@@ -136,7 +118,7 @@ Edit the gallery once and every place you pasted it updates.
 
 = Is Image Gallery Block free? =
 
-Yes. The free version includes responsive image galleries with grid and Polaroid layouts plus a built-in lightbox popup. A Pro version is available with advanced layouts and design controls.
+Yes. The free version includes responsive image galleries with grid and Polaroid layouts plus a built-in lightbox popup. A separate Pro plugin is optional.
 
 = Can I create a photo gallery with Gutenberg? =
 
@@ -145,10 +127,6 @@ Yes. Image Gallery Block lets you create responsive photo galleries directly in 
 = Can I create an image gallery in WordPress without Elementor? =
 
 Yes. Image Gallery Block works directly inside the WordPress Gutenberg editor and does not require Elementor or any page builder.
-
-= Can I create a masonry image gallery in WordPress? =
-
-Yes. The Pro version includes advanced Masonry image gallery layouts with responsive column controls.
 
 = Does this plugin include a lightbox image gallery? =
 
@@ -164,7 +142,7 @@ Yes. You can use Image Gallery Block to create product galleries, product showca
 
 = Will the gallery slow down my website? =
 
-No. The plugin uses optimized script loading – its scripts only load on pages where the block is actually used, helping maintain site performance.
+No. The plugin uses optimized script loading - its scripts only load on pages where the block is actually used, helping maintain site performance.
 
 = Can I add titles, subtitles, and dates to gallery images? =
 
@@ -172,7 +150,7 @@ Yes. You can add and edit titles and subtitles for each image, customize their t
 
 = Can I use a shortcode instead of the block? =
 
-Yes. Go to **Image Gallery → Add New**, build your gallery, publish it, then copy the shortcode from the **Shortcode** column of the gallery list — it looks like `[bigb_image_gallery id=123]`.
+Yes. Go to **Image Gallery > Add New**, build your gallery, publish it, then copy the shortcode from the **Shortcode** column of the gallery list - it looks like `[bigb_image_gallery id=123]`.
 
 This is the way to reuse one gallery in several places, or to put a gallery somewhere the block editor cannot reach: a widget, a page-builder row, or a theme template. The gallery is edited in one place and every copy of the shortcode follows it.
 
@@ -184,7 +162,7 @@ Yes. The plugin is translation ready and fully compatible with multilingual webs
 
 = How do I get support? =
 
-Free users can get help through the WordPress.org support forum. Pro users receive priority email support from our team.
+You can get help on the WordPress.org support forum.
 
 = Where do I report security vulnerabilities? =
 
@@ -247,7 +225,7 @@ This plugin uses the following third-party libraries:
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* License: GPL-2.0-or-later - https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
 
@@ -273,89 +251,16 @@ This plugin uses the following third-party libraries:
 * Fix: Code checked with the WordPress.org Plugin Check. Output escaping and form data notes are cleaned up.
 
 = 2.4.0 - 20 September 2026 =
-* **New — reusable galleries and a shortcode.** There is now an **Image Gallery** post type: build a gallery once, publish it, and place it with `[image_gallery id=123]` anywhere a shortcode works — a widget, a page-builder row, a theme template, or six different pages at once. Edit the gallery and every copy updates. The list table has a **Shortcode** column you click to copy. Putting the block straight into a page works exactly as before.
-* **New: the gallery screen keeps the block editor** even on a site where the block editor has been switched off — by the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The gallery builder IS a block, so on the classic editor that screen was an empty box with no way to build anything. Your posts and pages keep whatever editor you have chosen; only the gallery screen is forced back. If something takes the screen over anyway, it now says so instead of showing an empty box.
-* **New — four ready-made sections.** The block used to arrive from the inserter as three albums with no photographs in them: three empty cards. Four patterns now ship under **Image Galleries** in the inserter: Photo album grid, Polaroid photo wall, Portfolio showcase and Product lookbook.
-* Each arrives finished — heading, copy, columns, gaps, card height and typography already set for the job, with albums that already have photographs in them. Both free styles are used, so Default and Polaroid are discoverable by inserting a section rather than by reading the settings panel.
-* Fixed: the copy-to-clipboard helper for the admin list table shipped with another plugin's text domain, so its two messages could never be translated.
-* **Fixed: the Polaroid photo wall section was empty.** The Polaroid style does not read the album list the Default style uses — it reads its own flat list of photographs — so the bundled section inserted a wall with nothing on it. It now arrives with six framed photographs, each with a caption and a date.
-* **Fixed: the Polaroid wall collapsed into one column.** Its grid takes its column count from the style settings rather than from the block’s own columns setting, and with that unset the CSS came out as `repeat(undefined, ...)`, stacking every frame vertically at full width. The section now sets three columns on desktop, two on tablet and one on mobile, along with frame size, spacing and shadow.
-* **Fixed: frame captions could be invisible.** The caption sits on the frame’s white card but took its colour from the theme, so on a dark theme it was white on white. Caption, note and date colours are now set on the frame itself.
-* **Fixed: the tilt of every frame changed on every re-render**, so the whole wall reshuffled while you typed in the editor. Each frame now keeps its own angle.
-* Fixed: a Polaroid gallery whose photographs had been cleared could throw before rendering.
-* **Fixed: the block had no usable inserter preview.** Its example set a `preview` attribute the block does not have, and the albums it previewed were the empty defaults, so hovering the block in the inserter showed three blank cards. It now previews a real gallery.
-* Placeholder photographs are **drawn inline rather than fetched**, so a freshly inserted section renders instantly, cannot show a broken image, and puts no outbound request on the page.
-* **New: Bulk Add from Media Library.** Select several photos at once from the Media Library and add them all in one step — as new gallery items on the Default style, or new frames on the Polaroid wall — instead of adding, uploading, and browsing for each photo one at a time.
-* **New: Albums & Filter Bar.** Group Default and Polaroid images into named albums and turn on a clickable filter bar so visitors can narrow the gallery down to one album at a time.
-* **New: Image Watermarking.** Overlay a text or logo watermark on gallery thumbnails and/or the lightbox popup, with position, opacity, and color all configurable from the sidebar.
-* **New: Load More Pagination.** Show a limited number of images up front with a "Load More" button to reveal the rest, so large galleries load faster.
-* **New: Lightbox Toolbar.** The lightbox popup can now show a fullscreen toggle, a download button, a share/copy-link button, and an image counter (e.g. "3 / 12").
-* **New: Aspect Ratio Control.** Crop gallery thumbnails to Square, 4:3, 16:9, 3:2, or 9:16 instead of relying on a fixed pixel height.
-* **New: Right-Click Protection.** An optional setting prevents visitors from right-clicking to save gallery images.
-* **Improved: Accessibility.** Gallery tiles, Polaroid cards, and both lightboxes are now keyboard-operable (Tab, Enter/Space, Escape, Arrow keys), carry proper `role`/`aria-label` attributes, and move focus into and back out of the lightbox correctly for screen reader and keyboard users.
-* **Improved: Image loading.** Gallery and Polaroid thumbnails now lazy-load, and images carry real alt text instead of being decorative-only.
-* Fixed: adding several images to a Default-style gallery in one session (e.g. via Bulk Add) no longer risks a JavaScript error — the gallery's internal item tracking now grows with the gallery instead of staying fixed at its original size.
-* Fixed: block asset caching now uses the plugin's real version instead of a static fallback, so gallery styles update immediately after a plugin update instead of waiting on a stale browser cache.
-* New: activating the plugin now takes you straight to the Help & Demos page, so onboarding starts immediately instead of leaving you on the plugins list.
-* Fixed: an update package built with the wrong internal name could install as a separate copy of the plugin instead of replacing the existing one, which then showed as "Plugin could not be activated because it triggered a fatal error." Update packages are now always named to match.
-* Improved: the Help & Demos link in the admin sidebar is now highlighted, so it is easier to spot.
-* Improved: cards on the Demos page now show a soft tint of their category color at rest, not only on hover, so related demos are easier to tell apart at a glance.
+* New: Reusable galleries. Build a gallery once as an **Image Gallery** post and place it anywhere with `[image_gallery id=123]`. The list table has a Shortcode column you click to copy.
+* New: The gallery screen keeps the block editor even when the Classic Editor or a "Disable Gutenberg" plugin is active.
+* New: Four ready-made sections under **Image Galleries** in the inserter: Photo album grid, Polaroid photo wall, Portfolio showcase and Product lookbook.
+* New: Bulk Add from the Media Library, albums with a filter bar, Load More pagination, lightbox toolbar, aspect ratio control and optional watermark and right-click protection.
+* Improved: Gallery tiles, Polaroid cards and lightboxes work with the keyboard and screen readers. Thumbnails lazy-load and images carry real alt text.
+* Fix: The Polaroid wall section was empty or collapsed into one column, captions could be invisible on dark themes, and frame tilt changed on every re-render.
+* Fix: The block had no usable inserter preview. It now previews a real gallery.
+* Fix: Update packages are named to match the plugin, so an update no longer installs a second copy.
+* Fix: Block assets use the plugin version, so styles refresh right after an update.
+* New: Activating the plugin opens the Help & Demos page.
 
 = 2.3.0 - 30 Jun 26 =
 * Added: New Admin Dashboard UI with improved layout and user experience.
-
-= 2.2.11 - 16 Mar 26 =
-* Added: Default Dashboard Color Scheme.
-
-= 2.2.9 - 15 Mar 26 =
-* Fixed: Premium Overlay Issue.
-
-= 2.2.8 - 05 Feb 26 =
-* Fixed: Product landing page link not working.
-
-= 2.2.6 - 23 Feb 26 =
-* Added: New Dashboard.
-
-= 2.1.5 - 14 Jan 26 =
-* Added: New Screenshots.
-* Fixed: Frontend View Issue.
-
-= 2.1.4 - 13 Jan 26 =
-* Added: New Features.
-* Fixed: Theme Change Tooltip Issue.
-
-= 2.0.2 - 18 Nov 25 =
-* Added: Inline Script
-
-= 2.0.2 - 04 Nov 25 =
-* SDK updated
-
-= 2.0.1 - 21 Aug 25 =
-* Plugin activation fatal error fixed
-
-= 2.0.0 - 14 Aug 25 =
-* Added Seven New Styles
-
-= 1.0.7 - 11 Jun 24 =
-* Fix the image height issue on Firefox
-
-= 1.0.6 =
-* Fix Issue
-
-= 1.0.5 =
-* Add translate feature
-
-= 1.0.4 =
-* Fix Render Issue
-
-= 1.0.3 =
-* Fix the issue.
-
-= 1.0.2 =
-* Performance improvements.
-
-= 1.0.1 =
-* Fix Typography
-
-= 1.0.0 =
-* Initial Release.
