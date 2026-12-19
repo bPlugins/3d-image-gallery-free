@@ -19,6 +19,11 @@ if ( ! $bigb_is_delete_data ) {
 	return;
 }
 
+// The Pro plugin uses the same posts and options. Keep them while it is installed.
+if ( file_exists( WP_PLUGIN_DIR . '/3d-image-gallery-pro/index.php' ) ) {
+	return;
+}
+
 // Delete plugin options.
 $bigb_options_to_delete = array(
 	'igb_delete_data_on_uninstall',

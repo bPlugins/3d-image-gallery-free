@@ -185,7 +185,7 @@ export const dashboardInfo = (info) => {
 
     startButton: {
       label: "Start Now",
-      url: `wp-admin/post-new.php?post_type=page&title=Image Gallery Block&content=<!-- wp:bigb/image-gallery {"cId":"20fab628-8"} /-->&nonce=${nonce}`,
+      url: `${adminUrl}post-new.php?post_type=page&title=Image Gallery Block&content=<!-- wp:bigb/image-gallery {"cId":"20fab628-8"} /-->&nonce=${nonce}`,
     },
   };
 };

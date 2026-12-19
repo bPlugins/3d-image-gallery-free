@@ -1,7 +1,7 @@
 $primaryColor: #146ef5;
 
-// Dashicon
-.dashicons {
+// Dashicon, only inside this block
+.wp-block-bigb-image-gallery .dashicons {
   font-family: dashicons !important;
 }
 
