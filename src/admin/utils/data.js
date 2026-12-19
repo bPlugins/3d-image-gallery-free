@@ -1,4 +1,4 @@
-import { __, sprintf } from "@wordpress/i18n";
+import { __ } from "@wordpress/i18n";
 import { imageGalleryIcon, mediaHighlightsIcon } from "../../utils/icons";
 import welcomeBanner from "../assets/welcomeBanner";
 
@@ -409,65 +409,4 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BIGBDeal).
-export const dealPageInfo = (info) => {
-  const {
-    version,
-    logo = "",
-    endTime = 0,
-    discount = 0,
-    upTo = 0,
-    coupon = "",
-    dashboardUrl = "",
-  } = info;
-  const { media, freemius } = dashboardInfo({ version, logo });
-  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-
-  return {
-    name: "Image Gallery Block",
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __("Black Friday · Cyber Monday", "3d-image-gallery"),
-      licenses: [1, 3, null],
-      featured: 3,
-      hero: {
-        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock 7 premium gallery layouts, sortable images, overlay and card controls and more.", "3d-image-gallery"),
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: "lifetime",
-        items: [
-          { title: __("7 Premium Gallery Layout Styles", "3d-image-gallery"), description: __("Masonry, 3D, hexagonal and more layouts for your photos", "3d-image-gallery") },
-          { title: __("Sortable Image Management", "3d-image-gallery"), description: __("Drag your images into the order you want", "3d-image-gallery") },
-          { title: __("Title, Overlay & Padding Control", "3d-image-gallery"), description: __("Style the caption and overlay on every image", "3d-image-gallery") },
-          { title: __("Image Radius, Shadow & Gaps", "3d-image-gallery"), description: __("Round the corners and set shadows and spacing", "3d-image-gallery") },
-          { title: __("Card Size & Alignment Settings", "3d-image-gallery"), description: __("Choose the size and alignment of each card", "3d-image-gallery") },
-          { title: __("Container & Slider Styling Options", "3d-image-gallery"), description: __("Style the gallery container and its slider", "3d-image-gallery") },
-        ],
-      },
-      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-      supportUrl: "https://bplugins.com/support/",
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __("Sale ends %s. Prices are in USD.", "3d-image-gallery"),
-        endDate,
-      ),
-    },
-  };
 };
