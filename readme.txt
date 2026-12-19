@@ -217,6 +217,9 @@ This plugin uses the following third-party libraries:
 * [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker).
 * [react-datepicker](https://github.com/Hacker0x01/react-datepicker) 8.4.0 - MIT License (bundled in the block editor script, used for the date field).
 * Sample photos - [WordPress Photo Directory](https://wordpress.org/photos/), CC0 (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
+* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
+* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
+* [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
