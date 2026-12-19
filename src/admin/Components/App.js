@@ -8,7 +8,6 @@ import {
 import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
-import Activation from "../../../../bpl-tools/Admin/Activation";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import Welcome from "../../../../bpl-tools/Admin/Welcome";
 
@@ -17,7 +16,7 @@ import Layout from "./Layout";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
 
 const App = (props) => {
-  const { isPremium, hasPro, adminUrl } = props;
+  const { isPremium, adminUrl } = props;
 
   return (
     <Router>
@@ -53,18 +52,6 @@ const App = (props) => {
               element={<FeatureCompare plans={["free", "pro"]} {...props} />}
             />
           )}
-
-          {hasPro && (
-            <Route
-              path="activation"
-              element={
-                <Activation
-                  {...props}
-                />
-              }
-            />
-          )}
-
 
           <Route
             path="settings"
