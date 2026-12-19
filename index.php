@@ -123,7 +123,6 @@ if ( $bigb_pro_active ) {
 			return $metadata;
 		}
 
-
 		function defaultTitle( $title, $post ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill of a new, unsaved page; nothing is stored until the user saves.
 			if ( 'page' === $post->post_type && isset( $_GET['title'] ) ) {
@@ -181,7 +180,4 @@ require_once BIGB_DIR_PATH . '/includes/patterns.php';
 
 // One polite, dismissible review request (admins only, after a week).
 require_once BIGB_DIR_PATH . '/includes/review-notice.php';
-
-// Black Friday sale: its facts, its submenu page, and its page container.
-require_once BIGB_DIR_PATH . '/includes/admin/Deal.php';
 
