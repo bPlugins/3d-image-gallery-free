@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 // Run on a WordPress site: studio wp eval-file tests/link-sanitize.php
-// Fails (exit 1) if an unsafe gallery link survives bigb_sanitize_link_attributes().
+// Fails (exit 1) if an unsafe gallery link survives bigb_free_sanitize_link_attributes().
 require_once dirname( __DIR__ ) . '/includes/attribute-migration.php';
 
 $bad = array(
@@ -27,7 +27,7 @@ foreach ( $bad as $i => $url ) {
 $attrs['gallery'][]                  = array( 'link' => 'https://example.com/ok' );
 $attrs['imagesData']['images'][]     = array( 'link' => 'http://example.com/ok' );
 
-$out    = bigb_sanitize_link_attributes( $attrs );
+$out    = bigb_free_sanitize_link_attributes( $attrs );
 $failed = 0;
 $check  = function ( $label, $ok ) use ( &$failed ) {
 	echo esc_html( ( $ok ? 'PASS ' : 'FAIL ' ) . $label ) . "\n";

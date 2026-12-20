@@ -1,0 +1,29 @@
+/**
+ * Build-time wording for the shared bpl-tools sources.
+ *
+ * bpl-tools stays untouched. The free plugin must not promise "locked" or
+ * "unlocked" features, so the few lines that say so are replaced here while the
+ * bundle is built. A line that is not found is skipped.
+ */
+const REPLACEMENTS = {
+	"Remove barriers and unlock premium features.": "See what the Pro version adds.",
+	"Go %s Pro & Unlock Everything!": "Get %s Pro",
+	"Ready to unlock everything?": "Want more from the plugin?",
+	"See exactly what unlocks when you upgrade.": "See what Pro adds.",
+	"Unlock More with Plugin Pro!": "See what Pro adds",
+	"Unlock Now": "See Pro",
+	// Free dashboard: the Overview badge always says Free, and its upgrade link goes to the
+	// Pricing tab (a bare #pricing never matched a route of the hash router).
+	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",
+	"{isPremium && crownIcon}": "",
+	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
+	"href='#pricing'": "href='#/pricing'",
+};
+
+module.exports = function wordingLoader(source) {
+	let out = source;
+	for (const [from, to] of Object.entries(REPLACEMENTS)) {
+		out = out.split(from).join(to);
+	}
+	return out;
+};

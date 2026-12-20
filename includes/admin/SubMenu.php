@@ -30,7 +30,7 @@ class igbSubMenu {
 
 	function adminMenu(){
 		add_submenu_page(
-			'edit.php?post_type=' . igbPostType::POST_TYPE,
+			'edit.php?post_type=' . igbFreePostType::POST_TYPE,
 			__('Help - bPlugins', '3d-image-gallery'),
 			__('Help & Demos', '3d-image-gallery'),
 			'manage_options',
@@ -105,7 +105,7 @@ class igbSubMenu {
 
     function adminEnqueueScripts($hook)
     {
-        if (false !== strpos($hook, igbPostType::POST_TYPE . '_page_3d-image-gallery-dashboard')) {
+        if (false !== strpos($hook, igbFreePostType::POST_TYPE . '_page_3d-image-gallery-dashboard')) {
             wp_register_style('ig-admin-fonts', BIGB_DIR_URL . 'assets/admin-fonts.css', [], BIGB_PLUGIN_VERSION);
             wp_enqueue_style('ig-admin-style', BIGB_DIR_URL . 'build/admin/dashboard.css', ['ig-admin-fonts'], BIGB_PLUGIN_VERSION);
             wp_enqueue_script('ig-admin-script', BIGB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n"], BIGB_PLUGIN_VERSION, true);

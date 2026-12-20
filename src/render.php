@@ -14,14 +14,14 @@ if ( isset( $bigb_attributes['cId'] ) ) {
 $bigb_id    = 'bigbImageGallery-' . $bigb_client_id;
 
 // Migrate old blocks using centralized utility
-$bigb_attributes = bigb_migrate_style_one_attributes( $bigb_attributes );
+$bigb_attributes = bigb_free_migrate_style_one_attributes( $bigb_attributes );
 
 // Drop any non-http(s) "link" value (e.g. a javascript: URI set via the
 // block's Code Editor) before it reaches the front end.
-$bigb_attributes = bigb_sanitize_link_attributes( $bigb_attributes );
+$bigb_attributes = bigb_free_sanitize_link_attributes( $bigb_attributes );
 
 // Add srcset data for Media Library images (render-time only, not stored).
-$bigb_attributes = bigb_add_responsive_sources( $bigb_attributes );
+$bigb_attributes = bigb_free_add_responsive_sources( $bigb_attributes );
 
 $bigb_json = wp_json_encode($bigb_attributes);
 
@@ -40,5 +40,5 @@ wp_enqueue_script('bigb-image-gallery-view');
 <?php
 // Crawlable image fallback + structured data for SEO (the gallery itself is
 // rendered client-side, so the wrapper above is empty in the server HTML).
-bigb_render_seo_fallback($bigb_attributes);
+bigb_free_render_seo_fallback($bigb_attributes);
 ?>
