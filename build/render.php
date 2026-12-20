@@ -11,7 +11,7 @@ $bigb_client_id = ( isset( $bigb_attributes['cId'] ) && is_string( $bigb_attribu
 if ( isset( $bigb_attributes['cId'] ) ) {
 	$bigb_attributes['cId'] = $bigb_client_id;
 }
-$id       = 'bigbImageGallery-' . $bigb_client_id;
+$bigb_id    = 'bigbImageGallery-' . $bigb_client_id;
 
 // Migrate old blocks using centralized utility
 $bigb_attributes = bigb_migrate_style_one_attributes( $bigb_attributes );
@@ -34,7 +34,7 @@ if (false === $bigb_json) {
 wp_enqueue_script('bigb-image-gallery-view');
 ?>
 
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by get_block_wrapper_attributes(). ?> id="<?php echo esc_attr($id); ?>"
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by get_block_wrapper_attributes(). ?> id="<?php echo esc_attr($bigb_id); ?>"
     data-attributes="<?php echo esc_attr($bigb_json); ?>">
 </div>
 <?php
