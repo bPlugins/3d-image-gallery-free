@@ -12,6 +12,7 @@ const REPLACEMENTS = {
 	"See exactly what unlocks when you upgrade.": "See what Pro adds.",
 	"Unlock More with Plugin Pro!": "See what Pro adds",
 	"Unlock Now": "See Pro",
+	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	// Free dashboard: the Overview badge always says Free, and its upgrade link goes to the
 	// Pricing tab (a bare #pricing never matched a route of the hash router).
 	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",

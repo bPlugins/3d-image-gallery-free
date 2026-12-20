@@ -3,19 +3,20 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Image Gallery Block 2.4.5\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/3d-image-gallery\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-ig\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T03:07:25+00:00\n"
+"POT-Creation-Date: 2026-12-20T09:54:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
 
 #. Plugin Name of the plugin
 #: index.php
+#: build/admin/dashboard.js
 msgid "Image Gallery Block"
 msgstr ""
 
@@ -63,18 +64,18 @@ msgid "Setting saved successfully."
 msgstr ""
 
 #: includes/block-category.php:15
-#: includes/PostType.php:60
+#: includes/PostType.php:59
+#: includes/PostType.php:61
 #: includes/PostType.php:62
-#: includes/PostType.php:63
 #: build/index.js
 msgid "Image Gallery"
 msgstr ""
 
-#: includes/BlockEditor.php:153
+#: includes/BlockEditor.php:152
 msgid "The gallery builder cannot load."
 msgstr ""
 
-#: includes/BlockEditor.php:154
+#: includes/BlockEditor.php:153
 msgid "Image Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
 msgstr ""
 
@@ -294,86 +295,87 @@ msgstr ""
 msgid "Rate ★★★★★"
 msgstr ""
 
-#: includes/PostType.php:64
+#: includes/PostType.php:63
 msgid "Add New"
 msgstr ""
 
-#: includes/PostType.php:65
+#: includes/PostType.php:64
 msgid "Add New Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:66
+#: includes/PostType.php:65
 msgid "Edit Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:67
+#: includes/PostType.php:66
 msgid "New Image Gallery"
 msgstr ""
 
+#: includes/PostType.php:67
 #: includes/PostType.php:68
-#: includes/PostType.php:69
 msgid "View Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:70
+#: includes/PostType.php:69
 msgid "Search Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:71
+#: includes/PostType.php:70
 msgid "No Image Gallery found."
 msgstr ""
 
-#: includes/PostType.php:72
+#: includes/PostType.php:71
 msgid "No Image Gallery found in Trash."
 msgstr ""
 
-#: includes/PostType.php:73
+#: includes/PostType.php:72
 msgid "All Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:74
+#: includes/PostType.php:73
 msgid "Image Gallery Archives"
 msgstr ""
 
-#: includes/PostType.php:75
+#: includes/PostType.php:74
 msgid "Image Gallery Published"
 msgstr ""
 
-#: includes/PostType.php:76
+#: includes/PostType.php:75
 msgid "Image Gallery Updated"
 msgstr ""
 
-#: includes/PostType.php:178
+#: includes/PostType.php:177
+#: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
-#: includes/PostType.php:179
+#: includes/PostType.php:178
 msgid "Date"
 msgstr ""
 
-#: includes/PostType.php:202
+#: includes/PostType.php:201
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:166
+#: includes/review-notice.php:167
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:171
+#: includes/review-notice.php:172
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:174
+#: includes/review-notice.php:175
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:176
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:177
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -409,8 +411,316 @@ msgstr ""
 msgid "Our Plugins"
 msgstr ""
 
+#: build/admin/dashboard.js
+msgid "Welcome"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Settings"
+msgstr ""
+
 #: build/admin/post.js build/index.js
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With multiple 3D styles and dynamic layout options, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Access premium gallery styles (styleTwo, styleThree, styleFour, styleFive, styleSix, styleSeven) for diverse layouts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add, remove, and sort images with a sortable design for premium styles."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Customize title font, color, margin, overlay, and padding for styleTwo, styleThree, styleFour, styleFive."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Set image border radius, overlay color, shadow, hover shadow, size, and gap for styleTwo, styleThree, styleFive, styleSix."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Adjust card border radius, shadow, width, height, gap, and alignment for styleFour."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Configure button icons, colors, border radius, size, and positioning for styleSeven."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Customize container background, border radius, margin, padding, width, height, and slider height for premium styles."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Start Now"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Styles"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Default"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style One"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style Two"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style Three"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style Four"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style Five"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style Six"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style Seven"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Block Editor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open the Editor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Edit any post or page, or create a new one."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New Post"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Insert the Image Gallery Block"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Click the <strong>+</strong> inserter and search <strong>Image Gallery</strong>, then drop it into your content."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add Your Images"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Upload images or pick them from the <strong>Media Library</strong> to build your gallery."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pick a Style & Publish"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Choose a <strong>3D style/layout</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Create a Gallery"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Image Gallery</strong> in your admin menu and click <strong>Add New</strong>."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add New Gallery"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Build & Publish"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add your images, pick a <strong>3D style</strong>, then click <strong>Publish</strong>."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All Galleries"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste It Anywhere"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Drop the shortcode into any post, page, widget, page-builder row or theme template. Edit the gallery once and every copy updates."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Image Gallery &rsaquo; Add New</strong> to build and publish a gallery, then copy its shortcode."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste your gallery shortcode (e.g. <code>[bigb_image_gallery id=123]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "PHP"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get Gallery ID"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[bigb_image_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open your theme or template files (e.g. <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your image gallery."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Media Highlights"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Edit Gallery Items & Images"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Gradient Background & Shadows"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Responsive Title Font Sizes"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Columns & Gaps per Device"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Title & Text Style Controls"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Toggle & Format Date Display"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Card & Modal Shadow Styling"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "7 Premium Gallery Layout Styles"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Sortable Image Management"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Overlay & Padding Control (Premium Styles)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Image Radius & Overlay (Premium Styles)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Card Size & Alignment Settings"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Button Icon & Style Controls"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Container & Slider Styling Options"
 msgstr ""
 
 #: build/index.js
@@ -510,23 +820,7 @@ msgid "Item %d:"
 msgstr ""
 
 #: build/index.js
-msgid "Title:"
-msgstr ""
-
-#: build/index.js
-msgid "Subtitle:"
-msgstr ""
-
-#: build/index.js
-msgid "Custom Link:"
-msgstr ""
-
-#: build/index.js
-msgid "If provided, clicking this item will open the link instead of the lightbox."
-msgstr ""
-
-#: build/index.js
-msgid "Images:"
+msgid "Images"
 msgstr ""
 
 #: build/index.js
@@ -551,6 +845,18 @@ msgstr ""
 
 #: build/index.js
 msgid "Bulk Add Images"
+msgstr ""
+
+#: build/index.js
+msgid "Custom link"
+msgstr ""
+
+#: build/index.js
+msgid "If provided, clicking this item will open the link instead of the lightbox."
+msgstr ""
+
+#: build/index.js
+msgid "Assign to albums"
 msgstr ""
 
 #: build/index.js

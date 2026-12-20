@@ -192,9 +192,9 @@ public function manageCustomColumns( $column_name, $post_id ) {
 	}
 
 	printf(
-		'<div class="bPlAdminShortcode" id="bPlAdminShortcode-%1$s">
-			<input value="%2$s" onclick="copyBPlAdminShortcode(\'%1$s\')" readonly>
-			<span class="tooltip">%3$s</span>
+		'<div class="bigb-admin-shortcode" id="bigb-admin-shortcode-%1$s">
+			<input value="%2$s" onclick="bigbCopyShortcode(\'%1$s\')" readonly>
+			<span class="bigb-tooltip">%3$s</span>
 		</div>',
 		esc_attr( $post_id ),
 		esc_attr( sprintf( '[bigb_image_gallery id=%d]', $post_id ) ),

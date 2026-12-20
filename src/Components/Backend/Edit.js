@@ -187,14 +187,11 @@ const Edit = (props) => {
 };
 
 export default withSelect((select) => {
-  const { getDeviceType, getCurrentPostId, getCurrentPostType } =
-    select("core/editor");
+  const editor = select("core/editor");
   return {
     isEditorSidebarOpened: !!select("core/edit-post")?.isEditorSidebarOpened(),
-    device: getDeviceType()?.toLowerCase(),
-    currentPostId:
-      getCurrentPostId() || select("core").getEditedPostAttribute("id"),
-    currentPostType:
-      getCurrentPostType() || select("core").getEditedPostAttribute("type"),
+    device: editor?.getDeviceType?.()?.toLowerCase(),
+    currentPostId: editor?.getCurrentPostId?.(),
+    currentPostType: editor?.getCurrentPostType?.(),
   };
 })(Edit);

@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { imageGalleryIcon, mediaHighlightsIcon } from "../../utils/icons";
 import welcomeBanner from "../assets/welcomeBanner";
 
@@ -18,13 +19,11 @@ export const dashboardInfo = (info) => {
     googleFontsNonce,
   } = info;
 
-  const proSuffix = isPremium ? " Pro" : "";
-
   return {
-    name: `Image Gallery Block${proSuffix}`,
-    displayName: `Image Gallery Block${proSuffix} - Create and display photo gallery/photo album`,
+    name: "Image Gallery Block",
+    displayName: "Image Gallery Block - Create and display photo gallery/photo album",
     description:
-      "The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With multiple 3D styles and dynamic layout options, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message.",
+      __("The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With multiple 3D styles and dynamic layout options, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message.", "3d-image-gallery"),
     slug,
     version,
     isPremium,
@@ -98,16 +97,16 @@ export const dashboardInfo = (info) => {
       {
         version: "2.4.0 - 20 Sep 26",
         list: [
-          "New: Reusable galleries — an Image Gallery post type with a [image_gallery id=123] shortcode you can place anywhere.",
+          "New: Reusable galleries, an Image Gallery post type with a [image_gallery id=123] shortcode you can place anywhere.",
           "New: The gallery screen keeps the block editor even when Gutenberg is disabled sitewide.",
-          "New: Four ready-made sections in the inserter — Photo album grid, Polaroid photo wall, Portfolio showcase, Product lookbook.",
-          "New: Bulk Add from Media Library — select several photos at once and add them all in one step, instead of one at a time.",
-          "New: Albums & Filter Bar — group images into albums and let visitors filter the gallery with a clickable filter bar.",
-          "New: Image Watermarking — overlay a text or logo watermark on gallery and lightbox images.",
-          "New: Load More Pagination — show a limited number of images up front and reveal the rest on demand.",
-          "New: Lightbox Toolbar — fullscreen, download, and share/copy-link buttons plus an image counter.",
-          "New: Aspect Ratio Control — crop gallery thumbnails to Square, 4:3, 16:9, 3:2, or 9:16.",
-          "New: Right-Click Protection — optionally prevent visitors from right-clicking to save images.",
+          "New: Four ready-made sections in the inserter, Photo album grid, Polaroid photo wall, Portfolio showcase, Product lookbook.",
+          "New: Bulk Add from Media Library, select several photos at once and add them all in one step, instead of one at a time.",
+          "New: Albums & Filter Bar, group images into albums and let visitors filter the gallery with a clickable filter bar.",
+          "New: Image Watermarking, overlay a text or logo watermark on gallery and lightbox images.",
+          "New: Load More Pagination, show a limited number of images up front and reveal the rest on demand.",
+          "New: Lightbox Toolbar, fullscreen, download, and share/copy-link buttons plus an image counter.",
+          "New: Aspect Ratio Control, crop gallery thumbnails to Square, 4:3, 16:9, 3:2, or 9:16.",
+          "New: Right-Click Protection, optionally prevent visitors from right-clicking to save images.",
           "Improved: gallery tiles and both lightboxes are now fully keyboard-operable with proper ARIA roles and focus handling.",
           "Improved: gallery and Polaroid thumbnails now lazy-load and carry real alt text.",
           "Fix: Polaroid photo wall section arrived empty; now ships with six framed photographs.",
@@ -174,17 +173,17 @@ export const dashboardInfo = (info) => {
       },
     ],
     proFeatures: [
-      "Access premium gallery styles (styleTwo, styleThree, styleFour, styleFive, styleSix, styleSeven) for diverse layouts.",
-      "Add, remove, and sort images with a sortable design for premium styles.",
-      "Customize title font, color, margin, overlay, and padding for styleTwo, styleThree, styleFour, styleFive.",
-      "Set image border radius, overlay color, shadow, hover shadow, size, and gap for styleTwo, styleThree, styleFive, styleSix.",
-      "Adjust card border radius, shadow, width, height, gap, and alignment for styleFour.",
-      "Configure button icons, colors, border radius, size, and positioning for styleSeven.",
-      "Customize container background, border radius, margin, padding, width, height, and slider height for premium styles.",
+      __("Access premium gallery styles (styleTwo, styleThree, styleFour, styleFive, styleSix, styleSeven) for diverse layouts.", "3d-image-gallery"),
+      __("Add, remove, and sort images with a sortable design for premium styles.", "3d-image-gallery"),
+      __("Customize title font, color, margin, overlay, and padding for styleTwo, styleThree, styleFour, styleFive.", "3d-image-gallery"),
+      __("Set image border radius, overlay color, shadow, hover shadow, size, and gap for styleTwo, styleThree, styleFive, styleSix.", "3d-image-gallery"),
+      __("Adjust card border radius, shadow, width, height, gap, and alignment for styleFour.", "3d-image-gallery"),
+      __("Configure button icons, colors, border radius, size, and positioning for styleSeven.", "3d-image-gallery"),
+      __("Customize container background, border radius, margin, padding, width, height, and slider height for premium styles.", "3d-image-gallery"),
     ],
 
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "3d-image-gallery"),
       url: `${adminUrl}post-new.php?post_type=page&title=Image Gallery Block&content=<!-- wp:bigb/image-gallery {"cId":"20fab628-8"} /-->&nonce=${nonce}`,
     },
   };
@@ -192,16 +191,16 @@ export const dashboardInfo = (info) => {
 
 export const welcomeInfo = (adminUrl = "") => ({
   // Hero card keyword chips (rendered by the canonical Welcome/Overview).
-  keywordsLabel: "Styles",
+  keywordsLabel: __("Styles", "3d-image-gallery"),
   keywords: [
-    "Default",
-    "Style One",
-    "Style Two",
-    "Style Three",
-    "Style Four",
-    "Style Five",
-    "Style Six",
-    "Style Seven",
+    __("Default", "3d-image-gallery"),
+    __("Style One", "3d-image-gallery"),
+    __("Style Two", "3d-image-gallery"),
+    __("Style Three", "3d-image-gallery"),
+    __("Style Four", "3d-image-gallery"),
+    __("Style Five", "3d-image-gallery"),
+    __("Style Six", "3d-image-gallery"),
+    __("Style Seven", "3d-image-gallery"),
   ],
 
   // Tabbed getting-started guide shown beside the hero card.
@@ -209,122 +208,122 @@ export const welcomeInfo = (adminUrl = "") => ({
     tabs: [
       {
         key: "block-editor",
-        label: "Block Editor",
+        label: __("Block Editor", "3d-image-gallery"),
         steps: [
           {
             num: 1,
-            title: "Open the Editor",
-            body: "Edit any post or page, or create a new one.",
-            link: { url: `${adminUrl}post-new.php`, label: "New Post" },
+            title: __("Open the Editor", "3d-image-gallery"),
+            body: __("Edit any post or page, or create a new one.", "3d-image-gallery"),
+            link: { url: `${adminUrl}post-new.php`, label: __("New Post", "3d-image-gallery") },
           },
           {
             num: 2,
-            title: "Insert the Image Gallery Block",
-            body: "Click the <strong>+</strong> inserter and search <strong>Image Gallery</strong>, then drop it into your content.",
+            title: __("Insert the Image Gallery Block", "3d-image-gallery"),
+            body: __("Click the <strong>+</strong> inserter and search <strong>Image Gallery</strong>, then drop it into your content.", "3d-image-gallery"),
           },
           {
             num: 3,
-            title: "Add Your Images",
-            body: "Upload images or pick them from the <strong>Media Library</strong> to build your gallery.",
+            title: __("Add Your Images", "3d-image-gallery"),
+            body: __("Upload images or pick them from the <strong>Media Library</strong> to build your gallery.", "3d-image-gallery"),
           },
           {
             num: 4,
-            title: "Pick a Style & Publish",
-            body: "Choose a <strong>3D style/layout</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>.",
+            title: __("Pick a Style & Publish", "3d-image-gallery"),
+            body: __("Choose a <strong>3D style/layout</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>.", "3d-image-gallery"),
           },
         ],
       },
       {
         key: "shortcode",
-        label: "Shortcode",
+        label: __("Shortcode", "3d-image-gallery"),
         steps: [
           {
             num: 1,
-            title: "Create a Gallery",
-            body: "Go to <strong>Image Gallery</strong> in your admin menu and click <strong>Add New</strong>.",
+            title: __("Create a Gallery", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery</strong> in your admin menu and click <strong>Add New</strong>.", "3d-image-gallery"),
             link: {
               url: `${adminUrl}post-new.php?post_type=image-gallery`,
-              label: "Add New Gallery",
+              label: __("Add New Gallery", "3d-image-gallery"),
             },
           },
           {
             num: 2,
-            title: "Build & Publish",
-            body: "Add your images, pick a <strong>3D style</strong>, then click <strong>Publish</strong>.",
+            title: __("Build & Publish", "3d-image-gallery"),
+            body: __("Add your images, pick a <strong>3D style</strong>, then click <strong>Publish</strong>.", "3d-image-gallery"),
           },
           {
             num: 3,
-            title: "Copy the Shortcode",
-            body: "Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>).",
+            title: __("Copy the Shortcode", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>).", "3d-image-gallery"),
             link: {
               url: `${adminUrl}edit.php?post_type=image-gallery`,
-              label: "All Galleries",
+              label: __("All Galleries", "3d-image-gallery"),
             },
           },
           {
             num: 4,
-            title: "Paste It Anywhere",
-            body: "Drop the shortcode into any post, page, widget, page-builder row or theme template. Edit the gallery once and every copy updates.",
+            title: __("Paste It Anywhere", "3d-image-gallery"),
+            body: __("Drop the shortcode into any post, page, widget, page-builder row or theme template. Edit the gallery once and every copy updates.", "3d-image-gallery"),
           },
         ],
       },
       {
         key: "elementor",
-        label: "Elementor",
+        label: __("Elementor", "3d-image-gallery"),
         steps: [
           {
             num: 1,
-            title: "Create a Gallery",
-            body: "Go to <strong>Image Gallery &rsaquo; Add New</strong> to build and publish a gallery, then copy its shortcode.",
+            title: __("Create a Gallery", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery &rsaquo; Add New</strong> to build and publish a gallery, then copy its shortcode.", "3d-image-gallery"),
             link: {
               url: `${adminUrl}post-new.php?post_type=image-gallery`,
-              label: "Add New Gallery",
+              label: __("Add New Gallery", "3d-image-gallery"),
             },
           },
           {
             num: 2,
-            title: "Edit with Elementor",
-            body: "Open any post or page in the <strong>Elementor</strong> editor.",
+            title: __("Edit with Elementor", "3d-image-gallery"),
+            body: __("Open any post or page in the <strong>Elementor</strong> editor.", "3d-image-gallery"),
           },
           {
             num: 3,
-            title: "Add Shortcode Widget",
-            body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+            title: __("Add Shortcode Widget", "3d-image-gallery"),
+            body: __("Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.", "3d-image-gallery"),
           },
           {
             num: 4,
-            title: "Paste Shortcode",
-            body: "Paste your gallery shortcode (e.g. <code>[bigb_image_gallery id=123]</code>) into the widget input field and save your changes.",
+            title: __("Paste Shortcode", "3d-image-gallery"),
+            body: __("Paste your gallery shortcode (e.g. <code>[bigb_image_gallery id=123]</code>) into the widget input field and save your changes.", "3d-image-gallery"),
           },
         ],
       },
       {
         key: "php",
-        label: "PHP",
+        label: __("PHP", "3d-image-gallery"),
         steps: [
           {
             num: 1,
-            title: "Get Gallery ID",
-            body: "Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed.",
+            title: __("Get Gallery ID", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed.", "3d-image-gallery"),
             link: {
               url: `${adminUrl}edit.php?post_type=image-gallery`,
-              label: "All Galleries",
+              label: __("All Galleries", "3d-image-gallery"),
             },
           },
           {
             num: 2,
-            title: "Copy PHP Function",
-            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[bigb_image_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+            title: __("Copy PHP Function", "3d-image-gallery"),
+            body: __("Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[bigb_image_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "3d-image-gallery"),
           },
           {
             num: 3,
-            title: "Insert in Template",
-            body: "Open your theme or template files (e.g. <code>single.php</code>, <code>page.php</code>) in an editor.",
+            title: __("Insert in Template", "3d-image-gallery"),
+            body: __("Open your theme or template files (e.g. <code>single.php</code>, <code>page.php</code>) in an editor.", "3d-image-gallery"),
           },
           {
             num: 4,
-            title: "Replace ID & Save",
-            body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your image gallery.",
+            title: __("Replace ID & Save", "3d-image-gallery"),
+            body: __("Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your image gallery.", "3d-image-gallery"),
           },
         ],
       },
@@ -333,50 +332,50 @@ export const welcomeInfo = (adminUrl = "") => ({
 });
 
 export const demoInfo = {
-  allInOneLabel: "See All Demos",
+  allInOneLabel: __("See All Demos", "3d-image-gallery"),
   allInOneLink: "https://bblockswp.com/demo/image-gallery-default/",
   demos: [
     {
       icon: imageGalleryIcon,
-      title: "Image Gallery Block",
+      title: __("Image Gallery Block", "3d-image-gallery"),
       children: [
         {
-          title: "Default",
+          title: __("Default", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-block-style-default/",
         },
         {
-          title: "Style One",
+          title: __("Style One", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-one/",
         },
         {
-          title: "Style Two",
+          title: __("Style Two", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-two/",
         },
         {
-          title: "Style Three",
+          title: __("Style Three", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-three/",
         },
         {
-          title: "Style Four",
+          title: __("Style Four", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-four/",
         },
         {
-          title: "Style Five",
+          title: __("Style Five", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-five/",
         },
         {
-          title: "Style Six",
+          title: __("Style Six", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-six/",
         },
         {
-          title: "Style Seven",
+          title: __("Style Seven", "3d-image-gallery"),
           type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-seven/",
         },
@@ -384,14 +383,14 @@ export const demoInfo = {
     },
     {
       icon: mediaHighlightsIcon,
-      title: "Media Highlights",
+      title: __("Media Highlights", "3d-image-gallery"),
       type: "iframe",
       url: "https://bblockswp.com/demo/3d-image-gallery-media-highlights/",
     },
 
     // {
     //   icon: imageGalleryIcon,
-    //   title: "Image Gallery Block",
+    //   title: __("Image Gallery Block", "3d-image-gallery"),
     //   type: "iframe",
     //   url: "https://bblockswp.com/demo/image-gallery-default/",
     // },
@@ -403,7 +402,7 @@ export const pricingInfo = {
   planId: 32910,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: __("Buy Now", "3d-image-gallery"),
   },
   featured: {
     selected: 3, // choose from licenses item

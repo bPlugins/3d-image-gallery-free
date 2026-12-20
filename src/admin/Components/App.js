@@ -16,7 +16,7 @@ import Layout from "./Layout";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
 
 const App = (props) => {
-  const { isPremium, adminUrl } = props;
+  const { adminUrl } = props;
 
   return (
     <Router>
@@ -37,21 +37,17 @@ const App = (props) => {
             element={<Demos demoInfo={demoInfo} {...props} />}
           />
 
-          {!isPremium && (
-            <Route
-              path="pricing"
-              element={
-                <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
-              }
-            />
-          )}
+          <Route
+            path="pricing"
+            element={
+              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
+            }
+          />
 
-          {!isPremium && (
-            <Route
-              path="feature-comparison"
-              element={<FeatureCompare plans={["free", "pro"]} {...props} />}
-            />
-          )}
+          <Route
+            path="feature-comparison"
+            element={<FeatureCompare plans={["free", "pro"]} {...props} />}
+          />
 
           <Route
             path="settings"

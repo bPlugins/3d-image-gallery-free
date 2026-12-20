@@ -1,4 +1,5 @@
 import { safeStyleHtml } from "../../utils/sanitizeStyleTag";
+import { cssSafeAttributes } from "../../utils/cssSafeAttributes";
 import {
   getBackgroundCSS,
   getShadowCSS,
@@ -16,7 +17,7 @@ import {
 const googleFontLink = (typo) =>
   window.igbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
 
-const Style = ({ attributes, clientId }) => {
+const Style = ({ attributes: savedAttributes, clientId }) => {
   const {
     gallery = [],
     itemHeight,
@@ -36,7 +37,7 @@ const Style = ({ attributes, clientId }) => {
     filterBtnColors,
     filterBtnActiveColors,
     filterBtnTypo,
-  } = attributes || {};
+  } = cssSafeAttributes(savedAttributes) || {};
 
   const {
     title,

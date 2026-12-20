@@ -1,26 +1,24 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
 import Header from './Header';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: 'Feature Comparison', href: '/feature-comparison' },
-	{ name: 'Settings', href: '/settings' }
+	{ name: __('Welcome', '3d-image-gallery'), href: '/welcome' },
+	{ name: __('Demos', '3d-image-gallery'), href: '/demos' },
+	{ name: __('Pricing', '3d-image-gallery'), href: '/pricing' },
+	{ name: __('Feature Comparison', '3d-image-gallery'), href: '/feature-comparison' },
+	{ name: __('Settings', '3d-image-gallery'), href: '/settings' }
 ];
 
 const Layout = (props) => {
-	const { isPremium } = props;
-
 	const location = useLocation();
 
 	return <div className='bPlDashboard'>
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
 				{navigation
-					?.filter(item => !isPremium || !['/purchase', '/pricing', '/feature-comparison'].includes(item.href)) // Hide link for premium users
-					?.map((item, index) => <Link
+					.map((item, index) => <Link
 						key={index}
 						to={item.href}
 						className={`navLink ${location.pathname === item.href ? 'active' : ''}`}
