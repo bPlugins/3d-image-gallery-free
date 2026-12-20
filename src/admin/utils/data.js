@@ -254,7 +254,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 3,
             title: __("Copy the Shortcode", "3d-image-gallery"),
-            body: __("Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>).", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery, All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>).", "3d-image-gallery"),
             link: {
               url: `${adminUrl}edit.php?post_type=image-gallery`,
               label: __("All Galleries", "3d-image-gallery"),
@@ -274,7 +274,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Create a Gallery", "3d-image-gallery"),
-            body: __("Go to <strong>Image Gallery &rsaquo; Add New</strong> to build and publish a gallery, then copy its shortcode.", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery, Add New</strong> to build and publish a gallery, then copy its shortcode.", "3d-image-gallery"),
             link: {
               url: `${adminUrl}post-new.php?post_type=image-gallery`,
               label: __("Add New Gallery", "3d-image-gallery"),
@@ -304,7 +304,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Get Gallery ID", "3d-image-gallery"),
-            body: __("Go to <strong>Image Gallery &rsaquo; All Image Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed.", "3d-image-gallery"),
+            body: __("Go to <strong>Image Gallery, All Image Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed.", "3d-image-gallery"),
             link: {
               url: `${adminUrl}edit.php?post_type=image-gallery`,
               label: __("All Galleries", "3d-image-gallery"),
