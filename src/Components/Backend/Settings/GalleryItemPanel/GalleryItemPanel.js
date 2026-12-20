@@ -45,9 +45,7 @@ const GalleryPanel = ({
   const attributesRef = useRef(attributes);
   attributesRef.current = attributes;
 
-  // A new image URL invalidates the previous image's attachment data; then
-  // look up whether the URL is a Media Library image and store its id/size
-  // (and alt, only if none has been written yet).
+
   const changeImageUrl = (url) => {
     const items = attributes[arrKey];
     if (!items?.[index]) return;
