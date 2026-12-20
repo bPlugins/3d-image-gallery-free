@@ -5,3 +5,4 @@ dist/*
 node_modules
 *.zip
 fs-config.json
+build/**/*.map
