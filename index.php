@@ -3,7 +3,7 @@
  * Plugin Name: Image Gallery Block
  * Plugin URI: https://bplugins.com/
  * Description: Create and display photo gallery/photo album
- * Version: 2.4.5
+ * Version: 2.4.6
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -64,7 +64,7 @@ if ( $bigb_pro_active ) {
     define('BIGB_PLUGIN_VERSION', (
         isset($_SERVER['HTTP_HOST'])
         && 'localhost' === strtok(sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])), ':')
-    ) ? time() : '2.4.5');
+    ) ? time() : '2.4.6');
     define('BIGB_DIR_URL', plugin_dir_url(__FILE__));
     define('BIGB_DIR_PATH', plugin_dir_path(__FILE__));
 	// Clears this plugin's old entry from the fs_active_plugins option.

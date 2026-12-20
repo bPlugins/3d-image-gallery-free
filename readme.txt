@@ -2,7 +2,7 @@
 Contributors: bplugins, himur98, abuhayat
 Tags: gallery, image gallery, photo gallery, portfolio, lightbox
 Tested up to: 7.2
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -228,6 +228,14 @@ This plugin uses the following third-party libraries:
 * External Services: None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
 
 == Changelog ==
+
+= 2.4.6 - 20 December 2026 =
+* Security: Gallery style values saved in a post are checked before they are printed as CSS.
+* Fix: The first-activation redirect to the dashboard no longer fires during background requests or WP-CLI.
+* Fix: Dashboard texts can now be translated.
+* Fix: The editor no longer logs an error when the post type or device preview is read.
+* Fix: The shortcode copy button in the gallery list uses its own class names.
+* Tweak: The review notice remembers its snooze time under a new key.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

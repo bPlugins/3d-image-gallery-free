@@ -56,6 +56,18 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
       {
+        version: "2.4.6 - 20 Dec 26",
+        type: "update",
+        list: [
+          "Security: Gallery style values saved in a post are checked before they are printed as CSS.",
+          "Fix: The first-activation redirect to the dashboard no longer fires during background requests or WP-CLI.",
+          "Fix: Dashboard texts can now be translated.",
+          "Fix: The editor no longer logs an error when the post type or device preview is read.",
+          "Fix: The shortcode copy button in the gallery list uses its own class names.",
+          "Tweak: The review notice remembers its snooze time under a new key.",
+        ],
+      },
+      {
         version: "2.4.5 - 2 Dec 26",
         type: "update",
         list: [
