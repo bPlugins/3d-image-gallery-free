@@ -35,6 +35,8 @@ $bigb_options_to_delete = array(
 	'igb_delete_data_on_uninstall',
 	'igb_google_fonts',
 	'bigb_review_state',
+	'bigb_activation_redirect',
+	'bigb_redirected_once',
 );
 
 foreach ( $bigb_options_to_delete as $bigb_option ) {
