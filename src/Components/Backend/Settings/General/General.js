@@ -519,29 +519,7 @@ const General = ({
                     {sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)}
                   </Label>
 
-                  <Label className="mb5">{__("Title:", "3d-image-gallery")}</Label>
-                  <TextControl
-                    value={title}
-                    onChange={(val) => updateGallery("title", val)}
-                  />
-
-                  <Label>{__("Subtitle:", "3d-image-gallery")}</Label>
-                  <TextControl
-                    value={subtitle}
-                    onChange={(val) => updateGallery("subtitle", val)}
-                  />
-
-                  <Label>{__("Custom Link:", "3d-image-gallery")}</Label>
-                  <TextControl
-                    value={activeItem?.link || ""}
-                    onChange={(val) => updateGallery("link", val)}
-                    help={__(
-                      "If provided, clicking this item will open the link instead of the lightbox.",
-                      "3d-image-gallery",
-                    )}
-                  />
-
-                  <Label>{__("Images:", "3d-image-gallery")}</Label>
+                  <Label>{__("Images", "3d-image-gallery")}</Label>
                   {images?.map((img, i) => (
                     <div key={i} className="igbImageRow">
                     <PanelRow>
@@ -636,10 +614,32 @@ const General = ({
                     </MediaUploadCheck>
                   </div>
 
+                  <Label className="mb5">{__("Title", "3d-image-gallery")}</Label>
+                  <TextControl
+                    value={title}
+                    onChange={(val) => updateGallery("title", val)}
+                  />
+
+                  <Label>{__("Subtitle", "3d-image-gallery")}</Label>
+                  <TextControl
+                    value={subtitle}
+                    onChange={(val) => updateGallery("subtitle", val)}
+                  />
+
+                  <Label>{__("Custom link", "3d-image-gallery")}</Label>
+                  <TextControl
+                    value={activeItem?.link || ""}
+                    onChange={(val) => updateGallery("link", val)}
+                    help={__(
+                      "If provided, clicking this item will open the link instead of the lightbox.",
+                      "3d-image-gallery",
+                    )}
+                  />
+
                   {albums?.length > 0 && (
                     <div className="ig-item-albums mt20">
                       <Label className="mb5">
-                        {__("Assign to Albums:", "3d-image-gallery")}
+                        {__("Assign to albums", "3d-image-gallery")}
                       </Label>
                       <div className="ig-item-album-list">
                         {albums.map((albumName) => {

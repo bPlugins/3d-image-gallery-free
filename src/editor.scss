@@ -157,3 +157,28 @@ $primaryColor: #146ef5;
   margin-top: 10px;
   margin-bottom: 10px;
 }
+
+// Item panel: Remove is a quiet text button, Duplicate is the plain secondary one.
+.bPlPanelBody .itemAction .removeItem {
+  background: transparent !important;
+  color: #cc1818 !important;
+  box-shadow: inset 0 0 0 1px #cc1818;
+  svg path,
+  svg {
+    fill: currentColor !important;
+  }
+}
+
+.bPlPanelBody .itemAction .duplicateItem {
+  background: transparent !important;
+  color: $primaryColor !important;
+  box-shadow: inset 0 0 0 1px $primaryColor;
+  svg path,
+  svg {
+    fill: currentColor !important;
+  }
+}
+
+.bPlPanelBody .editItem > .addItem {
+  margin-bottom: 16px;
+}
