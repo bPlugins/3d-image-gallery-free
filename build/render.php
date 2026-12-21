@@ -20,6 +20,9 @@ $bigb_attributes = bigb_free_migrate_style_one_attributes( $bigb_attributes );
 // block's Code Editor) before it reaches the front end.
 $bigb_attributes = bigb_free_sanitize_link_attributes( $bigb_attributes );
 
+// Old demo links from 2.4.5 point at the bundled photos (render-time only).
+$bigb_attributes = bigb_free_use_bundled_demo_images( $bigb_attributes );
+
 // Add srcset data for Media Library images (render-time only, not stored).
 $bigb_attributes = bigb_free_add_responsive_sources( $bigb_attributes );
 
