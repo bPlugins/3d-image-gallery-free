@@ -242,7 +242,7 @@ function bigb_free_render_seo_fallback($attributes) {
     }
 
     echo '<script type="application/ld+json">'
-        . wp_json_encode($ld)
+        . wp_json_encode($ld, JSON_HEX_TAG | JSON_HEX_AMP)
         . '</script>';
 }
 

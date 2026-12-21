@@ -87,7 +87,7 @@ class bigbSubMenu {
 			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', '3d-image-gallery' ) ] );
 		}
 
-		$enabled = isset( $_POST['enabled'] ) && ( 'true' === $_POST['enabled'] || true === $_POST['enabled'] || 1 == $_POST['enabled'] );
+		$enabled = isset( $_POST['enabled'] ) && in_array( sanitize_text_field( wp_unslash( $_POST['enabled'] ) ), [ 'true', '1' ], true );
 		update_option( 'igb_delete_data_on_uninstall', $enabled );
 
 		wp_send_json_success( [
