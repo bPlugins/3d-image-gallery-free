@@ -66,6 +66,21 @@ const scopeBplToolsStyles = {
   },
 };
 
+// Pro badge, upgrade button and sale styles from bpl-tools have no markup in
+// the free plugin, so they are left out of the CSS.
+const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade|\.onSale/;
+const dropProOnlyStyles = {
+  postcssPlugin: "drop-pro-only-styles",
+  Rule(rule) {
+    const kept = rule.selectors.filter((selector) => !PRO_ONLY.test(selector));
+    if (!kept.length) {
+      rule.remove();
+    } else if (kept.length !== rule.selectors.length) {
+      rule.selectors = kept;
+    }
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -77,7 +92,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, dropProOnlyStyles],
       },
     },
   };

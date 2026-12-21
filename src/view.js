@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.scss";
+import { syncGoogleFonts } from "./utils/googleFonts";
 import Style from "./Components/Common/Style";
 import Gallery from "./Components/Common/Gallery";
 import PolaroidImageGallary from "./Components/Common/PolaroidImageGallery/PolaroidImageGallary";
@@ -72,6 +73,7 @@ const FrontendGallery = ({ attributes }) => {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  syncGoogleFonts();
   const allImageGallery = document.querySelectorAll(
     ".wp-block-bigb-image-gallery",
   );

@@ -29,7 +29,7 @@ export default () => ({
           "title": __("Toggle & Format Date Display", "3d-image-gallery")
         },
         {
-          "title": __("Card & Modal Shadow Styling", "3d-image-gallery")
+          "title": __("Card Shadow Styling", "3d-image-gallery")
         }
       ]
     },
@@ -76,10 +76,10 @@ export default () => ({
           "title": __("Card & Modal Shadow Styling", "3d-image-gallery")
         },
         {
-          "title": __("7 Premium Gallery Layout Styles", "3d-image-gallery")
+          "title": __("6 Pro Gallery Layout Styles", "3d-image-gallery")
         },
         {
-          "title": __("Sortable Image Management", "3d-image-gallery")
+          "title": __("Drag and Drop Sorting for Pro Layouts", "3d-image-gallery")
         },
         {
           "title": __("Overlay & Padding Control (Premium Styles)", "3d-image-gallery")
@@ -88,13 +88,13 @@ export default () => ({
           "title": __("Image Radius & Overlay (Premium Styles)", "3d-image-gallery")
         },
         {
-          "title": __("Card Size & Alignment Settings", "3d-image-gallery")
+          "title": __("Card Alignment (Style Four)", "3d-image-gallery")
         },
         {
-          "title": __("Button Icon & Style Controls", "3d-image-gallery")
+          "title": __("Slider Button Icons (Style Seven)", "3d-image-gallery")
         },
         {
-          "title": __("Container & Slider Styling Options", "3d-image-gallery")
+          "title": __("Slider Height (Pro Layouts)", "3d-image-gallery")
         }
       ]
     }

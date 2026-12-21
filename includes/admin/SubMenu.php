@@ -44,8 +44,6 @@ class igbSubMenu {
 				id='igbDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [
 					'version' => BIGB_PLUGIN_VERSION,
-					'isPremium' => false,
-					'hasPro' => false,
 					'adminUrl' => admin_url(),
 					'logo' => BIGB_DIR_URL . 'assets/icon.svg',
 					'nonce' => wp_create_nonce('igb_activation_nonce'),
@@ -76,9 +74,13 @@ class igbSubMenu {
 	}
 
 	// Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
+	// Administrators in wp-admin also get the Settings link for the "fonts are off" note.
 	function googleFontsFlag() {
 		if ( get_option( 'igb_google_fonts', false ) ) {
-			wp_print_inline_script_tag( 'window.igbGoogleFonts=true;' );
+			wp_print_inline_script_tag( 'window.bigbGoogleFonts=true;' );
+		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {
+			$url = admin_url( 'edit.php?post_type=image-gallery&page=3d-image-gallery-dashboard#/settings' );
+			wp_print_inline_script_tag( 'window.bigbGoogleFontsUrl=' . wp_json_encode( $url ) . ';' );
 		}
 	}
 

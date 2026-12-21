@@ -17,7 +17,7 @@ import { switchStyle } from "../../../utils/styleSwitch";
 import General from "./General/General";
 import Style from "./Style/Style";
 import BPlBlockPreview from "../Panel/BplBlockPreview/BplBlockPreview";
-import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
+import ProCard from "./ProCard";
 
 const Settings = ({
   attributes,
@@ -86,7 +86,7 @@ const Settings = ({
           )}
         </TabPanel>
 
-        <AdvertiseCard planLink="edit.php?post_type=image-gallery&page=3d-image-gallery-dashboard#/pricing" />
+        <ProCard />
       </InspectorControls>
 
       <BlockControls>

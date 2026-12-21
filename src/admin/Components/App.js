@@ -9,7 +9,7 @@ import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
 import Settings from "../../../../bpl-tools/Admin/Settings";
-import Welcome from "../../../../bpl-tools/Admin/Welcome";
+import Welcome from "../../../../bpl-tools/Admin/Welcome/Free";
 
 import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";

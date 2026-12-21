@@ -67,7 +67,7 @@ Everything adapts automatically to desktop, tablet, and mobile, and scripts only
 - **WooCommerce Product Galleries:** Build product showcases and visual collections on shop sites.
 - **Travel Photo Galleries:** Share trip albums with dates, titles, and lightbox viewing.
 - **Blog Image Galleries:** Enrich articles with responsive photo collections.
-- **Portfolio Showcases:** Highlight creative work with hover effects and 3D layouts.
+- **Portfolio Showcases:** Highlight creative work with hover effects and the Polaroid layout.
 - **Visual Storytelling Pages:** Combine images, titles, and subtitles to tell a story.
 
 Did you like this plugin? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback').

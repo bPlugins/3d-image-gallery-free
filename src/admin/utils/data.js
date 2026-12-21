@@ -7,8 +7,6 @@ const slug = "3d-image-gallery";
 export const dashboardInfo = (info) => {
   const {
     version,
-    isPremium,
-    hasPro,
     licenseActiveNonce,
     nonce,
     adminUrl,
@@ -23,11 +21,9 @@ export const dashboardInfo = (info) => {
     name: "Image Gallery Block",
     displayName: "Image Gallery Block - Create and display photo gallery/photo album",
     description:
-      __("The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With multiple 3D styles and dynamic layout options, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message.", "3d-image-gallery"),
+      __("The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With grid and Polaroid layouts, a lightbox and album filters, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message.", "3d-image-gallery"),
     slug,
     version,
-    isPremium,
-    hasPro,
     adminUrl,
     licenseActiveNonce,
     uninstallNonce,
@@ -148,7 +144,7 @@ export const dashboardInfo = (info) => {
       },
       {
         version: "2.2.9 - 15 Mar 26",
-        list: ["Fix: Premium Overlay Issue"],
+        list: ["Fix: Premium Overlay Issue (Pro)"],
         type: "fix",
       },
       {
@@ -185,12 +181,12 @@ export const dashboardInfo = (info) => {
       },
     ],
     proFeatures: [
-      __("Access premium gallery styles (styleTwo, styleThree, styleFour, styleFive, styleSix, styleSeven) for diverse layouts.", "3d-image-gallery"),
+      __("Access premium gallery styles (Style Two, Style Three, Style Four, Style Five, Style Six, Style Seven) for diverse layouts.", "3d-image-gallery"),
       __("Add, remove, and sort images with a sortable design for premium styles.", "3d-image-gallery"),
-      __("Customize title font, color, margin, overlay, and padding for styleTwo, styleThree, styleFour, styleFive.", "3d-image-gallery"),
-      __("Set image border radius, overlay color, shadow, hover shadow, size, and gap for styleTwo, styleThree, styleFive, styleSix.", "3d-image-gallery"),
-      __("Adjust card border radius, shadow, width, height, gap, and alignment for styleFour.", "3d-image-gallery"),
-      __("Configure button icons, colors, border radius, size, and positioning for styleSeven.", "3d-image-gallery"),
+      __("Customize title font, color, margin, overlay, and padding for Style Two, Style Three, Style Four, Style Five.", "3d-image-gallery"),
+      __("Set image border radius, overlay color, shadow, hover shadow, size, and gap for Style Two, Style Three, Style Five, Style Six.", "3d-image-gallery"),
+      __("Adjust card border radius, shadow, width, height, gap, and alignment for Style Four.", "3d-image-gallery"),
+      __("Configure button icons, colors, border radius, size, and positioning for Style Seven.", "3d-image-gallery"),
       __("Customize container background, border radius, margin, padding, width, height, and slider height for premium styles.", "3d-image-gallery"),
     ],
 
@@ -207,12 +203,6 @@ export const welcomeInfo = (adminUrl = "") => ({
   keywords: [
     __("Default", "3d-image-gallery"),
     __("Style One", "3d-image-gallery"),
-    __("Style Two", "3d-image-gallery"),
-    __("Style Three", "3d-image-gallery"),
-    __("Style Four", "3d-image-gallery"),
-    __("Style Five", "3d-image-gallery"),
-    __("Style Six", "3d-image-gallery"),
-    __("Style Seven", "3d-image-gallery"),
   ],
 
   // Tabbed getting-started guide shown beside the hero card.
@@ -241,7 +231,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 4,
             title: __("Pick a Style & Publish", "3d-image-gallery"),
-            body: __("Choose a <strong>3D style/layout</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>.", "3d-image-gallery"),
+            body: __("Choose a <strong>style</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>.", "3d-image-gallery"),
           },
         ],
       },
@@ -261,7 +251,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: __("Build & Publish", "3d-image-gallery"),
-            body: __("Add your images, pick a <strong>3D style</strong>, then click <strong>Publish</strong>.", "3d-image-gallery"),
+            body: __("Add your images, pick a <strong>style</strong>, then click <strong>Publish</strong>.", "3d-image-gallery"),
           },
           {
             num: 3,

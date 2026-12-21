@@ -13,9 +13,8 @@ import {
   tabBreakpoint,
 } from "../../../../bpl-tools/utils/data";
 
-// Google Fonts load only after the site owner turns them on in the dashboard.
-const googleFontLink = (typo) =>
-  window.igbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
+// Empty until the site owner turns Google Fonts on (see utils/googleFonts.js).
+const googleFontLink = (typo) => getTypoCSS("", typo)?.googleFontLink || "";
 
 const Style = ({ attributes: savedAttributes, clientId }) => {
   const {
