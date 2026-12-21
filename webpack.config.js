@@ -82,6 +82,22 @@ const dropProOnlyStyles = {
   },
 };
 
+// bpl-tools styles for components this plugin does not use (media picker, custom popover,
+// url input, rate box, video modal, demos gallery). Their markup is never rendered here.
+const UNUSED_BPL =
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery)(?![\w-])/;
+const dropUnusedBplStyles = {
+  postcssPlugin: "drop-unused-bpl-styles",
+  Rule(rule) {
+    const kept = rule.selectors.filter((selector) => !UNUSED_BPL.test(selector));
+    if (!kept.length) {
+      rule.remove();
+    } else if (kept.length !== rule.selectors.length) {
+      rule.selectors = kept;
+    }
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -93,7 +109,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, dropProOnlyStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, dropProOnlyStyles, dropUnusedBplStyles],
       },
     },
   };
