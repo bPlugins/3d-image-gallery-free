@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T09:42:42+00:00\n"
+"POT-Creation-Date: 2026-12-21T10:21:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -344,16 +344,16 @@ msgstr ""
 msgid "Image Gallery Updated"
 msgstr ""
 
-#: includes/PostType.php:184
+#: includes/PostType.php:185
 #: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
-#: includes/PostType.php:185
+#: includes/PostType.php:186
 msgid "Date"
 msgstr ""
 
-#: includes/PostType.php:208
+#: includes/PostType.php:209
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
@@ -831,6 +831,7 @@ msgstr ""
 msgid "Add or Remove Items"
 msgstr ""
 
+#. translators: %d is the position of the item in the gallery.
 #: build/index.js
 msgid "Item %d:"
 msgstr ""
