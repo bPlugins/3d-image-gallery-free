@@ -18,6 +18,7 @@ import {
 
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import CustomShadowControl from "../../../../utils/functions";
+import cssSafeAttributes from "../../../../utils/cssSafeAttributes";
 
 const Style = ({ setAttributes, attributes, device }) => {
   const { styles } = attributes;
@@ -550,7 +551,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           initialOpen={false}>
           <ColorsControl
             label={__("Button Colors", "3d-image-gallery")}
-            value={filterBtnColors}
+            value={cssSafeAttributes(filterBtnColors)}
             onChange={(val) => setAttributes({ filterBtnColors: val })}
             defaults={{
               color: "#444444",
@@ -562,7 +563,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           <ColorsControl
             className="mt20"
             label={__("Active Button Colors", "3d-image-gallery")}
-            value={filterBtnActiveColors}
+            value={cssSafeAttributes(filterBtnActiveColors)}
             onChange={(val) =>
               setAttributes({ filterBtnActiveColors: val })
             }

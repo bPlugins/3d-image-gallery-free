@@ -1,9 +1,10 @@
 // Block settings are written into a <style> tag. A text value that could end its
 // declaration, open or close a rule, start a comment or load another file
-// (for example `10px;}body{display:none` or `url(https://example.com/x.png)`) is
+// (for example `10px;}body{display:none`, `url(https://example.com/x.png)` or
+// `image-set("https://example.com/x.png")`) is
 // emptied, so the browser skips that declaration and the default shows.
 // Colors, gradients, units and image links never contain these characters.
-const UNSAFE = /[{};<>\\]|\/\*|\*\/|@import|expression\s*\(|javascript:|url\s*\(/i;
+const UNSAFE = /[{};<>\\]|\/\*|\*\/|@import|expression\s*\(|javascript:|(?:url|image|image-set|cross-fade|element|paint|src)\s*\(/i;
 
 export const cssSafeAttributes = (value) => {
   if ("string" === typeof value) return UNSAFE.test(value) ? "" : value;

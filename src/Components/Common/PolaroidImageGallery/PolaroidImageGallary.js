@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { __ } from "@wordpress/i18n";
 import { Modal } from "../Modal";
 import Watermark from "../Watermark";
+import cssSafeAttributes from "../../../utils/cssSafeAttributes";
 import { safeNavigate } from "../../../utils/safeNav";
 import { responsiveProps, cssLengthToPx } from "../../../utils/imageModel";
 import { resolveAlt } from "../../../utils/imageModel";
@@ -29,9 +30,10 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
     enableLoadMore = false,
     imagesPerLoad = 10,
     loadMoreBtnText = "Load More",
-    loadMoreBtnColors,
+    loadMoreBtnColors: savedLoadMoreBtnColors,
     loadMoreBtnTypo,
   } = attributes;
+  const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
   const rawImages = imagesData?.images || [];
   const images =
     activeAlbum && activeAlbum !== "*"

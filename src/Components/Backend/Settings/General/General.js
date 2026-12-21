@@ -44,6 +44,7 @@ import {
   styleItems,
 } from "../../../../utils/options";
 import { switchStyle } from "../../../../utils/styleSwitch";
+import cssSafeAttributes from "../../../../utils/cssSafeAttributes";
 import {
   metaFromMedia,
   metaToItemFields,
@@ -667,7 +668,7 @@ const General = ({
 
                   <ColorsControl
                     className="mt20"
-                    value={colors}
+                    value={cssSafeAttributes(colors)}
                     onChange={(val) => updateGallery("colors", val)}
                     defaults={{
                       color: "#fff",
@@ -678,7 +679,7 @@ const General = ({
 
                   <ColorsControl
                     label={__("Button Colors:", "3d-image-gallery")}
-                    value={btnColors}
+                    value={cssSafeAttributes(btnColors)}
                     onChange={(val) => updateGallery("btnColors", val)}
                     defaults={{
                       color: "#fff",
@@ -919,7 +920,7 @@ const General = ({
                 <div style={{ marginTop: "15px" }}>
                   <ColorsControl
                     label={__("Button Colors:", "3d-image-gallery")}
-                    value={loadMoreBtnColors}
+                    value={cssSafeAttributes(loadMoreBtnColors)}
                     onChange={(val) =>
                       setAttributes({ loadMoreBtnColors: val })
                     }

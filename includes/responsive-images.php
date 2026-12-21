@@ -19,7 +19,7 @@
  *    size (e.g. "thumbnail") has a different aspect ratio than the sizes
  *    WordPress lists, so adding a srcset to it could swap the crop.
  *  - External URLs and anything unrecognised are left exactly as they were.
- *  - Results (including "not eligible") are cached per URL; the cache is
+ *  - Results are cached per attachment, never per URL; the cache is
  *    invalidated whenever an attachment is edited, deleted or re-generated.
  *  - At most IGB_RESPONSIVE_MAX_IMAGES images per render are examined.
  *
@@ -68,38 +68,39 @@ function bigb_free_responsive_source_for( $url, $attachment_id = 0 ) {
 		return '';
 	}
 
-	$key    = 'igb_rs_' . md5( $url . '|' . (int) $attachment_id . '|' . bigb_free_responsive_cache_version() );
-	$cached = wp_cache_get( $key, 'image-gallery' );
-	if ( false === $cached ) {
-		$cached = get_transient( $key );
-	}
-	if ( false !== $cached ) {
-		return (string) $cached;
-	}
-
-	$srcset = '';
-	$id     = absint( $attachment_id );
-
+	$id = absint( $attachment_id );
 	if ( ! $id ) {
+		// Only a file in this site's uploads folder can be an attachment, so
+		// other URLs skip the lookup.
+		$uploads = wp_get_upload_dir();
+		$base    = preg_replace( '#^https?:#i', '', (string) $uploads['baseurl'] );
+		if ( '' === $base || 0 !== strpos( preg_replace( '#^https?:#i', '', $url ), $base . '/' ) ) {
+			return '';
+		}
 		$id = (int) attachment_url_to_postid( $url );
 	}
 
-	if ( $id && 'attachment' === get_post_type( $id ) && wp_attachment_is_image( $id ) ) {
-		$full = wp_get_attachment_url( $id );
-		// Compare without query string / fragment; only the full-size file qualifies.
-		$strip = static function ( $u ) {
-			return is_string( $u ) ? strtok( $u, '?#' ) : '';
-		};
-		if ( $full && $strip( $full ) === $strip( $url ) ) {
-			$set    = wp_get_attachment_image_srcset( $id, 'full' );
-			$srcset = is_string( $set ) ? $set : '';
-		}
+	if ( ! $id || 'attachment' !== get_post_type( $id ) || ! wp_attachment_is_image( $id ) ) {
+		return '';
 	}
 
-	wp_cache_set( $key, $srcset, 'image-gallery', 12 * HOUR_IN_SECONDS );
-	set_transient( $key, $srcset, 12 * HOUR_IN_SECONDS );
+	// Cached per attachment, never per URL, so a request cannot add rows.
+	$key    = 'bigb_rs_' . $id . '_' . bigb_free_responsive_cache_version();
+	$cached = get_transient( $key );
+	if ( ! is_array( $cached ) ) {
+		$set    = wp_get_attachment_image_srcset( $id, 'full' );
+		$cached = array(
+			'full'   => (string) wp_get_attachment_url( $id ),
+			'srcset' => is_string( $set ) ? $set : '',
+		);
+		set_transient( $key, $cached, 12 * HOUR_IN_SECONDS );
+	}
 
-	return $srcset;
+	// Only the full-size file qualifies; compare without query string or fragment.
+	$strip = static function ( $u ) {
+		return is_string( $u ) ? strtok( $u, '?#' ) : '';
+	};
+	return ( $cached['full'] && $strip( $cached['full'] ) === $strip( $url ) ) ? $cached['srcset'] : '';
 }
 
 

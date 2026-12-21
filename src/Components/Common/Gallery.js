@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import Watermark from "./Watermark";
+import cssSafeAttributes from "../../utils/cssSafeAttributes";
 import { safeNavigate } from "../../utils/safeNav";
 import {
   resolveAlt,
@@ -282,9 +283,10 @@ const Gallery = ({
   enableLoadMore = false,
   imagesPerLoad = 10,
   loadMoreBtnText = "Load More",
-  loadMoreBtnColors,
+  loadMoreBtnColors: savedLoadMoreBtnColors,
   loadMoreBtnTypo,
 }) => {
+  const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
   const galleryGridRef = useRef(null);
   const prevRectsRef = useRef(new Map());
   const isFirstRenderRef = useRef(true);
