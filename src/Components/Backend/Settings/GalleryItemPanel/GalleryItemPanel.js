@@ -15,6 +15,7 @@ import {
 import { useState, useRef } from "react";
 import { metaToItemFields } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
+import { withBundledDemoImages } from "../../../../utils/bundledDemoImages";
 import { format } from "date-fns";
 
 // Native date input value helpers (yyyy-MM-dd).
@@ -111,7 +112,7 @@ const GalleryPanel = ({
     <div>
       <InlineMediaUpload
         label={__("Image", "3d-image-gallery")}
-        value={items[index]?.url}
+        value={withBundledDemoImages(items[index]?.url)}
         onChange={changeImageUrl}
         type="image"
         size="full"

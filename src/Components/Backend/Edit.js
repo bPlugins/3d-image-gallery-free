@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { __ } from "@wordpress/i18n";
 import { withSelect, useSelect } from "@wordpress/data";
 import {
@@ -14,6 +14,7 @@ import Gallery from "../Common/Gallery";
 import PolaroidImageGallary from "../Common/PolaroidImageGallery/PolaroidImageGallary";
 import ImageFilter from "../Common/ImageFilter";
 import FrontShortCode from "./FrontShortCode/FrontShortCode";
+import { withBundledDemoImages } from "../../utils/bundledDemoImages";
 import {
   migrateStyleOneAttributes,
   needsMigration,
@@ -30,6 +31,7 @@ const Edit = (props) => {
     currentPostType,
   } = props;
   const { gallery = [], slideSpeed, columns, styleSl } = attributes || {};
+  const shownGallery = useMemo(() => withBundledDemoImages(gallery), [gallery]);
   const isGalleryPostType = currentPostType === "image-gallery";
   const [activeIndex, setActiveIndex] = useState(null);
   const [activeAlbum, setActiveAlbum] = useState("*");
@@ -134,7 +136,7 @@ const Edit = (props) => {
             />
             <Gallery
               clientId={clientId}
-              gallery={gallery}
+              gallery={shownGallery}
               slideSpeed={slideSpeed}
               columns={columns}
               isPopup={false}
@@ -194,7 +196,7 @@ const Edit = (props) => {
               setActiveAlbum={setActiveAlbum}
             />
             <PolaroidImageGallary
-              attributes={attributes}
+              attributes={{ ...attributes, gallery: shownGallery }}
               activeAlbum={activeAlbum}
             />
           </>
