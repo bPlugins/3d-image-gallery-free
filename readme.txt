@@ -256,6 +256,7 @@ This plugin uses the following third-party libraries:
 * Tweak: Common class names in the gallery and lightbox markup (modal, title, controls, flex and similar) now start with bigb-, so themes no longer restyle them by mistake. Custom CSS that used the old names needs the new ones.
 * Fix: Plural texts in the dashboard are picked up by translations.
 * Tweak: Removed a few unused styles and an unused function.
+* Fix: Child pages of a page named "Image Gallery" open again. Gallery posts have no web address, so they no longer add rewrite rules.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

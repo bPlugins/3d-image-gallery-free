@@ -64,6 +64,7 @@ export const dashboardInfo = (info) => {
           "Security: A color value that would load an image from another site is ignored.",
           "Fix: Plural texts in the dashboard are picked up by translations.",
           "Tweak: Removed a few unused styles and an unused function.",
+          "Fix: Child pages of a page named \"Image Gallery\" open again. Gallery posts have no web address, so they no longer add rewrite rules.",
           "Security: Cached image sizes are kept per Media Library image, so requests cannot fill the database.",
           "Security: A new page is filled in only from the dashboard Start button.",
           "Fix: A quote in a caption no longer stops the gallery from showing.",
