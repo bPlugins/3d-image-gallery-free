@@ -373,7 +373,6 @@ const Gallery = ({
   const popupGalleryItem = useRef(null);
   const popupImgContainer = useRef();
   const popupImgLoadCount = useRef(0);
-  // const popupTargetOffset = useRef([0, 0]);
   const activeItemImgLength = useRef(0);
 
   const [activeIndex, setActiveIndex] = useState(null);
