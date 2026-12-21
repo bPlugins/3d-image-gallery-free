@@ -177,7 +177,7 @@ function bigb_register_patterns() {
 		return;
 	}
 
-	$category = 'image-gallery';
+	$category = 'bigb-image-gallery';
 
 	register_block_pattern_category(
 		$category,
@@ -365,7 +365,7 @@ function bigb_register_patterns() {
 
 	foreach ( $patterns as $slug => $pattern ) {
 		register_block_pattern(
-			'image-gallery/' . $slug,
+			'bigb-image-gallery/' . $slug,
 			array(
 				'title'       => $pattern['title'],
 				'description' => $pattern['description'],

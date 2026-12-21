@@ -4,7 +4,7 @@
   "name": "bigb/image-gallery",
   "title": "Image Gallery",
   "description": "Create responsive grid and Polaroid image galleries with a lightbox, album filters and a Load More button.",
-  "category": "imagegalleryblocks",
+  "category": "bigb-image-gallery",
   "keywords": [
     "gallery",
     "image gallery",
