@@ -1,18 +1,21 @@
 {
   "apiVersion": 3,
-  "version": "2.4.6",
+  "version": "2.4.5",
   "name": "bigb/image-gallery",
   "title": "Image Gallery",
-  "description": "Create responsive grid and Polaroid image galleries with a lightbox, album filters and a Load More button.",
-  "category": "bigb-image-gallery",
+  "description": "Create responsive image galleries, masonry layouts, lightboxes, and 3D image sliders.",
+  "category": "imagegalleryblocks",
   "keywords": [
     "gallery",
     "image gallery",
     "photo gallery",
+    "masonry",
     "lightbox",
     "grid",
     "portfolio",
     "album",
+    "slider",
+    "3d gallery",
     "responsive gallery"
   ],
   "textdomain": "3d-image-gallery",
@@ -358,7 +361,10 @@
       ]
     }
   },
-  "editorScript": "file:./index.js",
+  "editorScript": [
+    "file:./index.js",
+    "wp-api"
+  ],
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "render": "file:./render.php"

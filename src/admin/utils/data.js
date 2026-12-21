@@ -61,6 +61,18 @@ export const dashboardInfo = (info) => {
           "Fix: The editor no longer logs an error when the post type or device preview is read.",
           "Fix: The shortcode copy button in the gallery list uses its own class names.",
           "Tweak: The review notice remembers its snooze time under a new key.",
+          "Security: A color value that would load an image from another site is ignored.",
+          "Security: Cached image sizes are kept per Media Library image, so requests cannot fill the database.",
+          "Security: A new page is filled in only from the dashboard Start button.",
+          "Fix: A quote in a caption no longer stops the gallery from showing.",
+          "Fix: The Google Fonts setting now loads the font you pick.",
+          "Fix: The gallery no longer cuts off theme containers, so sticky headers and full width blocks work again.",
+          "Tweak: Removed the bundled Freemius SDK and the options it left behind.",
+          "Tweak: Uninstall also removes cached image sizes, and the Settings page lists what it deletes.",
+          "Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard.",
+          "Tweak: The Free and Pro feature lists name what each version really has.",
+          "Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.",
+          "Tweak: Updated lucide-react, immer, date-fns and React Router.",
         ],
       },
       {
@@ -68,7 +80,6 @@ export const dashboardInfo = (info) => {
         type: "update",
         list: [
           "Tweak: Added an offers page to the plugin menu.",
-          "Tweak: Removed the bundled Freemius SDK, so there is no opt-in screen.",
         ],
       },
       {
