@@ -40,8 +40,10 @@ const BLOCK = 'bigb/image-gallery';
 public function __construct() {
 	add_action( 'init', [ $this, 'registerPostType' ] );
 	add_shortcode( 'bigb_image_gallery', [ $this, 'shortcode' ] );
-	// Old tag, kept so existing pages keep working.
-	add_shortcode( 'image_gallery', [ $this, 'shortcode' ] );
+	// Old tag, kept so existing pages keep working. Skipped if another plugin owns it.
+	if ( ! shortcode_exists( 'image_gallery' ) ) {
+		add_shortcode( 'image_gallery', [ $this, 'shortcode' ] );
+	}
 
 	add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', [ $this, 'manageColumns' ] );
 	add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', [ $this, 'manageCustomColumns' ], 10, 2 );

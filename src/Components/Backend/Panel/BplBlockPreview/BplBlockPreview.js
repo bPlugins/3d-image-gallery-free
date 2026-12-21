@@ -15,7 +15,7 @@ const BPlBlockPreview = ({ options, value, onChange }) => {
   };
 
   return (
-    <div className="bPlBlockPreviewWrapper">
+    <div className="bigb-blockPreviewWrapper">
       {options?.map((theme, idx) => {
         const isSelected = value === theme.value;
 
@@ -23,8 +23,8 @@ const BPlBlockPreview = ({ options, value, onChange }) => {
           <div key={theme.value || idx}>
             <div>
               <ToolbarButton
-                className={`bPl-previewBtn ${
-                  isSelected ? "bPl-activeBtn" : ""
+                className={`bigb-previewBtn ${
+                  isSelected ? "bigb-activeBtn" : ""
                 }`}
                 onClick={() => handleButtonClick(theme.value, idx)}
                 onMouseEnter={() => handleMouseInteraction(idx, true)}
