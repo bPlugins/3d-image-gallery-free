@@ -101,16 +101,13 @@ class igbSubMenu {
     function adminEnqueueScripts($hook)
     {
         if (false !== strpos($hook, igbFreePostType::POST_TYPE . '_page_3d-image-gallery-dashboard')) {
-            wp_register_style('ig-admin-fonts', BIGB_DIR_URL . 'assets/admin-fonts.css', [], BIGB_PLUGIN_VERSION);
-            wp_enqueue_style('ig-admin-style', BIGB_DIR_URL . 'build/admin/dashboard.css', ['ig-admin-fonts'], BIGB_PLUGIN_VERSION);
-            wp_enqueue_script('ig-admin-script', BIGB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n"], BIGB_PLUGIN_VERSION, true);
-            wp_set_script_translations('ig-admin-script', '3d-image-gallery', BIGB_DIR_PATH . 'languages');
-
-            	wp_localize_script('ig-admin-script', 'igAdmin', [
-                    'ajaxUrl' => admin_url('admin-ajax.php'),
-                    'nonce' => wp_create_nonce('igb_activation_nonce'),
-                ]);
-            }
+            // wp-util gives wp.ajax, which the bpl-tools Settings page uses.
+            $asset = include BIGB_DIR_PATH . 'build/admin/dashboard.asset.php';
+            wp_register_style('bigb-admin-fonts', BIGB_DIR_URL . 'assets/admin-fonts.css', [], BIGB_PLUGIN_VERSION);
+            wp_enqueue_style('bigb-admin-dashboard', BIGB_DIR_URL . 'build/admin/dashboard.css', ['bigb-admin-fonts'], $asset['version']);
+            wp_enqueue_script('bigb-admin-dashboard', BIGB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util' ] ), $asset['version'], true);
+            wp_set_script_translations('bigb-admin-dashboard', '3d-image-gallery', BIGB_DIR_PATH . 'languages');
         }
+    }
 }
 new igbSubMenu();

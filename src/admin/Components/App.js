@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   HashRouter as Router,
   Routes,
@@ -54,7 +55,11 @@ const App = (props) => {
             element={
               <>
                 <GoogleFontsSetting {...props} ajaxAction="igbSaveGoogleFonts" />
-                <Settings {...props} ajaxAction="igbSaveUninstallOption" />
+                <Settings
+                  {...props}
+                  ajaxAction="igbSaveUninstallOption"
+                  cleanupItems={[__("Plugin settings and options", "3d-image-gallery"), __("Cached image sizes", "3d-image-gallery")]}
+                />
               </>
             }
           />

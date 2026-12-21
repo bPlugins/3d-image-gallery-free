@@ -343,42 +343,34 @@ export const demoInfo = {
       children: [
         {
           title: __("Default", "3d-image-gallery"),
-          type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-block-style-default/",
         },
         {
           title: __("Style One", "3d-image-gallery"),
-          type: "iframe",
           url: "https://bblockswp.com/demo/image-gallery-style-one/",
         },
         {
-          title: __("Style Two", "3d-image-gallery"),
-          type: "iframe",
+          title: __("Style Two (Pro)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-two/",
         },
         {
-          title: __("Style Three", "3d-image-gallery"),
-          type: "iframe",
+          title: __("Style Three (Pro)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-three/",
         },
         {
-          title: __("Style Four", "3d-image-gallery"),
-          type: "iframe",
+          title: __("Style Four (Pro)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-four/",
         },
         {
-          title: __("Style Five", "3d-image-gallery"),
-          type: "iframe",
+          title: __("Style Five (Pro)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-five/",
         },
         {
-          title: __("Style Six", "3d-image-gallery"),
-          type: "iframe",
+          title: __("Style Six (Pro)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-six/",
         },
         {
-          title: __("Style Seven", "3d-image-gallery"),
-          type: "iframe",
+          title: __("Style Seven (Pro)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-seven/",
         },
       ],
@@ -386,7 +378,6 @@ export const demoInfo = {
     {
       icon: mediaHighlightsIcon,
       title: __("Media Highlights", "3d-image-gallery"),
-      type: "iframe",
       url: "https://bblockswp.com/demo/3d-image-gallery-media-highlights/",
     },
 

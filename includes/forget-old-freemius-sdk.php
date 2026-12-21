@@ -24,3 +24,28 @@ if ( is_admin() ) {
 	}
 	unset( $bigb_sdk_path, $bigb_fs );
 }
+
+// Freemius lite (2.4.5 and older) also left its own options. Remove this plugin's
+// part only; the shared options go when no other plugin has data in them.
+if ( is_admin() ) {
+	delete_option( '3d-image-gallery-redirect' );
+	$bigb_accounts = get_option( 'fs_lite_accounts' );
+	if ( is_array( $bigb_accounts ) ) {
+		$bigb_changed = false;
+		foreach ( $bigb_accounts as $bigb_key => $bigb_list ) {
+			if ( is_array( $bigb_list ) && array_key_exists( '3d-image-gallery', $bigb_list ) ) {
+				unset( $bigb_accounts[ $bigb_key ]['3d-image-gallery'] );
+				$bigb_changed = true;
+			}
+		}
+		if ( $bigb_changed ) {
+			if ( array_filter( $bigb_accounts ) ) {
+				update_option( 'fs_lite_accounts', $bigb_accounts );
+			} else {
+				delete_option( 'fs_lite_accounts' );
+				delete_option( 'fs_lite_unique_id' );
+			}
+		}
+	}
+	unset( $bigb_accounts, $bigb_changed, $bigb_key, $bigb_list );
+}

@@ -37,8 +37,21 @@ $bigb_options_to_delete = array(
 	'bigb_review_state',
 	'bigb_activation_redirect',
 	'bigb_redirected_once',
+	'igb_responsive_ver',
 );
 
 foreach ( $bigb_options_to_delete as $bigb_option ) {
 	delete_option( $bigb_option );
+}
+
+// Cached srcset values (old per-URL keys and the current per-attachment keys).
+global $wpdb;
+foreach ( array( 'igb_rs_', 'bigb_rs_' ) as $bigb_prefix ) {
+	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_' . $bigb_prefix ) . '%',
+			$wpdb->esc_like( '_transient_timeout_' . $bigb_prefix ) . '%'
+		)
+	);
 }
