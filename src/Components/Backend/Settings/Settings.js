@@ -75,7 +75,7 @@ const Settings = ({
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel"
+          className="bPlTabPanel igbInspector"
           activeClass="activeTab"
           tabs={generalStyleTabs}>
           {(tab) => (
