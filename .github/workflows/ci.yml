@@ -33,7 +33,7 @@ jobs:
         with:
           slug: 3d-image-gallery
           exclude-directories: 'src,scripts,tests,node_modules,.github'
-          exclude-files: '.eslintrc.js,.gitignore,.prettierrc,phpcs.xml.dist'
+          exclude-files: '.eslintrc.js,.gitattributes,.gitignore,.prettierrc,phpcs.xml.dist'
 
   build-files:
     name: Build folder check

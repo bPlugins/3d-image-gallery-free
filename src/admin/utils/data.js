@@ -62,6 +62,8 @@ export const dashboardInfo = (info) => {
           "Fix: The shortcode copy button in the gallery list uses its own class names.",
           "Tweak: The review notice remembers its snooze time under a new key.",
           "Security: A color value that would load an image from another site is ignored.",
+          "Fix: Plural texts in the dashboard are picked up by translations.",
+          "Tweak: Removed a few unused styles and an unused function.",
           "Security: Cached image sizes are kept per Media Library image, so requests cannot fill the database.",
           "Security: A new page is filled in only from the dashboard Start button.",
           "Fix: A quote in a caption no longer stops the gallery from showing.",

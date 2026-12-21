@@ -92,7 +92,7 @@ const GalleryPanel = ({
     { value: "MM-dd-yyyy", label: "MM-DD-YYYY" },
     { value: "yyyy-MM-dd", label: "YYYY-MM-DD" },
     { value: "dd/MM/yyyy", label: "DD/MM/YYYY" },
-    { value: "MMMM d, yyyy ", label: "Month D, YYYY" },
+    { value: "MMMM d, yyyy ", label: __("Month D, YYYY", "3d-image-gallery") },
   ];
 
   // Handle format change

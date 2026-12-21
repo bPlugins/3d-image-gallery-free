@@ -136,7 +136,18 @@ const out = entries.map((entry) => {
 	const isSrcRef = (l) => l.startsWith('#: ') && l.slice(3).split(' ').some(isJsSrc);
 	if (!lines.some(isSrcRef)) return entry;
 
-	const files = usedBy.get(text);
+	// _n( singular, plural, n, domain ): the literal before the domain is n, so a plural
+	// entry is matched by its singular and plural written next to each other.
+	const pluralAt = lines.findIndex((l) => l.startsWith('msgid_plural '));
+	let files = usedBy.get(text);
+	if (pluralAt >= 0) {
+		const pl = [lines[pluralAt].replace(/^msgid_plural /, '')];
+		for (let j = pluralAt + 1; j < lines.length && lines[j].startsWith('"'); j++) pl.push(lines[j]);
+		const plural = unescapePo(pl);
+		const quote = (t, q) => q + t.split(BS).join(BS + BS).split(q).join(BS + q).split('\n').join(BS + 'n') + q;
+		const pairs = ['"', "'"].map((q) => quote(text, q) + ',' + quote(plural, q));
+		files = new Set(built.filter((f) => { const src = fs.readFileSync(path.join(root, f), 'utf8'); return pairs.some((p) => src.includes(p)); }));
+	}
 	const kept = [];
 	for (const l of lines) {
 		if (!l.startsWith('#: ')) {

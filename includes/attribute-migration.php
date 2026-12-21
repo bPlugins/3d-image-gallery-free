@@ -246,29 +246,3 @@ function bigb_free_render_seo_fallback($attributes) {
         . '</script>';
 }
 
-
-/**
- * Check if attributes need migration
- * 
- * @param array $attributes Block attributes
- * @return bool True if migration needed
- */
-function bigb_free_needs_migration($attributes) {
-    if (!isset($attributes['styleSl']) || $attributes['styleSl'] !== 'styleOne') {
-        return false;
-    }
-
-    if (!isset($attributes['styles']['card'])) {
-        return true;
-    }
-
-    $defaults = bigb_free_get_default_card_attributes();
-    foreach (array_keys($defaults) as $key) {
-        if (!isset($attributes['styles']['card'][$key])) {
-            return true;
-        }
-    }
-
-    return false;
-}
-

@@ -1,10 +1,5 @@
 $primaryColor: #146ef5;
 
-// Dashicon, only inside this block
-.wp-block-bigb-image-gallery .dashicons {
-  font-family: dashicons !important;
-}
-
 /*
  * `minmax(0, 1fr)`, not `minmax(240px, 1fr)`. A track's minimum in CSS Grid
  * is a hard floor -- when `columns * 240px` doesn't fit the block's own

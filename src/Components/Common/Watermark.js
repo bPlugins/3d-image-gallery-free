@@ -27,7 +27,7 @@ const Watermark = ({ watermark, location = "gallery" }) => {
   if (type === "image" && image) {
     return (
       <div className={`bigbWatermark bigbWatermark--image ${posClass}`} style={style}>
-        <img src={image} alt="Watermark" />
+        <img src={image} alt="" />
       </div>
     );
   }
