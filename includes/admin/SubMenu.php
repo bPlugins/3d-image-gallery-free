@@ -7,26 +7,19 @@ class igbSubMenu {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
 		add_action( 'wp_ajax_igbSaveUninstallOption', [ $this, 'handleUninstallOption' ] );
-		add_action( 'admin_head', [ $this, 'highlightHelpDemoMenu' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'menuStyles' ] );
 		add_action( 'wp_ajax_igbSaveGoogleFonts', [ $this, 'handleGoogleFonts' ] );
 		add_action( 'wp_head', [ $this, 'googleFontsFlag' ], 1 );
 		add_action( 'admin_head', [ $this, 'googleFontsFlag' ], 1 );
 	}
 
-	function highlightHelpDemoMenu() { ?>
-		<style>
-			#adminmenu a[href$="page=3d-image-gallery-dashboard"],
-			#adminmenu a[href$="page=3d-image-gallery-dashboard"] *,
-			#adminmenu a[href$="page=3d-image-gallery-dashboard"]:hover,
-			#adminmenu a[href$="page=3d-image-gallery-dashboard"]:hover *,
-			#adminmenu a[href$="page=3d-image-gallery-dashboard"]:focus,
-			#adminmenu a[href$="page=3d-image-gallery-dashboard"]:focus *,
-			#adminmenu li.current a[href$="page=3d-image-gallery-dashboard"],
-			#adminmenu li.current a[href$="page=3d-image-gallery-dashboard"] * {
-				color: #f18500 !important;
-			}
-		</style>
-	<?php }
+	// Orange "Help & Demos" and yellow-green "Upgrade" links in the admin menu.
+	function menuStyles() {
+		$link = 'a[href$="page=3d-image-gallery-dashboard"]';
+		$css  = "#adminmenu $link, #adminmenu $link *, #adminmenu li.current $link, #adminmenu li.current $link * { color: #f18500 !important; }";
+		$css .= ' #adminmenu .bigb-upgrade-menu { color: greenyellow; }';
+		wp_add_inline_style( 'admin-menu', $css );
+	}
 
 	function adminMenu(){
 		add_submenu_page(

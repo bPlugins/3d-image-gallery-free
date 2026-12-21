@@ -15,7 +15,6 @@ class Pricing {
 
     function __construct() {
         add_action( 'admin_menu', [ $this, 'addMenu' ], 20 );
-        add_action( 'admin_head', [ $this, 'menuStyle' ] );
     }
 
     function addMenu() {
@@ -28,11 +27,4 @@ class Pricing {
             self::PRICING_URL
         );
     }
-
-    /** Yellow-green for the "Upgrade" link. */
-    function menuStyle() { ?>
-        <style>
-            #adminmenu .bigb-upgrade-menu { color: greenyellow; }
-        </style>
-    <?php }
 }
