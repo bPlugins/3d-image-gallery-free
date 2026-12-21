@@ -698,7 +698,7 @@ const Gallery = ({
                 watermark={watermark}
                 location="gallery"
               />
-              <GalleryLoader />
+              {item?.images?.length > 0 && <GalleryLoader />}
               <GalleryHeader
                 title={item?.title || ""}
                 subtitle={item?.subtitle || ""}
@@ -773,7 +773,7 @@ const Gallery = ({
                 watermark={watermark}
                 location="popup"
               />
-              <GalleryLoader />
+              {popupItem?.images?.length > 0 && <GalleryLoader />}
               {(() => {
                 const currentDisplayIndex = displayedItems.findIndex(
                   (item) => item.originalIndex === activeIndex,

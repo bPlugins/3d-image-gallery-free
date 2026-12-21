@@ -392,7 +392,7 @@ export const demoInfo = {
     },
     {
       icon: mediaHighlightsIcon,
-      title: __("Media Highlights", "3d-image-gallery"),
+      title: __("Media Highlights (Pro)", "3d-image-gallery"),
       url: "https://bblockswp.com/demo/3d-image-gallery-media-highlights/",
     },
 

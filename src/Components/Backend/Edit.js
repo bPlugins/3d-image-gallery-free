@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { __ } from "@wordpress/i18n";
-import { withSelect, useSelect } from "@wordpress/data";
+import { withSelect, useSelect, useDispatch } from "@wordpress/data";
 import {
   useBlockProps,
   MediaUpload,
@@ -60,9 +60,13 @@ const Edit = (props) => {
     }
   }, [clientId, cId, hasDuplicateId]);
 
-  // Migrate old blocks to new structure
+  // Migrate old blocks to new structure. Not counted as an edit, so opening
+  // an old post does not show "unsaved changes".
+  const { __unstableMarkNextChangeAsNotPersistent: markNotPersistent } =
+    useDispatch("core/block-editor");
   useEffect(() => {
     if (needsMigration(attributes)) {
+      markNotPersistent?.();
       const migratedAttributes = migrateStyleOneAttributes(attributes);
       setAttributes(migratedAttributes);
     }
