@@ -33,6 +33,7 @@ const FrontendGallery = ({ attributes }) => {
             setActiveAlbum={setActiveAlbum}
           />
           <Gallery
+            clientId={cId}
             gallery={gallery}
             slideSpeed={slideSpeed}
             columns={columns}

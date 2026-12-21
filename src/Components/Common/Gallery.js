@@ -266,6 +266,7 @@ const GalleryHeader = ({
 );
 
 const Gallery = ({
+  clientId = "",
   gallery = [],
   slideSpeed,
   columns,
@@ -665,7 +666,7 @@ const Gallery = ({
                   ? "bPlNowEditing"
                   : ""
               }`}
-              id={`bigb-gallery-item-${originalIndex}`}
+              id={`bigb-gallery-item-${clientId}-${originalIndex}`}
               onClick={() => onClickGalleryItem(originalIndex)}
               ref={galleryItemRefs.current[originalIndex]}
               role={isPopup ? "button" : undefined}
@@ -756,7 +757,7 @@ const Gallery = ({
                   ? "nowEditing"
                   : ""
               }`}
-              id={`bigb-gallery-item-${activeIndex}`}
+              id={`bigb-gallery-item-${clientId}-${activeIndex}`}
               ref={popupGalleryItem}>
               <GalleryImages
                 images={popupItem?.images || []}

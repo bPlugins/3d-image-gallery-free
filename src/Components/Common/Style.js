@@ -274,8 +274,8 @@ ${tabBreakpoint}{
             ?.map((item, index) => {
               const { colors = {}, btnColors = {} } = item;
 
-              const itemHeaderSl = `${gallerySl} #bigb-gallery-item-${index} .bigb-gallery-header`;
-              const itemFooterSl = `${gallerySl} #bigb-gallery-item-${index} .bigb-gallery-footer`;
+              const itemHeaderSl = `${gallerySl} #bigb-gallery-item-${clientId}-${index} .bigb-gallery-header`;
+              const itemFooterSl = `${gallerySl} #bigb-gallery-item-${clientId}-${index} .bigb-gallery-footer`;
 
               const headerBG =
                 colors.bgType === "gradient"

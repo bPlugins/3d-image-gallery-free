@@ -133,6 +133,7 @@ const Edit = (props) => {
               setActiveAlbum={setActiveAlbum}
             />
             <Gallery
+              clientId={clientId}
               gallery={gallery}
               slideSpeed={slideSpeed}
               columns={columns}
