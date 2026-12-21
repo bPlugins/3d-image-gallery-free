@@ -645,5 +645,5 @@ export const toolTipPresets = [
 
 export const galleryOptions = [
   { label: __("Default", "3d-image-gallery"), value: "styleDefault" },
-  { label: __("Style 1", "3d-image-gallery"), value: "styleOne" },
+  { label: __("Style One", "3d-image-gallery"), value: "styleOne" },
 ];

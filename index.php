@@ -137,15 +137,15 @@ if ( $bigb_pro_active ) {
 		}
 
 		function defaultTitle( $title, $post ) {
-			if ( 'page' === $post->post_type && isset( $_GET['title'] ) && $this->isStartLink() ) {
-				return sanitize_text_field( wp_unslash( $_GET['title'] ) );
+			if ( 'page' === $post->post_type && isset( $_GET['title'] ) && $this->isStartLink() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
+				return sanitize_text_field( wp_unslash( $_GET['title'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
 			}
 			return $title;
 		}
 
 		function defaultContent( $content, $post ) {
-			if ( 'page' === $post->post_type && isset( $_GET['content'] ) && $this->isStartLink() ) {
-				return wp_kses_post( wp_unslash( $_GET['content'] ) );
+			if ( 'page' === $post->post_type && isset( $_GET['content'] ) && $this->isStartLink() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
+				return wp_kses_post( wp_unslash( $_GET['content'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
 			}
 			return $content;
 		}
