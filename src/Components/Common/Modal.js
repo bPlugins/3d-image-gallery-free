@@ -166,7 +166,7 @@ export const Modal = ({
         className="bigb-relative bigb-max-w-5xl bigb-w-full bigb-max-h-screen bigb-overflow-hidden bigb-p-4 bigb-flex bigb-flex-col bigb-modal">
         {showCounter && totalImages > 0 && (
           <div
-            className="polaroid-modal-counter"
+            className="bigb-polaroid-modal-counter"
             style={{
               position: "absolute",
               top: "16px",
@@ -227,7 +227,7 @@ export const Modal = ({
         </div>
         {toastMessage && (
           <div
-            className="modalToast"
+            className="bigb-modal-toast"
             style={{
               position: "absolute",
               bottom: "24px",

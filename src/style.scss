@@ -12,14 +12,14 @@ $primaryColor: #146ef5;
  */
 .wp-block-bigb-image-gallery {
   @for $i from 1 through 12 {
-    .galleryItems.columns-#{$i} {
+    .bigb-gallery-items.bigb-columns-#{$i} {
       grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 768px) {
     @for $i from 1 through 12 {
-      .galleryItems.columns-tablet-#{$i} {
+      .bigb-gallery-items.bigb-columns-tablet-#{$i} {
         grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
       }
     }
@@ -27,7 +27,7 @@ $primaryColor: #146ef5;
 
   @media (max-width: 576px) {
     @for $i from 1 through 12 {
-      .galleryItems.columns-mobile-#{$i} {
+      .bigb-gallery-items.bigb-columns-mobile-#{$i} {
         grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
       }
     }
@@ -64,11 +64,11 @@ $primaryColor: #146ef5;
   }
 
   .bigbImageGallery.styleDefault {
-    .galleryItems {
+    .bigb-gallery-items {
       display: grid;
     }
 
-    .galleryItem {
+    .bigb-gallery-item {
       box-sizing: border-box;
       overflow: hidden;
       border-radius: 4px;
@@ -84,30 +84,30 @@ $primaryColor: #146ef5;
         transform: scale(1.05);
       }
 
-      &:hover .galleryImages img,
-      &.bPlNowEditing .galleryImages img {
+      &:hover .bigb-gallery-images img,
+      &.bPlNowEditing .bigb-gallery-images img {
         // transform: translateX(-12.5%) translateY(-7.5%) scale(1.1);
         transform: scale(1.1);
       }
 
-      &:hover .galleryHeader,
-      &.bPlNowEditing .galleryHeader,
-      &:hover .galleryHeader::before,
-      &.bPlNowEditing .galleryHeader::before {
+      &:hover .bigb-gallery-header,
+      &.bPlNowEditing .bigb-gallery-header,
+      &:hover .bigb-gallery-header::before,
+      &.bPlNowEditing .bigb-gallery-header::before {
         opacity: 1;
       }
 
-      &:hover .galleryHeader,
-      &.bPlNowEditing .galleryHeader,
-      &:hover .galleryHeader h3,
-      &.bPlNowEditing .galleryHeader h3,
-      &:hover .galleryHeader h5,
-      &.bPlNowEditing .galleryHeader h5 {
+      &:hover .bigb-gallery-header,
+      &.bPlNowEditing .bigb-gallery-header,
+      &:hover .bigb-gallery-header h3,
+      &.bPlNowEditing .bigb-gallery-header h3,
+      &:hover .bigb-gallery-header h5,
+      &.bPlNowEditing .bigb-gallery-header h5 {
         transform: translateX(0);
       }
 
-      &:hover .galleryHeader::before,
-      &.bPlNowEditing .galleryHeader::before {
+      &:hover .bigb-gallery-header::before,
+      &.bPlNowEditing .bigb-gallery-header::before {
         transform: skew(-15deg) translateX(0);
       }
     }
@@ -144,7 +144,7 @@ $primaryColor: #146ef5;
       }
     }
 
-    .galleryImages {
+    .bigb-gallery-images {
       width: 100%;
       height: 100%;
       opacity: 0;
@@ -155,7 +155,7 @@ $primaryColor: #146ef5;
       transition: opacity 1s;
       will-change: opacity, transform;
 
-      &.galleryImagesLoaded {
+      &.bigb-gallery-images-loaded {
         opacity: 1;
       }
 
@@ -178,14 +178,14 @@ $primaryColor: #146ef5;
         pointer-events: none;
         will-change: opacity, transform;
 
-        &.imageVisible {
+        &.bigb-image-visible {
           opacity: 1;
           pointer-events: auto;
         }
       }
     }
 
-    .galleryHeader {
+    .bigb-gallery-header {
       position: absolute;
       top: 0;
       left: 0;
@@ -238,7 +238,7 @@ $primaryColor: #146ef5;
         transition-delay: 0.2s;
       }
 
-      .btnClose {
+      .bigb-btn-close {
         width: 24px;
         height: 24px;
         line-height: initial;
@@ -255,7 +255,7 @@ $primaryColor: #146ef5;
       }
     }
 
-    .galleryFooter {
+    .bigb-gallery-footer {
       position: absolute;
       right: 0;
       bottom: 0;
@@ -295,7 +295,7 @@ $primaryColor: #146ef5;
           }
         }
 
-        .controlDot {
+        .bigb-control-dot {
           height: 12px;
           width: 12px;
           position: relative;
@@ -319,12 +319,12 @@ $primaryColor: #146ef5;
             will-change: opacity;
           }
 
-          &.controlDotActive::after {
+          &.bigb-control-dot-active::after {
             opacity: 1;
           }
         }
 
-        .controlArrow {
+        .bigb-control-arrow {
           width: 24px;
           height: 24px;
           padding: 2px;
@@ -336,7 +336,7 @@ $primaryColor: #146ef5;
       }
     }
 
-    .popupGallery {
+    .bigb-popup {
       width: 100vw;
       height: 100vh;
       position: fixed;
@@ -371,7 +371,7 @@ $primaryColor: #146ef5;
         transform: translate(-50%, -50%) scale(0.2, 0.5);
         transition: all 1s ease 0.1s;
 
-        .galleryItem {
+        .bigb-gallery-item {
           width: 100% !important;
           height: calc(100vh - 60px) !important;
           margin: 0;
@@ -381,27 +381,27 @@ $primaryColor: #146ef5;
             transform: scale(1);
           }
 
-          .galleryHeader,
-          .galleryHeader::before,
-          .galleryHeader h3,
-          .galleryHeader h5 {
+          .bigb-gallery-header,
+          .bigb-gallery-header::before,
+          .bigb-gallery-header h3,
+          .bigb-gallery-header h5 {
             opacity: 1 !important;
             transform: translateX(0) !important;
           }
 
-          .galleryHeader {
+          .bigb-gallery-header {
             position: absolute !important;
             top: 0 !important;
             left: 0 !important;
             z-index: 25 !important;
           }
 
-          .galleryFooter {
+          .bigb-gallery-footer {
             z-index: 25 !important;
           }
         }
 
-        .galleryImages {
+        .bigb-gallery-images {
           img {
             object-fit: contain;
           }
@@ -429,12 +429,12 @@ $primaryColor: #146ef5;
     // }
 
     // Polaroid css
-    .polaroid-gallery {
+    .bigb-polaroid-gallery {
       // margin-top: 2rem;
       // margin-bottom: 2rem;
     }
 
-    .polaroid-wrapper {
+    .bigb-polaroid-wrapper {
       display: grid;
       // gap: 1.5rem;
       justify-content: center;
@@ -892,8 +892,8 @@ $primaryColor: #146ef5;
    see no change. Covers every clickable gallery card, the filter and load-more
    buttons, and every control inside the lightbox. */
 .wp-block-bigb-image-gallery {
-  .galleryItem[role="button"]:focus-visible,
-  .polaroid-container:focus-visible {
+  .bigb-gallery-item[role="button"]:focus-visible,
+  .bigb-polaroid-container:focus-visible {
     outline: 3px solid #146ef5;
     outline-offset: 3px;
     position: relative;
@@ -901,12 +901,12 @@ $primaryColor: #146ef5;
   }
 
   button:focus-visible,
-  .popupGallery button:focus-visible {
+  .bigb-popup button:focus-visible {
     outline: 3px solid #146ef5;
     outline-offset: 2px;
   }
 
-  .popupGallery button:focus-visible {
+  .bigb-popup button:focus-visible {
     outline-color: #fff;
     box-shadow: 0 0 0 5px #146ef5;
   }

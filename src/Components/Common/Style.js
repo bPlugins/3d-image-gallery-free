@@ -60,10 +60,10 @@ const Style = ({ attributes: savedAttributes, clientId }) => {
   const mainSl = `#bigbImageGallery-${clientId}`;
 
   // Polaroid layout
-  const polaroidMainBlockSl = `${mainSl} .bigbImageGallery.${styleSl} .polaroid-gallery`;
-  const polaroidWrapperSl = `${polaroidMainBlockSl} .polaroid-wrapper`;
-  const polaroidContainerSl = `${polaroidWrapperSl} .polaroid-container`;
-  const polaroidImageSl = `${polaroidContainerSl} .polaroid-image`;
+  const polaroidMainBlockSl = `${mainSl} .bigbImageGallery.${styleSl} .bigb-polaroid-gallery`;
+  const polaroidWrapperSl = `${polaroidMainBlockSl} .bigb-polaroid-wrapper`;
+  const polaroidContainerSl = `${polaroidWrapperSl} .bigb-polaroid-container`;
+  const polaroidImageSl = `${polaroidContainerSl} .bigb-polaroid-image`;
   const polaroidTextContent = `${polaroidContainerSl} .bigb-text-content`;
   const polaroidTitleSl = `${polaroidTextContent} .bigb-title`;
   const polaroidDescriptionSl = `${polaroidTextContent} .bigb-description`;
@@ -95,9 +95,9 @@ ${googleFontLink(date?.typography)}
       ${googleFontLink(modalTitle?.typography)}
       ${googleFontLink(modalDescription?.typography)}
 
-${getTypoCSS(`${gallerySl} .galleryHeader h3`, titleTypo)?.styles || ""}
+${getTypoCSS(`${gallerySl} .bigb-gallery-header h3`, titleTypo)?.styles || ""}
       ${
-        getTypoCSS(`${gallerySl} .galleryHeader h5`, subtitleTypo)?.styles || ""
+        getTypoCSS(`${gallerySl} .bigb-gallery-header h5`, subtitleTypo)?.styles || ""
       }
 
 ${getTypoCSS(polaroidTitleSl, title?.typography)?.styles}
@@ -109,24 +109,24 @@ ${getTypoCSS(polaroidTitleSl, title?.typography)?.styles}
           ?.styles
       }
 
-${gallerySl} .galleryItems {
+${gallerySl} .bigb-gallery-items {
               grid-gap: ${rowGap} ${columnGap};
             }
 
-            ${gallerySl} .galleryItem {
+            ${gallerySl} .bigb-gallery-item {
               ${aspectRatio && aspectRatio !== "original" ? `aspect-ratio: ${aspectRatio}; height: auto !important;` : `height: ${itemHeight};`}
               ${getBackgroundCSS(background)}
               box-shadow: ${getShadowCSS(galleryShadow)};
             }
 
             ${aspectRatio && aspectRatio !== "original" ? `
-            ${gallerySl} .galleryItems .galleryImages img {
+            ${gallerySl} .bigb-gallery-items .bigb-gallery-images img {
               object-fit: ${objectFit || "cover"} !important;
             }
             ` : ""}
 
-            ${gallerySl} .galleryItem:hover,
-            ${gallerySl} .galleryItem.nowEditing {
+            ${gallerySl} .bigb-gallery-item:hover,
+            ${gallerySl} .bigb-gallery-item.nowEditing {
               box-shadow: ${getShadowCSS(galleryHoverShadow)};
             }
 
@@ -274,8 +274,8 @@ ${tabBreakpoint}{
             ?.map((item, index) => {
               const { colors = {}, btnColors = {} } = item;
 
-              const itemHeaderSl = `${gallerySl} #galleryItem-${index} .galleryHeader`;
-              const itemFooterSl = `${gallerySl} #galleryItem-${index} .galleryFooter`;
+              const itemHeaderSl = `${gallerySl} #bigb-gallery-item-${index} .bigb-gallery-header`;
+              const itemFooterSl = `${gallerySl} #bigb-gallery-item-${index} .bigb-gallery-footer`;
 
               const headerBG =
                 colors.bgType === "gradient"
@@ -301,24 +301,24 @@ ${tabBreakpoint}{
                   color: ${textColor};
                 }
 
-                ${itemHeaderSl} .btnClose,
-                ${itemHeaderSl} .btnFullscreen,
-                ${itemHeaderSl} .btnDownload,
-                ${itemHeaderSl} .btnShare {
+                ${itemHeaderSl} .bigb-btn-close,
+                ${itemHeaderSl} .bigb-btn-fullscreen,
+                ${itemHeaderSl} .bigb-btn-download,
+                ${itemHeaderSl} .bigb-btn-share {
                   color: ${btnColor};
                   background: ${btnBG};
                 }
 
                 ${itemFooterSl} nav.bigb-controls .bigb-control,
-                ${itemFooterSl} nav.bigb-controls .controlDot {
+                ${itemFooterSl} nav.bigb-controls .bigb-control-dot {
                   background: ${btnBG};
                 }
 
-                ${itemFooterSl} nav.bigb-controls .controlDot::after {
+                ${itemFooterSl} nav.bigb-controls .bigb-control-dot::after {
                   background: ${btnColor};
                 }
 
-                ${itemFooterSl} nav.bigb-controls .controlArrow {
+                ${itemFooterSl} nav.bigb-controls .bigb-control-arrow {
                   color: ${btnColor};
                 }
 
