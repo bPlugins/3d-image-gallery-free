@@ -213,6 +213,7 @@ public function adminEnqueueScripts() {
 	}
 
 	wp_enqueue_script( 'igb-admin-post', BIGB_DIR_URL . 'build/admin/post.js', [ 'wp-i18n' ], BIGB_PLUGIN_VERSION, true );
+	wp_set_script_translations( 'igb-admin-post', '3d-image-gallery', BIGB_DIR_PATH . 'languages' );
 	wp_enqueue_style( 'igb-admin-post', BIGB_DIR_URL . 'build/admin/post.css', [], BIGB_PLUGIN_VERSION );
 }
 }
