@@ -3,6 +3,7 @@ import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2, Download, Share2 } 
 import { __ } from "@wordpress/i18n";
 import Watermark from "./Watermark";
 import { resolveAlt } from "../../utils/imageModel";
+import { isSafeHttpUrl } from "../../utils/safeNav";
 
 export const Modal = ({
   isOpen,
@@ -50,7 +51,7 @@ export const Modal = ({
   };
 
   const handleDownload = (url, title) => {
-    if (!url) return;
+    if (!isSafeHttpUrl(url)) return;
     fetch(url)
       .then((res) => res.blob())
       .then((blob) => {

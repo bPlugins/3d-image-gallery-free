@@ -11,6 +11,7 @@ const FrontShortCode = ({ shortCode }) => {
     const input = inputRef.current;
     if (input) {
       input.select();
+      if (!navigator.clipboard?.writeText) return;
       navigator.clipboard.writeText(shortCode).then(() => {
         if (tooltip.current) {
           tooltip.current.innerHTML = __(

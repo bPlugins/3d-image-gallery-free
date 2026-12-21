@@ -4,8 +4,8 @@ window.bigbCopyShortcode = id => {
 	var input = document.querySelector('#bigb-admin-shortcode-' + id + ' input');
 	var tooltip = document.querySelector('#bigb-admin-shortcode-' + id + ' .bigb-tooltip');
 	input.select();
-	input.setSelectionRange(0, 30);
-	document.execCommand('copy');
+	input.setSelectionRange(0, input.value.length);
+	if (!document.execCommand('copy')) return;
 	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', '3d-image-gallery');
 	setTimeout(() => {
 		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', '3d-image-gallery');

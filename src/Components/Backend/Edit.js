@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { __ } from "@wordpress/i18n";
-import { withSelect } from "@wordpress/data";
+import { withSelect, useSelect } from "@wordpress/data";
 import {
   useBlockProps,
   MediaUpload,
@@ -35,11 +35,28 @@ const Edit = (props) => {
   const [activeAlbum, setActiveAlbum] = useState("*");
   const bigbImageGallery = useRef(null);
 
+  // Keep the saved cId. Only make a new one for a new block or a copied block,
+  // otherwise every post looks edited as soon as it opens.
+  const { cId } = attributes || {};
+  const hasDuplicateId = useSelect(
+    (select) => {
+      if (!cId) return false;
+      const find = (blocks) =>
+        blocks.some(
+          (b) =>
+            (b.clientId !== clientId && b.attributes?.cId === cId) ||
+            find(b.innerBlocks || []),
+        );
+      return find(select("core/block-editor").getBlocks());
+    },
+    [cId, clientId],
+  );
+
   useEffect(() => {
-    if (clientId) {
-      setAttributes((prev) => ({ ...prev, cId: clientId.substring(0, 10) }));
+    if (clientId && (!cId || hasDuplicateId)) {
+      setAttributes({ cId: clientId.substring(0, 10) });
     }
-  }, [clientId]);
+  }, [clientId, cId, hasDuplicateId]);
 
   // Migrate old blocks to new structure
   useEffect(() => {

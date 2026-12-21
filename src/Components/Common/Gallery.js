@@ -9,7 +9,7 @@ import React, {
 import { __, sprintf } from "@wordpress/i18n";
 import Watermark from "./Watermark";
 import cssSafeAttributes from "../../utils/cssSafeAttributes";
-import { safeNavigate } from "../../utils/safeNav";
+import { isSafeHttpUrl, safeNavigate } from "../../utils/safeNav";
 import {
   resolveAlt,
   responsiveProps,
@@ -559,7 +559,7 @@ const Gallery = ({
   );
 
   const handleDownload = useCallback((url, title) => {
-    if (!url) return;
+    if (!isSafeHttpUrl(url)) return;
     fetch(url)
       .then((res) => res.blob())
       .then((blob) => {
