@@ -132,7 +132,7 @@ function bigb_free_get_seo_images($attributes) {
             : array();
 
         foreach ($items as $item) {
-            if (empty($item['url']) || !is_string($item['url'])) {
+            if (empty($item['url']) || !is_string($item['url']) || 0 === strpos($item['url'], 'data:')) {
                 continue;
             }
             $title   = isset($item['title']) ? (string) $item['title'] : '';
@@ -165,7 +165,8 @@ function bigb_free_get_seo_images($attributes) {
         $metas = isset($card['imageMeta']) && is_array($card['imageMeta']) ? $card['imageMeta'] : array();
 
         foreach ($urls as $idx => $url) {
-            if (!is_string($url) || '' === $url) {
+            // Inline placeholder photos are not crawlable image URLs.
+            if (!is_string($url) || '' === $url || 0 === strpos($url, 'data:')) {
                 continue;
             }
             $meta     = isset($metas[$idx]) && is_array($metas[$idx]) ? $metas[$idx] : array();

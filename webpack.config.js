@@ -99,9 +99,18 @@ const withFontImportsDropped = (loader) => {
   };
 };
 
+// The demo photos get saved into gallery content, so their file names must not change
+// with every build (no content hash).
+const keepImageNames = (rule) =>
+  rule.type === "asset/resource" && /jpe\?g/.test(String(rule.test))
+    ? { ...rule, generator: { ...rule.generator, filename: "images/[name][ext]" } }
+    : rule;
+
 const rules = [
   ...defaultConfig.module.rules.map((rule) =>
-    Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
+    Array.isArray(rule.use)
+      ? { ...rule, use: rule.use.map(withFontImportsDropped) }
+      : keepImageNames(rule),
   ),
   {
     test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare|DealPage)[\\/]index\.js$/,
