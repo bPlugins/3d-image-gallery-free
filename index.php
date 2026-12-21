@@ -130,18 +130,22 @@ if ( $bigb_pro_active ) {
 			return $metadata;
 		}
 
+		// The dashboard Start button opens a new page with a title and a gallery block.
+		// Only a link with its nonce may fill the page, so other links cannot.
+		function isStartLink() {
+			return isset( $_GET['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ) ), 'bigb_activation_nonce' );
+		}
+
 		function defaultTitle( $title, $post ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill of a new, unsaved page; nothing is stored until the user saves.
-			if ( 'page' === $post->post_type && isset( $_GET['title'] ) ) {
-				return sanitize_text_field( wp_unslash( $_GET['title'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( 'page' === $post->post_type && isset( $_GET['title'] ) && $this->isStartLink() ) {
+				return sanitize_text_field( wp_unslash( $_GET['title'] ) );
 			}
 			return $title;
 		}
 
 		function defaultContent( $content, $post ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill of a new, unsaved page; nothing is stored until the user saves.
-			if ( 'page' === $post->post_type && isset( $_GET['content'] ) ) {
-				return wp_kses_post( wp_unslash( $_GET['content'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( 'page' === $post->post_type && isset( $_GET['content'] ) && $this->isStartLink() ) {
+				return wp_kses_post( wp_unslash( $_GET['content'] ) );
 			}
 			return $content;
 		}
