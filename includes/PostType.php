@@ -84,6 +84,7 @@ public function registerPostType() {
 			// as a bare gallery with no theme around it, and land in search
 			// results as a page nobody meant to publish.
 			'publicly_queryable' => false,
+			'exclude_from_search' => true,
 			'has_archive'        => false,
 			// No front-end URL, so no rewrite rules either. The default rules
 			// caught /image-gallery/... on every site and hid child pages of a

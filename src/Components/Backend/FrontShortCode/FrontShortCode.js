@@ -11,8 +11,7 @@ const FrontShortCode = ({ shortCode }) => {
     const input = inputRef.current;
     if (input) {
       input.select();
-      if (!navigator.clipboard?.writeText) return;
-      navigator.clipboard.writeText(shortCode).then(() => {
+      const done = () => {
         if (tooltip.current) {
           tooltip.current.innerHTML = __(
             "Copied Successfully!",
@@ -27,7 +26,12 @@ const FrontShortCode = ({ shortCode }) => {
             }
           }, 1500);
         }
-      });
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(shortCode).then(done, () => {});
+      } else if (document.execCommand("copy")) {
+        done();
+      }
     }
   };
 

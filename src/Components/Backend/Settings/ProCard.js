@@ -3,7 +3,6 @@ import { useSelect } from "@wordpress/data";
 import { store as coreStore } from "@wordpress/core-data";
 
 import Button from "../../../../../bpl-tools/Components/Button/Button";
-import "../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss";
 
 // The Pro card links to the plugin dashboard, which needs manage_options,
 // so it shows only to users who can open it.
@@ -15,8 +14,8 @@ const ProCard = () => {
   }
 
   return (
-    <div className="bPlAdvertiseCard getPro">
-      <div className="badge">{__("Recommended", "3d-image-gallery")}</div>
+    <div className="bigb-advertise">
+      <div className="bigb-advertise-badge">{__("Recommended", "3d-image-gallery")}</div>
 
       <h4>{__("Go for Pro Plan", "3d-image-gallery")}</h4>
       <p>{__("Get more gallery layouts and controls with Pro.", "3d-image-gallery")}</p>

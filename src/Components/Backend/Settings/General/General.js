@@ -518,7 +518,10 @@ const General = ({
               activeIndex < gallery.length && (
                 <div className="editItem">
                   <Label className="mb5 editItemHeading">
-                    {sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)}
+                    {
+                      // translators: %d is the position of the item in the gallery.
+                      sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)
+                    }
                   </Label>
 
                   <Label>{__("Images", "3d-image-gallery")}</Label>
