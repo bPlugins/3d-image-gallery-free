@@ -128,11 +128,11 @@ $primaryColor: #146ef5;
       transition: opacity 1s;
       will-change: opacity;
 
-      &.visible {
+      &.bigb-visible {
         opacity: 1;
       }
 
-      .bar {
+      .bigb-bar {
         display: block;
         width: 32px;
         height: 4px;
@@ -282,11 +282,11 @@ $primaryColor: #146ef5;
         transform-origin: 100% 100%;
       }
 
-      nav.controls {
+      nav.bigb-controls {
         display: flex;
         align-items: center;
 
-        .control {
+        .bigb-control {
           line-height: initial;
           position: relative;
           padding: 0;
@@ -413,7 +413,7 @@ $primaryColor: #146ef5;
         }
       }
 
-      &.active {
+      &.bigb-active {
         opacity: 1;
         visibility: visible;
 
@@ -473,19 +473,15 @@ $primaryColor: #146ef5;
     //   }
     // }
 
-    .flex {
+    .bigb-flex {
       display: flex;
-    }
-
-    .flex-wrap {
-      flex-wrap: wrap;
     }
 
     .gap-8 {
       // gap: 2rem;
     }
 
-    .justify-center {
+    .bigb-justify-center {
       justify-content: center;
     }
 
@@ -493,15 +489,15 @@ $primaryColor: #146ef5;
       // width: 18rem;
     }
 
-    .bg-white {
+    .bigb-bg-white {
       background-color: #ffffff;
     }
 
-    .border-8 {
+    .bigb-border-8 {
       border-width: 8px;
     }
 
-    .border-white {
+    .bigb-border-white {
       border-color: #ffffff;
     }
 
@@ -515,35 +511,35 @@ $primaryColor: #146ef5;
     //   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     // }
 
-    .transition-all {
+    .bigb-transition-all {
       transition-property: all;
     }
 
-    .duration-300 {
+    .bigb-duration-300 {
       transition-duration: 300ms;
     }
 
-    .cursor-pointer {
+    .bigb-cursor-pointer {
       cursor: pointer;
     }
 
-    .overflow-hidden {
+    .bigb-overflow-hidden {
       overflow: hidden;
     }
 
-    .w-full {
+    .bigb-w-full {
       width: 100%;
     }
 
-    .h-full {
+    .bigb-h-full {
       height: 100%;
     }
 
-    .object-cover {
+    .bigb-object-cover {
       object-fit: cover;
     }
 
-    .p-4 {
+    .bigb-p-4 {
       padding: 1rem;
     }
 
@@ -555,16 +551,16 @@ $primaryColor: #146ef5;
     //   color: #111827;
     // }
 
-    .text-sm {
+    .bigb-text-sm {
       font-size: 0.875rem;
       line-height: 1.25rem;
     }
 
-    .text-gray-600 {
+    .bigb-text-gray-600 {
       color: #4b5563;
     }
 
-    .mt-1 {
+    .bigb-mt-1 {
       margin-top: 0.25rem;
     }
 
@@ -581,183 +577,179 @@ $primaryColor: #146ef5;
     //   margin-top: 0.5rem;
     // }
 
-    .font-mono {
+    .bigb-font-mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         "Liberation Mono", "Courier New", monospace;
     }
 
     //Modal
     /* Modal Overlay */
-    .fixed {
+    .bigb-fixed {
       position: fixed;
     }
 
-    .inset-0 {
+    .bigb-inset-0 {
       top: 0;
       right: 0;
       bottom: 0;
       left: 0;
     }
 
-    .z-50 {
+    .bigb-z-50 {
       z-index: 50;
     }
 
-    .flex {
+    .bigb-flex {
       display: flex;
     }
 
-    .items-center {
+    .bigb-items-center {
       align-items: center;
     }
 
-    .justify-center {
+    .bigb-justify-center {
       justify-content: center;
     }
 
-    .bg-black {
+    .bigb-bg-black {
       background-color: #000000;
     }
 
-    .bg-opacity-90 {
+    .bigb-bg-opacity-90 {
       background-color: rgba(0, 0, 0, 0.9);
     }
 
-    .transition-opacity {
+    .bigb-transition-opacity {
       transition: opacity 0.3s ease;
     }
 
-    .duration-300 {
+    .bigb-duration-300 {
       transition-duration: 300ms;
     }
 
     /* Modal Content */
-    .relative {
+    .bigb-relative {
       position: relative;
     }
 
-    .max-w-5xl {
+    .bigb-max-w-5xl {
       max-width: 64rem;
     }
 
-    // .w-full {
+    // .bigb-w-full {
     //   width: 100%;
     // }
 
-    .max-h-screen {
+    .bigb-max-h-screen {
       max-height: 100vh;
     }
 
-    // .overflow-hidden {
+    // .bigb-overflow-hidden {
     //   overflow: hidden;
     // }
 
-    // .p-4 {
+    // .bigb-p-4 {
     //   padding: 1rem;
     // }
 
-    .flex-col {
+    .bigb-flex-col {
       flex-direction: column;
     }
 
     /* Close Button */
-    .absolute {
+    .bigb-absolute {
       position: absolute;
     }
 
-    .top-4 {
+    .bigb-top-4 {
       top: 1rem;
     }
 
-    .right-4 {
+    .bigb-right-4 {
       right: 1rem;
     }
 
-    .right-16 {
-      right: 4.25rem;
-    }
-
-    .z-10 {
+    .bigb-z-10 {
       z-index: 10;
     }
 
-    .p-2 {
+    .bigb-p-2 {
       padding: 0.5rem;
     }
 
-    .bg-opacity-50 {
+    .bigb-bg-opacity-50 {
       background-color: rgba(0, 0, 0, 0.5);
     }
 
-    .text-white {
+    .bigb-text-white {
       color: #ffffff;
     }
 
-    .rounded-full {
+    .bigb-rounded-full {
       border-radius: 9999px;
     }
 
-    .hover\:bg-opacity-75:hover {
+    .bigb-hover-bg-opacity-75:hover {
       background-color: rgba(0, 0, 0, 0.75);
     }
 
-    .transition-all {
+    .bigb-transition-all {
       transition: all 0.2s ease;
     }
 
-    .duration-200 {
+    .bigb-duration-200 {
       transition-duration: 200ms;
     }
 
     /* Navigation Buttons Container */
-    .justify-between {
+    .bigb-justify-between {
       justify-content: space-between;
     }
 
-    // .h-full {
+    // .bigb-h-full {
     //   height: 100%;
     // }
 
     /* Previous/Next Buttons */
-    .p-2 {
+    .bigb-p-2 {
       padding: 0.5rem;
     }
 
     /* Image Container */
-    .flex-1 {
+    .bigb-flex-1 {
       flex: 1 1 0%;
     }
 
-    .mx-4 {
+    .bigb-mx-4 {
       margin-left: 1rem;
       margin-right: 1rem;
     }
 
     /* Image */
-    .max-h-\[80vh\] {
+    .bigb-max-h-80vh {
       max-height: 80vh;
       width: 100%;
     }
 
-    .object-contain {
+    .bigb-object-contain {
       object-fit: contain;
     }
 
-    .transition-transform {
+    .bigb-transition-transform {
       transition: transform 0.3s ease;
     }
 
     /* Text Container */
-    .text-center {
+    .bigb-text-center {
       text-align: center;
     }
 
-    .pt-4 {
+    .bigb-pt-4 {
       padding-top: 1rem;
     }
 
     /* Title */
-    .text-xl {
+    .bigb-text-xl {
       font-size: 1.25rem;
       line-height: 1.75rem;
     }
@@ -767,15 +759,15 @@ $primaryColor: #146ef5;
     // }
 
     /* Description */
-    .text-gray-300 {
+    .bigb-text-gray-300 {
       color: #d1d5db;
     }
 
-    .mt-1 {
+    .bigb-mt-1 {
       margin-top: 0.25rem;
     }
 
-    .icon-white {
+    .bigb-icon-white {
       color: white;
     }
 
@@ -840,7 +832,7 @@ $primaryColor: #146ef5;
       color: #1a202c;
     }
 
-    &.active {
+    &.bigb-active {
       background: #146ef5;
       color: #ffffff;
       box-shadow: 0 2px 8px rgba(20, 110, 245, 0.35);

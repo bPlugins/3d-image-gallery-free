@@ -64,13 +64,13 @@ const Style = ({ attributes: savedAttributes, clientId }) => {
   const polaroidWrapperSl = `${polaroidMainBlockSl} .polaroid-wrapper`;
   const polaroidContainerSl = `${polaroidWrapperSl} .polaroid-container`;
   const polaroidImageSl = `${polaroidContainerSl} .polaroid-image`;
-  const polaroidTextContent = `${polaroidContainerSl} .text-content`;
-  const polaroidTitleSl = `${polaroidTextContent} .title`;
-  const polaroidDescriptionSl = `${polaroidTextContent} .description`;
-  const polaroidDateSl = `${polaroidTextContent} .date`;
-  const modalTextContentSl = `${polaroidMainBlockSl} .modal-container .modal .text-content`;
-  const modalTitleSl = `${modalTextContentSl} .title`;
-  const modalDescriptionSl = `${modalTextContentSl} .description`;
+  const polaroidTextContent = `${polaroidContainerSl} .bigb-text-content`;
+  const polaroidTitleSl = `${polaroidTextContent} .bigb-title`;
+  const polaroidDescriptionSl = `${polaroidTextContent} .bigb-description`;
+  const polaroidDateSl = `${polaroidTextContent} .bigb-date`;
+  const modalTextContentSl = `${polaroidMainBlockSl} .bigb-modal-container .bigb-modal .bigb-text-content`;
+  const modalTitleSl = `${modalTextContentSl} .bigb-title`;
+  const modalDescriptionSl = `${modalTextContentSl} .bigb-description`;
 
   const shadowValue =
     shadow?.map((s) => getShadowCSS(s, "box")).join(", ") || "none";
@@ -141,7 +141,7 @@ ${gallerySl} .galleryItems {
               ${filterBtnTypo?.fontSize?.desktop ? `font-size: ${filterBtnTypo.fontSize.desktop}px;` : ""}
             }
 
-            ${mainSl} .bigbFilterBar .bigbFilterBtn.active {
+            ${mainSl} .bigbFilterBar .bigbFilterBtn.bigb-active {
               ${filterBtnActiveColors?.color ? `color: ${filterBtnActiveColors.color};` : ""}
               ${filterBtnActiveColors?.bg ? `background-color: ${filterBtnActiveColors.bg};` : ""}
             }
@@ -309,16 +309,16 @@ ${tabBreakpoint}{
                   background: ${btnBG};
                 }
 
-                ${itemFooterSl} nav.controls .control,
-                ${itemFooterSl} nav.controls .controlDot {
+                ${itemFooterSl} nav.bigb-controls .bigb-control,
+                ${itemFooterSl} nav.bigb-controls .controlDot {
                   background: ${btnBG};
                 }
 
-                ${itemFooterSl} nav.controls .controlDot::after {
+                ${itemFooterSl} nav.bigb-controls .controlDot::after {
                   background: ${btnColor};
                 }
 
-                ${itemFooterSl} nav.controls .controlArrow {
+                ${itemFooterSl} nav.bigb-controls .controlArrow {
                   color: ${btnColor};
                 }
 

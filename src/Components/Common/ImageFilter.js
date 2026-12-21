@@ -24,7 +24,7 @@ const ImageFilter = ({
     >
       <button
         type="button"
-        className={`bigbFilterBtn ${activeAlbum === "*" ? "active" : ""}`}
+        className={`bigbFilterBtn ${activeAlbum === "*" ? "bigb-active" : ""}`}
         onClick={() => setActiveAlbum("*")}
         aria-pressed={activeAlbum === "*"}
       >
@@ -37,7 +37,7 @@ const ImageFilter = ({
           <button
             key={index}
             type="button"
-            className={`bigbFilterBtn ${isCurrent ? "active" : ""}`}
+            className={`bigbFilterBtn ${isCurrent ? "bigb-active" : ""}`}
             onClick={() => setActiveAlbum(album)}
             aria-pressed={isCurrent}
           >

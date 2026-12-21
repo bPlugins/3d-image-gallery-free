@@ -253,6 +253,7 @@ This plugin uses the following third-party libraries:
 * Fix: The style switch in the block toolbar no longer logs a warning in the editor.
 * Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are copied for you.
 * Tweak: Class names start with bigb, and the editor styles apply only to this plugin's own panels.
+* Tweak: Common class names in the gallery and lightbox markup (modal, title, controls, flex and similar) now start with bigb-, so themes no longer restyle them by mistake. Custom CSS that used the old names needs the new ones.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

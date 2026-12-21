@@ -81,7 +81,7 @@ const GalleryImages = ({
               container.current?.classList.add("galleryImagesLoaded");
               wrapper.current
                 ?.querySelector(".galleryLoader")
-                ?.classList.remove("visible");
+                ?.classList.remove("bigb-visible");
             }
           }}
         />
@@ -91,9 +91,9 @@ const GalleryImages = ({
 );
 
 const GalleryLoader = () => (
-  <span className="galleryLoader visible">
+  <span className="galleryLoader bigb-visible">
     {[...Array(5)].map((_, i) => (
-      <span key={i} className="bar"></span>
+      <span key={i} className="bigb-bar"></span>
     ))}
   </span>
 );
@@ -489,7 +489,7 @@ const Gallery = ({
       lastTriggerRef.current = galleryItemRefs.current[index]?.current || null;
       setActiveIndex(index);
       setEditActiveIndex && setEditActiveIndex(index);
-      isPopup && popupGallery.current?.classList.add("active");
+      isPopup && popupGallery.current?.classList.add("bigb-active");
     },
     [gallery, enableLightbox, isPopup, setEditActiveIndex],
   );
@@ -497,7 +497,7 @@ const Gallery = ({
   useEffect(() => {
     if (isPopup && activeIndex !== null && popupGallery.current) {
       requestAnimationFrame(() => {
-        popupGallery.current?.classList.add("active");
+        popupGallery.current?.classList.add("bigb-active");
       });
     }
   }, [isPopup, activeIndex]);
@@ -603,7 +603,7 @@ const Gallery = ({
     setTimeout(() => {
       setActiveIndex(null);
     }, 750);
-    popupGallery.current?.classList.remove("active");
+    popupGallery.current?.classList.remove("bigb-active");
     popupImgLoadCount.current = 0;
     lastTriggerRef.current?.focus?.();
   }, []);
@@ -816,9 +816,9 @@ const Gallery = ({
                     />
                     {isMultiImg ? (
                       <footer className="galleryFooter">
-                        <nav className="controls">
+                        <nav className="bigb-controls">
                           <button
-                            className="control controlArrow"
+                            className="bigb-control controlArrow"
                             aria-label={__("Previous image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
@@ -832,7 +832,7 @@ const Gallery = ({
                           {popupItem.images.map((_, i) => (
                             <button
                               key={i}
-                              className={`control controlDot ${
+                              className={`bigb-control controlDot ${
                                 i === popupImgIndex ? "controlDotActive" : ""
                               }`}
                               aria-label={sprintf(
@@ -848,7 +848,7 @@ const Gallery = ({
                               }></button>
                           ))}
                           <button
-                            className="control controlArrow"
+                            className="bigb-control controlArrow"
                             aria-label={__("Next image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
@@ -863,9 +863,9 @@ const Gallery = ({
                       </footer>
                     ) : displayedItems.length > 1 ? (
                       <footer className="galleryFooter">
-                        <nav className="controls">
+                        <nav className="bigb-controls">
                           <button
-                            className="control controlArrow"
+                            className="bigb-control controlArrow"
                             aria-label={__(
                               "Previous gallery item",
                               "3d-image-gallery",
@@ -876,7 +876,7 @@ const Gallery = ({
                           {displayedItems.map((item, i) => (
                             <button
                               key={i}
-                              className={`control controlDot ${
+                              className={`bigb-control controlDot ${
                                 i === currentDisplayIndex
                                   ? "controlDotActive"
                                   : ""
@@ -899,7 +899,7 @@ const Gallery = ({
                               }}></button>
                           ))}
                           <button
-                            className="control controlArrow"
+                            className="bigb-control controlArrow"
                             aria-label={__(
                               "Next gallery item",
                               "3d-image-gallery",

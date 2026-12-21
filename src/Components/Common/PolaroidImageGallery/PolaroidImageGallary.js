@@ -86,16 +86,16 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
   return (
     <div className={`bigbImageGallery ${styleSl}`}>
       <div 
-        className="my-8 polaroid-gallery"
+        className="polaroid-gallery"
         onContextMenu={(e) => disableRightClick && e.preventDefault()}
       >
-        <div className="gap-8 justify-center polaroid-wrapper">
+        <div className="bigb-justify-center polaroid-wrapper">
           {displayedImages?.map((image, index) => {
             const rotation = getRotation(index);
             return (
               <div
                 key={image?.id}
-                className="w-72 polaroid-container bg-white border-8 border-white shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                className="polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 bigb-cursor-pointer"
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: "transform 0.3s ease",
@@ -118,28 +118,28 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
                   e.currentTarget.style.transform = `rotate(${rotation}deg)`;
                   e.currentTarget.style.zIndex = "0";
                 }}>
-                <div className="polaroid-image overflow-hidden" style={{ position: "relative" }}>
+                <div className="polaroid-image bigb-overflow-hidden" style={{ position: "relative" }}>
                   <img
                     src={image?.url}
                     {...responsiveProps(attributes, image?.url, polaroidSizes)}
                     alt={resolveAlt(image, image?.title)}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className="bigb-w-full bigb-h-full bigb-object-cover"
                   />
                   {watermark && <Watermark watermark={watermark} location="gallery" />}
                 </div>
-                <div className="p-4 text-content bg-white">
-                  <h3 className="title font-medium text-gray-900">
+                <div className="bigb-p-4 bigb-text-content bigb-bg-white">
+                  <h3 className="bigb-title">
                     {image?.title}
                   </h3>
                   {image?.description && (
-                    <p className="description text-sm text-gray-600 mt-1">
+                    <p className="bigb-description bigb-text-sm bigb-text-gray-600 bigb-mt-1">
                       {image.description}
                     </p>
                   )}
                   {imagesData?.showDate && (
-                    <p className="date text-xs text-gray-400 mt-2 font-mono">
+                    <p className="bigb-date bigb-font-mono">
                       {image.date}
                     </p>
                   )}
