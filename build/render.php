@@ -23,7 +23,9 @@ $bigb_attributes = bigb_free_sanitize_link_attributes( $bigb_attributes );
 // Add srcset data for Media Library images (render-time only, not stored).
 $bigb_attributes = bigb_free_add_responsive_sources( $bigb_attributes );
 
-$bigb_json = wp_json_encode($bigb_attributes);
+// HEX flags: a stored "&quot;" or "&amp;" stays text, so esc_attr() below cannot turn it
+// into a real quote that breaks the JSON.
+$bigb_json = wp_json_encode($bigb_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
 // Fallback in case wp_json_encode fails
 if (false === $bigb_json) {
