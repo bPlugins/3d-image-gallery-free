@@ -179,7 +179,7 @@ Please report security vulnerabilities found in the source code of the Image Gal
 The non-minified source code for this plugin is available on our public repository:
 [GitHub Repository](https://github.com/bPlugins/3d-image-gallery-free)
 
-Releases are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Version 2.4.2 has no tag.
+Releases are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Version 2.4.2 has no tag. Version 2.4.5 on WordPress.org was built from commit 84ad05c, and the tag v2.4.5 points at a later commit.
 
 == Build Process ==
 

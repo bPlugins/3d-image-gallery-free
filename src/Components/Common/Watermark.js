@@ -1,4 +1,5 @@
 import React from "react";
+import cssSafeAttributes from "../../utils/cssSafeAttributes";
 
 const Watermark = ({ watermark, location = "gallery" }) => {
   if (!watermark || !watermark.enable) return null;
@@ -38,7 +39,7 @@ const Watermark = ({ watermark, location = "gallery" }) => {
         style={{
           ...style,
           fontSize: `${fontSize || 14}px`,
-          color: color || "#ffffff",
+          color: cssSafeAttributes(color) || "#ffffff",
         }}
       >
         <span>{text}</span>

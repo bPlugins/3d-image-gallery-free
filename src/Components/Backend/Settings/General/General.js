@@ -1095,7 +1095,7 @@ const General = ({
 
                     <ColorsControl
                       label={__("Text Color", "3d-image-gallery")}
-                      value={{ color: watermark?.color || "#ffffff" }}
+                      value={cssSafeAttributes({ color: watermark?.color || "#ffffff" })}
                       onChange={(col) =>
                         setAttributes({
                           watermark: {

@@ -152,7 +152,12 @@ if ( $bigb_pro_active ) {
 
 		function onInit()
 		{
-			register_block_type(__DIR__ . '/build');
+			$block = register_block_type(__DIR__ . '/build');
+			if ( $block ) {
+				foreach ( $block->editor_script_handles as $handle ) {
+					wp_add_inline_script( $handle, bigbSubMenu::googleFontsFlag( true ), 'before' );
+				}
+			}
 
 			// Register frontend scripts for conditional loading
 			$build_path = plugin_dir_path(__FILE__) . 'build/';
@@ -169,6 +174,7 @@ if ( $bigb_pro_active ) {
 					true
 				);
 				wp_set_script_translations('bigb-image-gallery-view', '3d-image-gallery', BIGB_DIR_PATH . 'languages');
+				wp_add_inline_script( 'bigb-image-gallery-view', bigbSubMenu::googleFontsFlag(), 'before' );
 			}
 		}
 	}

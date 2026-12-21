@@ -11,7 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( is_admin() ) {
+// Runs once, then this option stops every later admin request from touching the database.
+if ( is_admin() && ! get_option( 'bigb_sdk_cleanup_done' ) ) {
 	global $fs_active_plugins;
 	$bigb_sdk_path = plugin_basename( BIGB_DIR_PATH . 'vendor/freemius-lite' );
 	$bigb_fs       = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
@@ -27,7 +28,7 @@ if ( is_admin() ) {
 
 // Freemius lite (2.4.5 and older) also left its own options. Remove this plugin's
 // part only; the shared options go when no other plugin has data in them.
-if ( is_admin() ) {
+if ( is_admin() && ! get_option( 'bigb_sdk_cleanup_done' ) ) {
 	delete_option( '3d-image-gallery-redirect' );
 	$bigb_accounts = get_option( 'fs_lite_accounts' );
 	if ( is_array( $bigb_accounts ) ) {
@@ -48,4 +49,5 @@ if ( is_admin() ) {
 		}
 	}
 	unset( $bigb_accounts, $bigb_changed, $bigb_key, $bigb_list );
+	update_option( 'bigb_sdk_cleanup_done', 1, false );
 }

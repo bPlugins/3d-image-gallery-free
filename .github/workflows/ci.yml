@@ -34,3 +34,17 @@ jobs:
           slug: 3d-image-gallery
           exclude-directories: 'src,scripts,tests,node_modules,.github'
           exclude-files: '.eslintrc.js,.gitignore,.prettierrc,phpcs.xml.dist'
+
+  build-files:
+    name: Build folder check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No dev build output in build/
+        run: |
+          if ls build/*.map build/bpl-icons-*.js 2>/dev/null | grep .; then
+            echo "Dev build files found in build/"; exit 1
+          fi
+          if ls build/images 2>/dev/null | grep -E '\.[0-9a-f]{8}\.(jpg|png|webp)$'; then
+            echo "Image names in build/images must not carry a hash"; exit 1
+          fi

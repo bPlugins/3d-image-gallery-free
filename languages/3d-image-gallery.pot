@@ -487,8 +487,12 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: build/admin/dashboard.js
+#: build/admin/dashboard.js build/index.js
 msgid "Style One"
+msgstr ""
+
+#: build/index.js
+msgid "Style 1"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -704,7 +708,7 @@ msgid "Card Shadow Styling"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Card & Modal Shadow Styling"
+msgid "Modal Shadow Styling"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1537,12 +1541,6 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#. translators: %d: Number of features in the free version.
-msgid "Show %d feature Free already has"
-msgid_plural "Show %d features Free already has"
-msgstr[0] ""
-msgstr[1] ""
-
 #: build/admin/dashboard.js
 msgid "Loading the latest pricing…"
 msgstr ""
@@ -1809,17 +1807,9 @@ msgstr ""
 msgid "Frequently asked questions"
 msgstr ""
 
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
+#: build/admin/dashboard.js
+msgid "Yes. You can upgrade any time from your account."
+msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Need any Assistance?"

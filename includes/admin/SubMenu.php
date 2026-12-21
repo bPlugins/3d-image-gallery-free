@@ -9,8 +9,6 @@ class bigbSubMenu {
 		add_action( 'wp_ajax_bigbSaveUninstallOption', [ $this, 'handleUninstallOption' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'menuStyles' ] );
 		add_action( 'wp_ajax_bigbSaveGoogleFonts', [ $this, 'handleGoogleFonts' ] );
-		add_action( 'wp_head', [ $this, 'googleFontsFlag' ], 1 );
-		add_action( 'admin_head', [ $this, 'googleFontsFlag' ], 1 );
 	}
 
 	// Orange "Help & Demos" and yellow-green "Upgrade" links in the admin menu.
@@ -66,15 +64,17 @@ class bigbSubMenu {
 		wp_send_json_success( [ 'enabled' => $enabled ] );
 	}
 
-	// Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
-	// Administrators in wp-admin also get the Settings link for the "fonts are off" note.
-	function googleFontsFlag() {
+	// Script that tells the block (editor and frontend) whether Google Fonts may load.
+	// Administrators also get the Settings link for the "fonts are off" note in the editor.
+	public static function googleFontsFlag( $editor = false ) {
 		if ( get_option( 'igb_google_fonts', false ) ) {
-			wp_print_inline_script_tag( 'window.bigbGoogleFonts=true;' );
-		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {
-			$url = admin_url( 'edit.php?post_type=image-gallery&page=3d-image-gallery-dashboard#/settings' );
-			wp_print_inline_script_tag( 'window.bigbGoogleFontsUrl=' . wp_json_encode( $url ) . ';' );
+			return 'window.bigbGoogleFonts=true;';
 		}
+		if ( $editor && current_user_can( 'manage_options' ) ) {
+			$url = admin_url( 'edit.php?post_type=image-gallery&page=3d-image-gallery-dashboard#/settings' );
+			return 'window.bigbGoogleFontsUrl=' . wp_json_encode( $url ) . ';';
+		}
+		return '';
 	}
 
 	function handleUninstallOption() {

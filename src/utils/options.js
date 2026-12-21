@@ -628,14 +628,14 @@ export const getNewItemByStyle = (styleSl) => {
 
 export const toolTipPresets = [
   {
-    label: "Default",
+    label: __("Default", "3d-image-gallery"),
     value: "styleDefault",
     img: tooltipDefaultImg,
     height: "auto",
     width: "160px",
   },
   {
-    label: "Style One",
+    label: __("Style One", "3d-image-gallery"),
     value: "styleOne",
     img: tooltipStyleOneImg,
     height: "auto",
@@ -644,6 +644,6 @@ export const toolTipPresets = [
 ];
 
 export const galleryOptions = [
-  { label: "Default", value: "styleDefault" },
-  { label: "Style 1", value: "styleOne" },
+  { label: __("Default", "3d-image-gallery"), value: "styleDefault" },
+  { label: __("Style 1", "3d-image-gallery"), value: "styleOne" },
 ];
