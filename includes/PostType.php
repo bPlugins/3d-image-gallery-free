@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-class igbFreePostType {
+class bigbFreePostType {
 
 /**
  * The post type, and the id half of the shortcode.
@@ -145,7 +145,7 @@ public function shortcode( $atts ) {
  * here. Running the output through `wp_kses_post()` instead would be worse
  * than useless -- render.php escapes everything it prints, and kses allows
  * no `<script>` at all, so it would silently strip the JSON-LD that
- * ig_render_seo_fallback() emits. A gallery placed by shortcode would then
+ * bigb_free_render_seo_fallback() emits. A gallery placed by shortcode would then
  * describe none of its images to search engines while the same gallery in a
  * page described all of them.
  *
@@ -212,11 +212,11 @@ public function adminEnqueueScripts() {
 		return;
 	}
 
-	wp_enqueue_script( 'igb-admin-post', BIGB_DIR_URL . 'build/admin/post.js', [ 'wp-i18n' ], BIGB_PLUGIN_VERSION, true );
-	wp_set_script_translations( 'igb-admin-post', '3d-image-gallery', BIGB_DIR_PATH . 'languages' );
-	wp_enqueue_style( 'igb-admin-post', BIGB_DIR_URL . 'build/admin/post.css', [], BIGB_PLUGIN_VERSION );
+	wp_enqueue_script( 'bigb-admin-post', BIGB_DIR_URL . 'build/admin/post.js', [ 'wp-i18n' ], BIGB_PLUGIN_VERSION, true );
+	wp_set_script_translations( 'bigb-admin-post', '3d-image-gallery', BIGB_DIR_PATH . 'languages' );
+	wp_enqueue_style( 'bigb-admin-post', BIGB_DIR_URL . 'build/admin/post.css', [], BIGB_PLUGIN_VERSION );
 }
 }
 
-new igbFreePostType();
+new bigbFreePostType();
 

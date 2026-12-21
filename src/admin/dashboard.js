@@ -33,5 +33,5 @@ const mount = (id, render) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-	mount('igbDashboard', (info) => <App {...dashboardInfo(info)} />);
+	mount('bigbDashboard', (info) => <App {...dashboardInfo(info)} />);
 });

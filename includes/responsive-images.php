@@ -21,7 +21,7 @@
  *  - External URLs and anything unrecognised are left exactly as they were.
  *  - Results are cached per attachment, never per URL; the cache is
  *    invalidated whenever an attachment is edited, deleted or re-generated.
- *  - At most IGB_RESPONSIVE_MAX_IMAGES images per render are examined.
+ *  - At most BIGB_RESPONSIVE_MAX_IMAGES images per render are examined.
  *
  * @package image-gallery
  */
@@ -30,8 +30,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'IGB_RESPONSIVE_MAX_IMAGES' ) ) {
-	define( 'IGB_RESPONSIVE_MAX_IMAGES', 200 );
+// IGB_RESPONSIVE_MAX_IMAGES is the old name, still read if a site defines it.
+if ( ! defined( 'BIGB_RESPONSIVE_MAX_IMAGES' ) ) {
+	define( 'BIGB_RESPONSIVE_MAX_IMAGES', defined( 'IGB_RESPONSIVE_MAX_IMAGES' ) ? (int) constant( 'IGB_RESPONSIVE_MAX_IMAGES' ) : 200 );
 }
 
 
@@ -149,7 +150,7 @@ function bigb_free_add_responsive_sources( $attributes ) {
 	}
 
 	$map = array();
-	foreach ( array_slice( $candidates, 0, IGB_RESPONSIVE_MAX_IMAGES, true ) as $url => $id ) {
+	foreach ( array_slice( $candidates, 0, BIGB_RESPONSIVE_MAX_IMAGES, true ) as $url => $id ) {
 		$srcset = bigb_free_responsive_source_for( $url, $id );
 		if ( '' !== $srcset ) {
 			$map[ $url ] = array( 'srcset' => $srcset );

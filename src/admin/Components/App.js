@@ -54,10 +54,10 @@ const App = (props) => {
             path="settings"
             element={
               <>
-                <GoogleFontsSetting {...props} ajaxAction="igbSaveGoogleFonts" />
+                <GoogleFontsSetting {...props} ajaxAction="bigbSaveGoogleFonts" />
                 <Settings
                   {...props}
-                  ajaxAction="igbSaveUninstallOption"
+                  ajaxAction="bigbSaveUninstallOption"
                   cleanupItems={[__("Plugin settings and options", "3d-image-gallery"), __("Cached image sizes", "3d-image-gallery")]}
                 />
               </>

@@ -811,7 +811,7 @@ $primaryColor: #146ef5;
    Image Gallery: Album Filter Bar & Watermark
    ========================================================================== */
 
-.igFilterBar {
+.wp-block-bigb-image-gallery .igFilterBar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -847,7 +847,7 @@ $primaryColor: #146ef5;
 }
 
 /* Watermark Overlay */
-.igWatermark {
+.wp-block-bigb-image-gallery .igWatermark {
   position: absolute;
   z-index: 25;
   pointer-events: none;

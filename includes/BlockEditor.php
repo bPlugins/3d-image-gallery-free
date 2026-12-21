@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-class igbFreeBlockEditor {
+class bigbFreeBlockEditor {
 
 /**
  * Last word, deliberately -- the point is to run after whatever turned it off.
@@ -67,7 +67,7 @@ private function enabled() {
 	 * @param bool $force Whether to force the block editor on.
 	 */
 	// The old igb_ name still runs first, so sites already using it keep working.
-	$force = apply_filters( 'igb_force_block_editor', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- old name kept so existing sites keep working
+	$force = apply_filters_deprecated( 'igb_force_block_editor', array( true ), '2.4.6', 'bigb_force_block_editor' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- old name kept so existing sites keep working
 
 	return (bool) apply_filters( 'bigb_force_block_editor', $force );
 }
@@ -80,7 +80,7 @@ private function enabled() {
  * @return bool
  */
 public function forPostType( $use, $post_type ) {
-	if ( igbFreePostType::POST_TYPE !== $post_type || ! $this->enabled() ) {
+	if ( bigbFreePostType::POST_TYPE !== $post_type || ! $this->enabled() ) {
 		return $use;
 	}
 
@@ -100,7 +100,7 @@ public function forPostType( $use, $post_type ) {
  * @return bool
  */
 public function forPost( $use, $post ) {
-	if ( empty( $post->post_type ) || igbFreePostType::POST_TYPE !== $post->post_type || ! $this->enabled() ) {
+	if ( empty( $post->post_type ) || bigbFreePostType::POST_TYPE !== $post->post_type || ! $this->enabled() ) {
 		return $use;
 	}
 
@@ -115,7 +115,7 @@ public function forPost( $use, $post ) {
  * @return array
  */
 public function classicEditorChoice( $editors, $post_type ) {
-	if ( igbFreePostType::POST_TYPE !== $post_type || ! $this->enabled() ) {
+	if ( bigbFreePostType::POST_TYPE !== $post_type || ! $this->enabled() ) {
 		return $editors;
 	}
 
@@ -137,7 +137,7 @@ public function classicEditorChoice( $editors, $post_type ) {
 public function strandedNotice() {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-	if ( ! $screen || 'post' !== $screen->base || igbFreePostType::POST_TYPE !== $screen->post_type ) {
+	if ( ! $screen || 'post' !== $screen->base || bigbFreePostType::POST_TYPE !== $screen->post_type ) {
 		return;
 	}
 
@@ -155,5 +155,5 @@ public function strandedNotice() {
 }
 }
 
-new igbFreeBlockEditor();
+new bigbFreeBlockEditor();
 

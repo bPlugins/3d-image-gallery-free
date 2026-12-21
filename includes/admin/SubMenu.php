@@ -2,13 +2,13 @@
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-class igbSubMenu {
+class bigbSubMenu {
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
-		add_action( 'wp_ajax_igbSaveUninstallOption', [ $this, 'handleUninstallOption' ] );
+		add_action( 'wp_ajax_bigbSaveUninstallOption', [ $this, 'handleUninstallOption' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'menuStyles' ] );
-		add_action( 'wp_ajax_igbSaveGoogleFonts', [ $this, 'handleGoogleFonts' ] );
+		add_action( 'wp_ajax_bigbSaveGoogleFonts', [ $this, 'handleGoogleFonts' ] );
 		add_action( 'wp_head', [ $this, 'googleFontsFlag' ], 1 );
 		add_action( 'admin_head', [ $this, 'googleFontsFlag' ], 1 );
 	}
@@ -23,7 +23,7 @@ class igbSubMenu {
 
 	function adminMenu(){
 		add_submenu_page(
-			'edit.php?post_type=' . igbFreePostType::POST_TYPE,
+			'edit.php?post_type=' . bigbFreePostType::POST_TYPE,
 			__('Help - bPlugins', '3d-image-gallery'),
 			__('Help & Demos', '3d-image-gallery'),
 			'manage_options',
@@ -34,17 +34,17 @@ class igbSubMenu {
 
     function renderDashboard(){ ?>
 			<div
-				id='igbDashboard'
+				id='bigbDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [
 					'version' => BIGB_PLUGIN_VERSION,
 					'adminUrl' => admin_url(),
 					'logo' => BIGB_DIR_URL . 'assets/icon.svg',
-					'nonce' => wp_create_nonce('igb_activation_nonce'),
-					'licenseActiveNonce' => wp_create_nonce( 'igb_activation_nonce' ),
-					'uninstallNonce' => wp_create_nonce('igb_activation_nonce'),
+					'nonce' => wp_create_nonce('bigb_activation_nonce'),
+					'licenseActiveNonce' => wp_create_nonce( 'bigb_activation_nonce' ),
+					'uninstallNonce' => wp_create_nonce('bigb_activation_nonce'),
 					'deleteDataOnUninstall' => (bool) get_option( 'igb_delete_data_on_uninstall', false ),
 					'googleFonts' => (bool) get_option( 'igb_google_fonts', false ),
-					'googleFontsNonce' => wp_create_nonce( 'igb_google_fonts' ),
+					'googleFontsNonce' => wp_create_nonce( 'bigb_google_fonts' ),
 				] ) ); ?>'
 			></div>
 		<?php }
@@ -52,7 +52,7 @@ class igbSubMenu {
 	// Google Fonts stay off until the site owner turns them on in the dashboard Settings page.
 	function handleGoogleFonts() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'igb_google_fonts' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bigb_google_fonts' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid security token.', '3d-image-gallery' ) ], 403 );
 		}
 
@@ -79,7 +79,7 @@ class igbSubMenu {
 
 	function handleUninstallOption() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : null;
-		if ( ! wp_verify_nonce( $nonce, 'igb_activation_nonce' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bigb_activation_nonce' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid security token.', '3d-image-gallery' ) ] );
 		}
 
@@ -100,7 +100,7 @@ class igbSubMenu {
 
     function adminEnqueueScripts($hook)
     {
-        if (false !== strpos($hook, igbFreePostType::POST_TYPE . '_page_3d-image-gallery-dashboard')) {
+        if (false !== strpos($hook, bigbFreePostType::POST_TYPE . '_page_3d-image-gallery-dashboard')) {
             // wp-util gives wp.ajax, which the bpl-tools Settings page uses.
             $asset = include BIGB_DIR_PATH . 'build/admin/dashboard.asset.php';
             wp_register_style('bigb-admin-fonts', BIGB_DIR_URL . 'assets/admin-fonts.css', [], BIGB_PLUGIN_VERSION);
@@ -110,4 +110,4 @@ class igbSubMenu {
         }
     }
 }
-new igbSubMenu();
+new bigbSubMenu();

@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-class igbFreeAttachmentInfo {
+class bigbFreeAttachmentInfo {
 
 public function __construct() {
 	add_action( 'rest_api_init', [ $this, 'registerRoute' ] );
@@ -90,5 +90,5 @@ public function handle( WP_REST_Request $request ) {
 }
 }
 
-new igbFreeAttachmentInfo();
+new bigbFreeAttachmentInfo();
 
