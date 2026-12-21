@@ -177,7 +177,7 @@ const GalleryPanel = ({
       {styleSl === "styleOne" && (
         <>
           {(attributes?.showDate ?? premiumProps?.rootAttributes?.imagesData?.showDate) && (
-            <div className="ig-item-date-section">
+            <div className="bigb-item-date-section">
               <SelectControl
                 label={__("Date Format", "3d-image-gallery")}
                 id={`format-select-${index}`}
@@ -191,7 +191,7 @@ const GalleryPanel = ({
                 <div style={{ width: "100%", marginTop: "4px" }}>
                   <input
                     type="date"
-                    className="ig-datepicker-input"
+                    className="bigb-datepicker-input"
                     value={isoDay(startDate)}
                     onChange={(e) => {
                       const date = parseDay(e.target.value);
@@ -212,11 +212,11 @@ const GalleryPanel = ({
           <div style={{ marginTop: "20px" }}></div>
 
           {premiumProps?.rootAttributes?.albums?.length > 0 && (
-            <div className="ig-item-albums">
+            <div className="bigb-item-albums">
               <Label className="mb5">
                 {__("Assign to Albums:", "3d-image-gallery")}
               </Label>
-              <div className="ig-item-album-list">
+              <div className="bigb-item-album-list">
                 {premiumProps.rootAttributes.albums.map((albumName) => {
                   const currentAlbs = Array.isArray(item?.albs) ? item.albs : [];
                   const isChecked = currentAlbs.includes(albumName);

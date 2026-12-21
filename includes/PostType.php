@@ -212,9 +212,10 @@ public function adminEnqueueScripts() {
 		return;
 	}
 
-	wp_enqueue_script( 'bigb-admin-post', BIGB_DIR_URL . 'build/admin/post.js', [ 'wp-i18n' ], BIGB_PLUGIN_VERSION, true );
+	$asset = include BIGB_DIR_PATH . 'build/admin/post.asset.php';
+	wp_enqueue_script( 'bigb-admin-post', BIGB_DIR_URL . 'build/admin/post.js', array_merge( $asset['dependencies'], [ 'wp-i18n' ] ), $asset['version'], true );
 	wp_set_script_translations( 'bigb-admin-post', '3d-image-gallery', BIGB_DIR_PATH . 'languages' );
-	wp_enqueue_style( 'bigb-admin-post', BIGB_DIR_URL . 'build/admin/post.css', [], BIGB_PLUGIN_VERSION );
+	wp_enqueue_style( 'bigb-admin-post', BIGB_DIR_URL . 'build/admin/post.css', [], $asset['version'] );
 }
 }
 

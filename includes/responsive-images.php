@@ -37,12 +37,12 @@ if ( ! defined( 'BIGB_RESPONSIVE_MAX_IMAGES' ) ) {
 
 
 function bigb_free_responsive_cache_version() {
-	$ver = get_option( 'igb_responsive_ver', '' );
+	$ver = bigb_free_get_option( 'responsive_ver', '' );
 	return $ver ? $ver : '1';
 }
 
 function bigb_responsive_bump_cache() {
-	update_option( 'igb_responsive_ver', (string) time(), false );
+	update_option( 'bigb_responsive_ver', (string) time(), false );
 }
 
 add_action( 'edit_attachment', 'bigb_responsive_bump_cache' );

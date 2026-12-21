@@ -247,6 +247,12 @@ This plugin uses the following third-party libraries:
 * Tweak: The Free and Pro feature lists name what each version really has.
 * Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.
 * Tweak: Updated lucide-react, immer, date-fns and React Router.
+* Fix: Changing the date format keeps dates like 25/12/2026 correct.
+* Fix: The "Link copied" message shows only after the link was really copied.
+* Fix: Demo photos in galleries made with 2.4.5 load from the plugin, not from another site.
+* Fix: The style switch in the block toolbar no longer logs a warning in the editor.
+* Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are copied for you.
+* Tweak: Class names start with bigb, and the editor styles apply only to this plugin's own panels.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

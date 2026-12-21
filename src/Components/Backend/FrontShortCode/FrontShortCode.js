@@ -32,13 +32,13 @@ const FrontShortCode = ({ shortCode }) => {
   };
 
   return (
-    <div className="igb-shortcode-bar">
-      <div className="igb-shortcode-input-group">
+    <div className="bigb-shortcode-bar">
+      <div className="bigb-shortcode-input-group">
         <input ref={inputRef} readOnly value={shortCode} />
         <button
           type="button"
           onClick={handleCopyShortCode}
-          className="igb-copy-button">
+          className="bigb-copy-button">
           <svg
             width="18"
             height="18"
@@ -51,12 +51,12 @@ const FrontShortCode = ({ shortCode }) => {
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span ref={tooltip} className="igb-tooltip">
+          <span ref={tooltip} className="bigb-shortcode-tooltip">
             {__("Copy To Clipboard", "3d-image-gallery")}
           </span>
         </button>
       </div>
-      <span className="igb-shortcode-label">
+      <span className="bigb-shortcode-label">
         {__("Copy the shortcode and use it anywhere.", "3d-image-gallery")}
       </span>
     </div>

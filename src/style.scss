@@ -15,24 +15,26 @@ $primaryColor: #146ef5;
  * `-mobile-` class variants below, so nothing here actually needs a
  * per-track minimum to stay readable.
  */
-@for $i from 1 through 12 {
-  .galleryItems.columns-#{$i} {
-    grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
+.wp-block-bigb-image-gallery {
   @for $i from 1 through 12 {
-    .galleryItems.columns-tablet-#{$i} {
+    .galleryItems.columns-#{$i} {
       grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
     }
   }
-}
 
-@media (max-width: 576px) {
-  @for $i from 1 through 12 {
-    .galleryItems.columns-mobile-#{$i} {
-      grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+  @media (max-width: 768px) {
+    @for $i from 1 through 12 {
+      .galleryItems.columns-tablet-#{$i} {
+        grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    @for $i from 1 through 12 {
+      .galleryItems.columns-mobile-#{$i} {
+        grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+      }
     }
   }
 }
@@ -811,7 +813,7 @@ $primaryColor: #146ef5;
    Image Gallery: Album Filter Bar & Watermark
    ========================================================================== */
 
-.wp-block-bigb-image-gallery .igFilterBar {
+.wp-block-bigb-image-gallery .bigbFilterBar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -819,7 +821,7 @@ $primaryColor: #146ef5;
   width: 100%;
   box-sizing: border-box;
 
-  .igFilterBtn {
+  .bigbFilterBtn {
     padding: 8px 18px;
     border: 1px solid transparent;
     border-radius: 6px;
@@ -847,7 +849,7 @@ $primaryColor: #146ef5;
 }
 
 /* Watermark Overlay */
-.wp-block-bigb-image-gallery .igWatermark {
+.wp-block-bigb-image-gallery .bigbWatermark {
   position: absolute;
   z-index: 25;
   pointer-events: none;
@@ -880,14 +882,14 @@ $primaryColor: #146ef5;
     transform: translate(-50%, -50%);
   }
 
-  &.igWatermark--text {
+  &.bigbWatermark--text {
     font-weight: 600;
     line-height: 1.2;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     letter-spacing: 0.5px;
   }
 
-  &.igWatermark--image {
+  &.bigbWatermark--image {
     img {
       display: block;
       max-width: 140px;
@@ -904,10 +906,7 @@ $primaryColor: #146ef5;
    buttons, and every control inside the lightbox. */
 .wp-block-bigb-image-gallery {
   .galleryItem[role="button"]:focus-visible,
-  .polaroid-container:focus-visible,
-  .masonry-gallery .image-container:focus-visible,
-  .gallery-item[role="button"]:focus-visible,
-  .tdpig__card[role="button"]:focus-visible {
+  .polaroid-container:focus-visible {
     outline: 3px solid #146ef5;
     outline-offset: 3px;
     position: relative;

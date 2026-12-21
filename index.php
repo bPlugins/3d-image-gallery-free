@@ -185,12 +185,14 @@ require_once BIGB_DIR_PATH . '/includes/PostType.php';
 require_once __DIR__ . '/includes/plugin-links.php';
 require_once __DIR__ . '/includes/block-category.php';
 require_once BIGB_DIR_PATH . '/includes/BlockEditor.php';
+require_once BIGB_DIR_PATH . '/includes/options.php';
 require_once BIGB_DIR_PATH . '/includes/admin/SubMenu.php';
 require_once BIGB_DIR_PATH . '/includes/admin/Pricing.php';
 new BIGB\Pricing();
 require_once BIGB_DIR_PATH . '/includes/attribute-migration.php';
 require_once BIGB_DIR_PATH . '/includes/AttachmentInfo.php';
 require_once BIGB_DIR_PATH . '/includes/responsive-images.php';
+require_once BIGB_DIR_PATH . '/includes/demo-images.php';
 
 // Ready-made sections for the inserter.
 require_once BIGB_DIR_PATH . '/includes/patterns.php';

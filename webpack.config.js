@@ -31,7 +31,7 @@ const dropGoogleFontImports = {
 // rule, a rule on the core editor canvas and block icon colours. Here they are limited to this
 // plugin's own panels and blocks; the canvas and icon rules are dropped (the block icon is
 // this plugin's own svg; bpl-tools is untouched).
-const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+const OWN_PANELS = ":is(.bigbInspector, .bPlDropdownPopover)";
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {

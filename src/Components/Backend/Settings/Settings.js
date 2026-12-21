@@ -75,7 +75,7 @@ const Settings = ({
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel igbInspector"
+          className="bPlTabPanel bigbInspector"
           activeClass="activeTab"
           tabs={generalStyleTabs}>
           {(tab) => (
@@ -100,14 +100,13 @@ const Settings = ({
           </ToolbarGroup>
         )}
 
-        <BPlBlockPreview
-          clientId={clientId}
-          value={styleSl}
-          options={toolTipPresets}
-          onChange={(newStyle) => updateStyle(newStyle)}
-          previewHeight="auto"
-          viewportWidth={1200}
-        />
+        <ToolbarGroup className="bPlToolbar">
+          <BPlBlockPreview
+            value={styleSl}
+            options={toolTipPresets}
+            onChange={(newStyle) => updateStyle(newStyle)}
+          />
+        </ToolbarGroup>
       </BlockControls>
     </>
   );

@@ -19,14 +19,14 @@ const Watermark = ({ watermark, location = "gallery" }) => {
   if (applyOn === "gallery" && location === "popup") return null;
   if (applyOn === "popup" && location === "gallery") return null;
 
-  const posClass = `igWatermark--${position}`;
+  const posClass = `bigbWatermark--${position}`;
   const style = {
     opacity: Number(opacity) || 0.7,
   };
 
   if (type === "image" && image) {
     return (
-      <div className={`igWatermark igWatermark--image ${posClass}`} style={style}>
+      <div className={`bigbWatermark bigbWatermark--image ${posClass}`} style={style}>
         <img src={image} alt="Watermark" />
       </div>
     );
@@ -35,7 +35,7 @@ const Watermark = ({ watermark, location = "gallery" }) => {
   if (text) {
     return (
       <div
-        className={`igWatermark igWatermark--text ${posClass}`}
+        className={`bigbWatermark bigbWatermark--text ${posClass}`}
         style={{
           ...style,
           fontSize: `${fontSize || 14}px`,

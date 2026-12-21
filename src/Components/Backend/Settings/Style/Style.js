@@ -211,8 +211,8 @@ const Style = ({ setAttributes, attributes, device }) => {
             title={__("Card Content & Typography", "3d-image-gallery")}
             initialOpen={false}
           >
-            <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Title", "3d-image-gallery")}</span>
+            <div className="bigb-panel-section-header">
+              <span className="bigb-panel-section-badge">{__("Title", "3d-image-gallery")}</span>
             </div>
             <Typography
               label={__("Title Typography", "3d-image-gallery")}
@@ -252,10 +252,10 @@ const Style = ({ setAttributes, attributes, device }) => {
               }
             />
 
-            <div className="ig-panel-section-divider"></div>
+            <div className="bigb-panel-section-divider"></div>
 
-            <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Subtitle / Description", "3d-image-gallery")}</span>
+            <div className="bigb-panel-section-header">
+              <span className="bigb-panel-section-badge">{__("Subtitle / Description", "3d-image-gallery")}</span>
             </div>
             <Typography
               label={__("Description Typography", "3d-image-gallery")}
@@ -306,10 +306,10 @@ const Style = ({ setAttributes, attributes, device }) => {
               }
             />
 
-            <div className="ig-panel-section-divider"></div>
+            <div className="bigb-panel-section-divider"></div>
 
-            <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Date Badge", "3d-image-gallery")}</span>
+            <div className="bigb-panel-section-header">
+              <span className="bigb-panel-section-badge">{__("Date Badge", "3d-image-gallery")}</span>
             </div>
             <Typography
               label={__("Date Typography", "3d-image-gallery")}
@@ -389,8 +389,8 @@ const Style = ({ setAttributes, attributes, device }) => {
             title={__("Lightbox Modal Style", "3d-image-gallery")}
             initialOpen={false}
           >
-            <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Modal Title", "3d-image-gallery")}</span>
+            <div className="bigb-panel-section-header">
+              <span className="bigb-panel-section-badge">{__("Modal Title", "3d-image-gallery")}</span>
             </div>
             <Typography
               label={__("Modal Title Typography", "3d-image-gallery")}
@@ -427,10 +427,10 @@ const Style = ({ setAttributes, attributes, device }) => {
               }}
             />
 
-            <div className="ig-panel-section-divider"></div>
+            <div className="bigb-panel-section-divider"></div>
 
-            <div className="ig-panel-section-header">
-              <span className="ig-panel-section-badge">{__("Modal Description", "3d-image-gallery")}</span>
+            <div className="bigb-panel-section-header">
+              <span className="bigb-panel-section-badge">{__("Modal Description", "3d-image-gallery")}</span>
             </div>
             <Typography
               label={__("Modal Description Typography", "3d-image-gallery")}

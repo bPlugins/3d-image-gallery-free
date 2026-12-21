@@ -40,8 +40,8 @@ class bigbSubMenu {
 					'nonce' => wp_create_nonce('bigb_activation_nonce'),
 					'licenseActiveNonce' => wp_create_nonce( 'bigb_activation_nonce' ),
 					'uninstallNonce' => wp_create_nonce('bigb_activation_nonce'),
-					'deleteDataOnUninstall' => (bool) get_option( 'igb_delete_data_on_uninstall', false ),
-					'googleFonts' => (bool) get_option( 'igb_google_fonts', false ),
+					'deleteDataOnUninstall' => (bool) bigb_free_get_option( 'delete_data_on_uninstall' ),
+					'googleFonts' => (bool) bigb_free_get_option( 'google_fonts' ),
 					'googleFontsNonce' => wp_create_nonce( 'bigb_google_fonts' ),
 				] ) ); ?>'
 			></div>
@@ -59,7 +59,7 @@ class bigbSubMenu {
 		}
 
 		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
-		update_option( 'igb_google_fonts', $enabled );
+		update_option( 'bigb_google_fonts', $enabled ? 1 : 0 );
 
 		wp_send_json_success( [ 'enabled' => $enabled ] );
 	}
@@ -67,7 +67,7 @@ class bigbSubMenu {
 	// Script that tells the block (editor and frontend) whether Google Fonts may load.
 	// Administrators also get the Settings link for the "fonts are off" note in the editor.
 	public static function googleFontsFlag( $editor = false ) {
-		if ( get_option( 'igb_google_fonts', false ) ) {
+		if ( bigb_free_get_option( 'google_fonts' ) ) {
 			return 'window.bigbGoogleFonts=true;';
 		}
 		if ( $editor && current_user_can( 'manage_options' ) ) {
@@ -88,7 +88,7 @@ class bigbSubMenu {
 		}
 
 		$enabled = isset( $_POST['enabled'] ) && in_array( sanitize_text_field( wp_unslash( $_POST['enabled'] ) ), [ 'true', '1' ], true );
-		update_option( 'igb_delete_data_on_uninstall', $enabled );
+		update_option( 'bigb_delete_data_on_uninstall', $enabled ? 1 : 0 );
 
 		wp_send_json_success( [
 			'enabled' => $enabled,

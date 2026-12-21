@@ -1,25 +1,14 @@
 $primaryColor: #146ef5;
 
-.wp-block-bigb-image-gallery {
-  > .galleryHoler {
-    display: none;
-  }
-
-  .addGalleryFirst {
-    text-align: center;
-    margin: 0;
-  }
-}
-
 // Block icon on the selected inserter result.
-.block-editor-autocompleters__block.is-selected .ig-icon {
+.block-editor-autocompleters__block.is-selected .bigb-icon {
   fill: #fff !important;
   stroke: #fff !important;
 }
 
 // Sidebar tabs. Newer WordPress turns the tab text near black and draws a small
 // round grey box on hover. Keep the brand blue and tint the whole tab instead.
-.igbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
+.bigbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
   &:not(:disabled) {
     color: $primaryColor;
   }
@@ -34,8 +23,8 @@ $primaryColor: #146ef5;
   }
 }
 
-// Sidebar, popover and modal controls of this block only.
-:is(.block-editor-block-inspector, .components-popover, .components-modal__frame) {
+// Sidebar and popover controls of this block only.
+:is(.bigbInspector, .bPlDropdownPopover) {
   .components-panel__row .itemAction {
     gap: 11px;
   }
@@ -75,10 +64,10 @@ $primaryColor: #146ef5;
 
 
   /* Album Manager in Inspector */
-  .ig-album-manager {
+  .bigb-album-manager {
     margin-top: 10px;
 
-    .ig-album-add-row {
+    .bigb-album-add-row {
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
@@ -90,12 +79,12 @@ $primaryColor: #146ef5;
       }
     }
 
-    .ig-album-chips {
+    .bigb-album-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
 
-      .ig-album-chip {
+      .bigb-album-chip {
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -105,7 +94,7 @@ $primaryColor: #146ef5;
         border-radius: 4px;
         font-size: 12px;
 
-        .ig-album-remove {
+        .bigb-album-remove {
           cursor: pointer;
           padding: 0;
           min-width: auto;
@@ -119,11 +108,11 @@ $primaryColor: #146ef5;
     }
   }
 
-  .ig-item-albums {
+  .bigb-item-albums {
     margin-top: 10px;
     margin-bottom: 15px;
 
-    .ig-item-album-list {
+    .bigb-item-album-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -139,7 +128,7 @@ $primaryColor: #146ef5;
     margin-top: 10px;
   }
   /* Style One Inspector Enhancements */
-  .ig-bulk-add-btn {
+  .bigb-bulk-add-btn {
     width: 100%;
     justify-content: center;
     display: flex !important;
@@ -148,7 +137,7 @@ $primaryColor: #146ef5;
     font-weight: 500;
   }
 
-  .ig-datepicker-input {
+  .bigb-datepicker-input {
     width: 100%;
     padding: 6px 10px;
     font-size: 13px;
@@ -167,7 +156,7 @@ $primaryColor: #146ef5;
     }
   }
 
-  .ig-item-date-section {
+  .bigb-item-date-section {
     background: #f9f9f9;
     padding: 12px;
     border-radius: 6px;

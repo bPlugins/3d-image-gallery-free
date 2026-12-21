@@ -1,6 +1,6 @@
 $primaryColor: #146ef5;
 
-.igb-shortcode-bar {
+.bigb-shortcode-bar {
   display: flex;
   align-items: center;
   background: #f8f9fb;
@@ -10,7 +10,7 @@ $primaryColor: #146ef5;
   margin: 0 0 15px;
   border: 1px solid #f1f5f9;
 
-  .igb-shortcode-input-group {
+  .bigb-shortcode-input-group {
     display: flex;
     align-items: center;
     background: #fff;
@@ -37,7 +37,7 @@ $primaryColor: #146ef5;
       cursor: default;
     }
 
-    .igb-copy-button {
+    .bigb-copy-button {
       background: rgba($primaryColor, 0.08);
       color: $primaryColor;
       border: none;
@@ -58,7 +58,7 @@ $primaryColor: #146ef5;
         transform: scale(0.95);
       }
 
-      .igb-tooltip {
+      .bigb-shortcode-tooltip {
         visibility: hidden;
         width: 140px;
         background-color: #1e293b;
@@ -90,7 +90,7 @@ $primaryColor: #146ef5;
         }
       }
 
-      &:hover .igb-tooltip {
+      &:hover .bigb-shortcode-tooltip {
         visibility: visible;
         opacity: 1;
         transform: translateY(0);
@@ -98,7 +98,7 @@ $primaryColor: #146ef5;
     }
   }
 
-  .igb-shortcode-label {
+  .bigb-shortcode-label {
     font-size: 14px;
     color: #64748b;
     font-weight: 400;

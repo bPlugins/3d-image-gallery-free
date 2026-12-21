@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Popover } from "@wordpress/components";
+import { ToolbarButton, Popover } from "@wordpress/components";
 import "./style.scss";
 
 const BPlBlockPreview = ({ options, value, onChange }) => {
@@ -17,13 +17,12 @@ const BPlBlockPreview = ({ options, value, onChange }) => {
   return (
     <div className="bPlBlockPreviewWrapper">
       {options?.map((theme, idx) => {
-        // console.log(theme, "theme");
         const isSelected = value === theme.value;
 
         return (
           <div key={theme.value || idx}>
             <div>
-              <Button
+              <ToolbarButton
                 className={`bPl-previewBtn ${
                   isSelected ? "bPl-activeBtn" : ""
                 }`}
@@ -31,7 +30,7 @@ const BPlBlockPreview = ({ options, value, onChange }) => {
                 onMouseEnter={() => handleMouseInteraction(idx, true)}
                 onMouseLeave={() => handleMouseInteraction(idx, false)}>
                 <span className="bplOpacity75">{theme.label}</span>
-              </Button>
+              </ToolbarButton>
             </div>
 
             {activeIndex === idx && (

@@ -13,7 +13,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$bigb_is_delete_data = get_option( 'igb_delete_data_on_uninstall', false );
+// The old igb_ name is read too, for a site that has not opened the admin since 2.4.6.
+$bigb_is_delete_data = get_option( 'bigb_delete_data_on_uninstall', get_option( 'igb_delete_data_on_uninstall', false ) );
 
 if ( ! $bigb_is_delete_data ) {
 	return;
@@ -32,6 +33,10 @@ foreach ( get_plugins() as $bigb_file => $bigb_data ) {
 
 // Delete plugin options.
 $bigb_options_to_delete = array(
+	'bigb_delete_data_on_uninstall',
+	'bigb_google_fonts',
+	'bigb_responsive_ver',
+	'bigb_schema',
 	'igb_delete_data_on_uninstall',
 	'igb_google_fonts',
 	'bigb_sdk_cleanup_done',

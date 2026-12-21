@@ -19,6 +19,7 @@ import {
 } from "@wordpress/components";
 import { produce } from "immer";
 import { format } from "date-fns";
+import parseGalleryDate from "../../../../utils/parseGalleryDate";
 
 // Settings Components
 import {
@@ -388,7 +389,7 @@ const General = ({
                   render={({ open }) => (
                     <Button
                       variant="secondary"
-                      className="ig-bulk-add-btn"
+                      className="bigb-bulk-add-btn"
                       label={__("Bulk Add from Media Library", "3d-image-gallery")}
                       onClick={open}>
                       <Dashicon icon="admin-media" />
@@ -442,8 +443,8 @@ const General = ({
                   onChange={(globalDateFormat) => {
                     const newImages = (imagesData?.images || []).map((img) => {
                       try {
-                        const parsed = new Date(img.date);
-                        if (!isNaN(parsed.getTime())) {
+                        const parsed = parseGalleryDate(img.date);
+                        if (parsed) {
                           return {
                             ...img,
                             date: format(parsed, globalDateFormat),
@@ -471,7 +472,7 @@ const General = ({
                   <div style={{ width: "100%", marginTop: "6px" }}>
                     <input
                       type="date"
-                      className="ig-datepicker-input"
+                      className="bigb-datepicker-input"
                       value={format(globalDate, "yyyy-MM-dd")}
                       onChange={(e) => {
                         const date = new Date(`${e.target.value}T00:00:00`);
@@ -638,11 +639,11 @@ const General = ({
                   />
 
                   {albums?.length > 0 && (
-                    <div className="ig-item-albums mt20">
+                    <div className="bigb-item-albums mt20">
                       <Label className="mb5">
                         {__("Assign to albums", "3d-image-gallery")}
                       </Label>
-                      <div className="ig-item-album-list">
+                      <div className="bigb-item-album-list">
                         {albums.map((albumName) => {
                           const currentAlbs = Array.isArray(activeItem?.albs)
                             ? activeItem.albs
@@ -996,11 +997,11 @@ const General = ({
               </>
             )}
 
-            <div className="ig-album-manager">
+            <div className="bigb-album-manager">
               <Label className="mb5">
                 {__("Manage Albums / Categories:", "3d-image-gallery")}
               </Label>
-              <div className="ig-album-add-row">
+              <div className="bigb-album-add-row">
                 <TextControl
                   placeholder={__("New album name...", "3d-image-gallery")}
                   value={newAlbumName}
@@ -1018,12 +1019,12 @@ const General = ({
               </div>
 
               {albums?.length > 0 && (
-                <div className="ig-album-chips">
+                <div className="bigb-album-chips">
                   {albums.map((alb, i) => (
-                    <span key={i} className="ig-album-chip">
+                    <span key={i} className="bigb-album-chip">
                       {alb}
                       <Button
-                        className="ig-album-remove"
+                        className="bigb-album-remove"
                         onClick={() => removeAlbum(i)}
                         label={__("Delete album", "3d-image-gallery")}>
                         <Dashicon icon="no" size={14} />

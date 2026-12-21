@@ -3,6 +3,7 @@ import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2, Download, Share2 } 
 import { __ } from "@wordpress/i18n";
 import Watermark from "./Watermark";
 import { resolveAlt } from "../../utils/imageModel";
+import shareLink from "../../utils/shareLink";
 import { isSafeHttpUrl } from "../../utils/safeNav";
 
 export const Modal = ({
@@ -78,42 +79,10 @@ export const Modal = ({
   };
 
   const handleShare = (url, title) => {
-    if (!url) return;
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isMobile && navigator.share) {
-      navigator.share({
-        title: title || document.title,
-        url,
-      }).catch(() => {
-        setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
-        setTimeout(() => setToastMessage(null), 2500);
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(url).catch(() => {});
-        }
-      });
-      return;
-    }
-
-    setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
-    setTimeout(() => setToastMessage(null), 2500);
-
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(url).catch(() => {
-        const input = document.createElement("input");
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        document.body.removeChild(input);
-      });
-    } else {
-      const input = document.createElement("input");
-      input.value = url;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand("copy");
-      document.body.removeChild(input);
-    }
+    shareLink(url, title, () => {
+      setToastMessage(__("Link copied to clipboard!", "3d-image-gallery"));
+      setTimeout(() => setToastMessage(null), 2500);
+    });
   };
 
   useEffect(() => {
