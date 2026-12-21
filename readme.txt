@@ -1,4 +1,4 @@
-=== Image Gallery Block ===
+=== Image Gallery Block – Showcase Photos in Stunning Responsive Grids ===
 Contributors: bplugins, himur98, abuhayat
 Tags: gallery, image gallery, photo gallery, portfolio, lightbox
 Tested up to: 7.2
@@ -179,17 +179,17 @@ Please report security vulnerabilities found in the source code of the Image Gal
 The non-minified source code for this plugin is available on our public repository:
 [GitHub Repository](https://github.com/bPlugins/3d-image-gallery-free)
 
-Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
+Releases are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Version 2.4.2 has no tag.
 
 == Build Process ==
 
-This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is available in the `src/` directory.
+This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is in the `src/` directory of the GitHub repository; it is not in the plugin zip.
 
-The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.1.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.5`
-2. Clone bpl-tools next to it and check out its tag: `git checkout v2.0.2`. Do not run `npm install` in the `bpl-tools` folder
+1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`
+2. Clone bpl-tools next to it, check out its tag with `git checkout v3.1.2`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
@@ -213,13 +213,12 @@ They make no requests on their own: the plans and features on the Pricing pages 
 This plugin uses the following third-party libraries:
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
-* [Lucide](https://lucide.dev) icons via lucide-react 0.525.0 - ISC License (bundled in the block scripts, used in the lightbox).
-* [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker).
-* [react-datepicker](https://github.com/Hacker0x01/react-datepicker) 8.4.0 - MIT License (bundled in the block editor script, used for the date field).
+* [Lucide](https://lucide.dev) icons via lucide-react 1.94.0 - ISC License (bundled in the block scripts, used in the lightbox).
+* [date-fns](https://github.com/date-fns/date-fns) 4.4.0 - MIT License (bundled in the block editor script, used to show image dates).
 * Sample photos - [WordPress Photo Directory](https://wordpress.org/photos/), CC0 (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
-* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
-* [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
+* [Immer](https://github.com/immerjs/immer) 11.2.15 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

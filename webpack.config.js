@@ -128,6 +128,11 @@ class AssetPhpGuard {
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
+  // bpl-tools has its own immer copy; one copy is bundled, the plugin's.
+  resolve: {
+    ...defaultConfig.resolve,
+    alias: { ...defaultConfig.resolve?.alias, immer: path.resolve(__dirname, "node_modules/immer") },
+  },
   entry: {
     ...defaultConfig.entry(),
     "admin/dashboard": "./src/admin/dashboard.js",
