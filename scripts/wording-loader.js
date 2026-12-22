@@ -15,6 +15,8 @@ const REPLACEMENTS = {
 	// Gallery posts stay after uninstall, so "every piece" is not true here.
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, %s settings and cached image sizes are deleted when the plugin is uninstalled. Your galleries are kept.",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
+	"All plugin data will be permanently removed if the plugin is uninstalled.": "Settings and cached image sizes will be deleted if the plugin is uninstalled. Your galleries are kept.",
+	"Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database.": "Switching this on means that the next time this plugin is uninstalled, its settings and cached image sizes will be deleted. Your galleries are kept.",
 	// Free dashboard: the Overview badge always says Free, and its upgrade link goes to the
 	// Pricing tab (a bare #pricing never matched a route of the hash router).
 	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",

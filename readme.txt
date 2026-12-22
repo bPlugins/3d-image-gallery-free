@@ -179,7 +179,7 @@ Please report security vulnerabilities found in the source code of the Image Gal
 The non-minified source code for this plugin is available on our public repository:
 [GitHub Repository](https://github.com/bPlugins/3d-image-gallery-free)
 
-Releases are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Version 2.4.2 has no tag. Version 2.4.5 on WordPress.org was built from commit 84ad05c, and the tag v2.4.5 points at a later commit.
+Releases are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Version 2.4.2 has no tag. Version 2.4.5 on WordPress.org was built from the files of commit 67f85cf, and the tag v2.4.5 points at a later commit.
 
 == Build Process ==
 
@@ -251,7 +251,7 @@ This plugin uses the following third-party libraries:
 * Fix: The "Link copied" message shows only after the link was really copied.
 * Fix: Demo photos in galleries made with 2.4.5 load from the plugin, not from another site.
 * Fix: The style switch in the block toolbar no longer logs a warning in the editor.
-* Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are copied for you.
+* Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are kept.
 * Tweak: Class names start with bigb, and the editor styles apply only to this plugin's own panels.
 * Tweak: Gallery and lightbox class names now have a bigb- prefix. The old names (galleryItem, btnClose, popupGallery, controls, polaroid-gallery, title and similar) stay next to them, so custom CSS keeps working. Layout helper names (flex, p-4 and similar) and modal only have the bigb- form, so themes no longer restyle them.
 * Fix: Plural texts in the dashboard are picked up by translations.

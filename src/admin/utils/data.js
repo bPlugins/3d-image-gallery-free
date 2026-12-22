@@ -79,7 +79,7 @@ export const dashboardInfo = (info) => {
           __("Fix: The \"Link copied\" message shows only after the link was really copied.", "3d-image-gallery"),
           __("Fix: Demo photos in galleries made with 2.4.5 load from the plugin, not from another site, in the editor and on the page.", "3d-image-gallery"),
           __("Fix: The style switch in the block toolbar no longer logs a warning in the editor.", "3d-image-gallery"),
-          __("Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are copied for you.", "3d-image-gallery"),
+          __("Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are kept.", "3d-image-gallery"),
           __("Tweak: Class names start with bigb, and the editor styles apply only to this plugin's own panels.", "3d-image-gallery"),
           __("Fix: Old galleries no longer show unsaved changes when they open in the editor.", "3d-image-gallery"),
           __("Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too.", "3d-image-gallery"),
