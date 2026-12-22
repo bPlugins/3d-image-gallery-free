@@ -262,6 +262,7 @@ This plugin uses the following third-party libraries:
 * Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too.
 * Fix: The lightbox item has its own id, so no id appears twice on the page.
 * Tweak: Gallery posts no longer show in the site search.
+* Tweak: The loader, headings, counter and popup content now have bigb- class names. The old class names stay, so custom CSS keeps working.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

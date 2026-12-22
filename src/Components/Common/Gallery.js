@@ -80,7 +80,7 @@ const GalleryImages = ({
             if (loadCount.current === images.length) {
               container.current?.classList.add("bigb-gallery-images-loaded");
               wrapper.current
-                ?.querySelector(".galleryLoader")
+                ?.querySelector(".bigb-gallery-loader")
                 ?.classList.remove("bigb-visible");
             }
           }}
@@ -91,7 +91,7 @@ const GalleryImages = ({
 );
 
 const GalleryLoader = () => (
-  <span className="galleryLoader bigb-visible">
+  <span className="bigb-gallery-loader galleryLoader bigb-visible">
     {[...Array(5)].map((_, i) => (
       <span key={i} className="bigb-bar"></span>
     ))}
@@ -110,13 +110,13 @@ const GalleryHeader = ({
   onShare,
 }) => (
   <header className="bigb-gallery-header">
-    <div className="galleryHeadings">
+    <div className="bigb-gallery-headings galleryHeadings">
       <h3>{title}</h3>
       <h5>{subtitle}</h5>
     </div>
     {counter && (
       <span
-        className="galleryLightboxCounter"
+        className="bigb-lightbox-counter galleryLightboxCounter"
         style={{
           margin: "0 12px 0 auto",
           fontSize: "13px",
@@ -749,7 +749,7 @@ const Gallery = ({
           role="dialog"
           aria-modal="true"
           aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}>
-          <div className="popupContent">
+          <div className="bigb-popup-content popupContent">
             <div
               className={`bigb-gallery-item ${
                 editActiveIndex !== null && activeIndex === editActiveIndex

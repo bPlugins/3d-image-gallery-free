@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T02:24:50+00:00\n"
+"POT-Creation-Date: 2026-12-22T02:38:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -445,6 +445,266 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With grid and Polaroid layouts, a lightbox and album filters, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Gallery style values saved in a post are checked before they are printed as CSS."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The first-activation redirect to the dashboard no longer fires during background requests or WP-CLI."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Dashboard texts can now be translated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The editor no longer logs an error when the post type or device preview is read."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The shortcode copy button in the gallery list uses its own class names."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The review notice remembers its snooze time under a new key."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: A color value that would load an image from another site is ignored."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Plural texts in the dashboard are picked up by translations."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Removed a few unused styles and an unused function."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Gallery, header, footer, button, popup, control and Polaroid class names (galleryItem, btnClose, popupGallery, controlArrow, polaroid-gallery and similar) now start with bigb-. Custom CSS that used the old names needs the new ones."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Child pages of a page named \"Image Gallery\" open again. Gallery posts have no web address, so they no longer add rewrite rules."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Cached image sizes are kept per Media Library image, so requests cannot fill the database."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: A new page is filled in only from the dashboard Start button."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A quote in a caption no longer stops the gallery from showing."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The Google Fonts setting now loads the font you pick."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The gallery no longer cuts off theme containers, so sticky headers and full width blocks work again."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Removed the bundled Freemius SDK and the options it left behind."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Uninstall also removes cached image sizes, and the Settings page lists what it deletes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The Free and Pro feature lists name what each version really has."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Updated lucide-react, immer, date-fns and React Router."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Changing the date format keeps dates like 25/12/2026 correct."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The \"Link copied\" message shows only after the link was really copied."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Demo photos in galleries made with 2.4.5 load from the plugin, not from another site, in the editor and on the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The style switch in the block toolbar no longer logs a warning in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are copied for you."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Class names start with bigb, and the editor styles apply only to this plugin's own panels."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Common class names in the gallery and lightbox markup (modal, title, controls, flex and similar) now start with bigb-, so themes no longer restyle them by mistake. Custom CSS that used the old names needs the new ones."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Old galleries no longer show unsaved changes when they open in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The lightbox item has its own id, so no id appears twice on the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Gallery posts no longer show in the site search."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The loader, headings, counter and popup content now have bigb- class names. The old class names stay, so custom CSS keeps working."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Added an offers page to the plugin menu."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improvement: Optimized gallery image loading with responsive image attributes (srcset and sizes) for faster page rendering."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Enhanced block attribute migration and backward compatibility across gallery styles."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Improved gallery item settings panel and layout controls in the block editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Further hardened gallery item link handling so only http(s) URLs are followed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Fixed stored XSS through javascript: gallery item links."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Code checked with the WordPress.org Plugin Check. Output escaping and form data notes are cleaned up."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Reusable galleries, an Image Gallery post type with a [image_gallery id=123] shortcode you can place anywhere."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: The gallery screen keeps the block editor even when Gutenberg is disabled sitewide."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Four ready-made sections in the inserter, Photo album grid, Polaroid photo wall, Portfolio showcase, Product lookbook."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Bulk Add from Media Library, select several photos at once and add them all in one step, instead of one at a time."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Albums & Filter Bar, group images into albums and let visitors filter the gallery with a clickable filter bar."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Image Watermarking, overlay a text or logo watermark on gallery and lightbox images."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Load More Pagination, show a limited number of images up front and reveal the rest on demand."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Lightbox Toolbar, fullscreen, download, and share/copy-link buttons plus an image counter."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Aspect Ratio Control, crop gallery thumbnails to Square, 4:3, 16:9, 3:2, or 9:16."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: Right-Click Protection, optionally prevent visitors from right-clicking to save images."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved: gallery tiles and both lightboxes are now fully keyboard-operable with proper ARIA roles and focus handling."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Improved: gallery and Polaroid thumbnails now lazy-load and carry real alt text."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Polaroid photo wall section arrived empty; now ships with six framed photographs."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Polaroid wall column count collapsed to one column; now sets 3/2/1 columns per device."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Frame captions could be invisible on dark themes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Frame tilt reshuffled on every re-render."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A Polaroid gallery with cleared photographs could throw before rendering."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The block had no usable inserter preview."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Copy-to-clipboard messages used the wrong text domain and could not be translated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: block asset caching now uses the plugin's real version so styles update immediately after an update."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "New: activating the plugin now takes you straight to the Help & Demos page, so onboarding starts immediately instead of leaving you on the plugins list."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: an update package built with the wrong internal name could install as a separate copy of the plugin instead of replacing the existing one, which then showed as &quot;Plugin could not be activated because it triggered a fatal error.&quot; Update packages are now always named to match."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add: New Admin Dashboard UI with improved layout and user experience."
 msgstr ""
 
 #: build/admin/dashboard.js

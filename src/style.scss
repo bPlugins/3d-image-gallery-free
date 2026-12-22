@@ -112,7 +112,7 @@ $primaryColor: #146ef5;
       }
     }
 
-    .galleryLoader {
+    .bigb-gallery-loader {
       display: inline-block;
       opacity: 0;
       position: absolute;
@@ -220,7 +220,7 @@ $primaryColor: #146ef5;
         will-change: opacity, transform;
       }
 
-      .galleryHeadings {
+      .bigb-gallery-headings {
         margin-right: 32px;
       }
 
@@ -358,7 +358,7 @@ $primaryColor: #146ef5;
         padding: 10px;
       }
 
-      .popupContent {
+      .bigb-popup-content {
         width: 100%;
         height: 100%;
         position: absolute;
@@ -412,7 +412,7 @@ $primaryColor: #146ef5;
         opacity: 1;
         visibility: visible;
 
-        .popupContent {
+        .bigb-popup-content {
           opacity: 1;
           transform: translate(-50%, -50%) scale(1);
           transition: all 1s ease 0.1s;
