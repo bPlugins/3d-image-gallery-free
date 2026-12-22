@@ -649,9 +649,11 @@ const Gallery = ({
         ref={galleryGridRef}
         className={`bigb-gallery-items galleryItems bigb-columns-${
           columns?.desktop || 3
-        } bigb-columns-tablet-${columns?.tablet || 2} bigb-columns-mobile-${
+        } columns-${columns?.desktop || 3} bigb-columns-tablet-${
+          columns?.tablet || 2
+        } columns-tablet-${columns?.tablet || 2} bigb-columns-mobile-${
           columns?.mobile || 1
-        }`}
+        } columns-mobile-${columns?.mobile || 1}`}
         onContextMenu={(e) => disableRightClick && e.preventDefault()}>
         {displayedItems.map((item) => {
           const originalIndex = item.originalIndex;
