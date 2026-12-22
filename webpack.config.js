@@ -83,15 +83,23 @@ const dropProOnlyStyles = {
 };
 
 // bpl-tools styles for components this plugin does not use (media picker, custom popover,
-// url input, rate box, video modal, demos gallery). Their markup is never rendered here.
+// url input, rate box, video modal, demos gallery, unused spacing and tab sizes).
+// Their markup is never rendered here.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|gap\d+|m[lr]\d+|mt(?:0|3|30|35)|mb(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   AtRule: {
     keyframes: (atRule) => {
       if (/^bPlVideo(FadeIn|Pop)$/.test(atRule.params)) {
         atRule.remove();
+      }
+    },
+    // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on
+    // a 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
+    container: (atRule) => {
+      if (atRule.params === "(max-width: 1350px)") {
+        atRule.params = "(max-width: 920px)";
       }
     },
   },

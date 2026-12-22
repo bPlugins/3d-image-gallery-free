@@ -263,6 +263,7 @@ This plugin uses the following third-party libraries:
 * Tweak: Gallery posts no longer show in the site search.
 * Fix: The uninstall setting says that your galleries are kept.
 * Tweak: The upgrade link on the Welcome tab no longer shows a crown icon.
+* Fix: The dashboard menu stays visible on laptop screens.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
