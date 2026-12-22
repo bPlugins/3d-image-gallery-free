@@ -31,7 +31,6 @@ function bigb_free_review_config() {
 		// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
 		'is_premium' => '',
 		'slug'    => '3d-image-gallery', // WordPress.org plugin slug.
-		'domain'  => 'image-gallery',
 		'option'  => 'bigb_review_state',
 		'param'   => 'bigb_review',
 					'screens' => array( 'plugins', 'edit-image-gallery' ),
