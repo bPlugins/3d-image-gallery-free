@@ -12,6 +12,8 @@ const REPLACEMENTS = {
 	"See exactly what unlocks when you upgrade.": "See what Pro adds.",
 	"Unlock More with Plugin Pro!": "See what Pro adds",
 	"Unlock Now": "See Pro",
+	// Gallery posts stay after uninstall, so "every piece" is not true here.
+	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, %s settings and cached image sizes are deleted when the plugin is uninstalled. Your galleries are kept.",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	// Free dashboard: the Overview badge always says Free, and its upgrade link goes to the
 	// Pricing tab (a bare #pricing never matched a route of the hash router).

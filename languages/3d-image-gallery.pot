@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T02:38:56+00:00\n"
+"POT-Creation-Date: 2026-12-22T02:50:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -577,6 +577,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: Gallery posts no longer show in the site search."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The uninstall setting says that your galleries are kept."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2188,11 +2192,6 @@ msgstr ""
 msgid "Delete plugin data on uninstall"
 msgstr ""
 
-#. translators: %s: Plugin name.
-#: build/admin/dashboard.js
-msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
-msgstr ""
-
 #: build/admin/dashboard.js
 msgid "What will be permanently deleted:"
 msgstr ""
@@ -2782,4 +2781,8 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Yes. You can upgrade any time from your account."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "When enabled, %s settings and cached image sizes are deleted when the plugin is uninstalled. Your galleries are kept."
 msgstr ""
