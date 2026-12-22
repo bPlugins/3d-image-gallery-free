@@ -756,7 +756,7 @@ const Gallery = ({
                   ? "nowEditing"
                   : ""
               }`}
-              id={`bigb-gallery-item-${clientId}-${activeIndex}`}
+              id={`bigb-lightbox-item-${clientId}-${activeIndex}`}
               ref={popupGalleryItem}>
               <GalleryImages
                 images={popupItem?.images || []}

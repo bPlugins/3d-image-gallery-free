@@ -411,7 +411,7 @@ const General = ({
               arrKey="images"
               newItem={getNewItemByStyle(styleSl)}
               ItemSettings={GalleryPanel}
-              itemLabel="Image"
+              itemLabel={__("Image", "3d-image-gallery")}
               design="sortable"
               premiumProps={{ rootAttributes: attributes }}
             />

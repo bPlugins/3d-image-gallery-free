@@ -13,13 +13,13 @@ const FrontShortCode = ({ shortCode }) => {
       input.select();
       const done = () => {
         if (tooltip.current) {
-          tooltip.current.innerHTML = __(
+          tooltip.current.textContent = __(
             "Copied Successfully!",
             "3d-image-gallery",
           );
           setTimeout(() => {
             if (tooltip.current) {
-              tooltip.current.innerHTML = __(
+              tooltip.current.textContent = __(
                 "Copy To Clipboard",
                 "3d-image-gallery",
               );

@@ -164,10 +164,11 @@ const out = entries.map((entry) => {
 		kept.splice(at < 0 ? kept.length : at, 0, '#: ' + [...files].join(' '));
 	} else {
 		fallback++;
-		// A plain string that no built file uses and no PHP file uses is dead. Plural and
-		// context strings are kept: their text is not the literal before the domain.
+		// A string that no built file uses and no PHP file uses is dead. Plurals are matched
+		// above by their singular and plural pair, so they count too. Context strings are
+		// kept: their text is not the literal before the domain.
 		const hasOther = kept.some((l) => l.startsWith('#: '));
-		const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
+		const special = lines.some((l) => l.startsWith('msgctxt '));
 		if (!hasOther && !special) {
 			dropped++;
 			return null;
@@ -175,5 +176,29 @@ const out = entries.map((entry) => {
 	}
 	return kept.join('\n');
 });
-fs.writeFileSync(pot, out.filter((e) => e !== null).join('\n\n'));
-console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped');
+const result = out.filter((e) => e !== null);
+
+// 5. A build file can hold a string the sources do not (a loader rewrites the wording at
+// build time). Add those, so translators get the text the plugin really shows.
+const known = new Set();
+const contexts = new Set();
+for (const entry of result) {
+	const lines = entry.split(/\r?\n/);
+	const idAt = lines.findIndex((l) => l.startsWith('msgid '));
+	if (idAt < 0) continue;
+	const idLines = [lines[idAt].replace(/^msgid /, '')];
+	for (let j = idAt + 1; j < lines.length && lines[j].startsWith('"'); j++) idLines.push(lines[j]);
+	known.add(unescapePo(idLines));
+	const ctxAt = lines.findIndex((l) => l.startsWith('msgctxt '));
+	if (ctxAt >= 0) contexts.add(unescapePo([lines[ctxAt].replace(/^msgctxt /, '')]));
+}
+let added = 0;
+for (const [text, files] of usedBy) {
+	if (!text.trim() || known.has(text) || contexts.has(text)) continue;
+	const po = text.split(BS).join(BS + BS).split('"').join(BS + '"').split('\n').join(BS + 'n');
+	result.push('#: ' + [...files].join(' ') + '\nmsgid "' + po + '"\nmsgstr ""');
+	added++;
+}
+
+fs.writeFileSync(pot, result.join('\n\n'));
+console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped, ' + added + ' build only strings added');

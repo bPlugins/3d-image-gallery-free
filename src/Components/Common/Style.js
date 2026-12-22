@@ -274,8 +274,11 @@ ${tabBreakpoint}{
             ?.map((item, index) => {
               const { colors = {}, btnColors = {} } = item;
 
-              const itemHeaderSl = `${gallerySl} #bigb-gallery-item-${clientId}-${index} .bigb-gallery-header`;
-              const itemFooterSl = `${gallerySl} #bigb-gallery-item-${clientId}-${index} .bigb-gallery-footer`;
+              // The grid item and its lightbox copy have their own ids.
+              const itemId = `#bigb-gallery-item-${clientId}-${index}`;
+              const lightboxId = `#bigb-lightbox-item-${clientId}-${index}`;
+              const itemHeaderSl = `${gallerySl} :is(${itemId}, ${lightboxId}) .bigb-gallery-header`;
+              const itemFooterSl = `${gallerySl} :is(${itemId}, ${lightboxId}) .bigb-gallery-footer`;
 
               const headerBG =
                 colors.bgType === "gradient"

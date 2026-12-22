@@ -7,7 +7,6 @@ const slug = "3d-image-gallery";
 export const dashboardInfo = (info) => {
   const {
     version,
-    licenseActiveNonce,
     nonce,
     adminUrl,
     logo = "",
@@ -25,7 +24,6 @@ export const dashboardInfo = (info) => {
     slug,
     version,
     adminUrl,
-    licenseActiveNonce,
     uninstallNonce,
     deleteDataOnUninstall,
     googleFonts,
@@ -77,6 +75,17 @@ export const dashboardInfo = (info) => {
           "Tweak: The Free and Pro feature lists name what each version really has.",
           "Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.",
           "Tweak: Updated lucide-react, immer, date-fns and React Router.",
+          "Fix: Changing the date format keeps dates like 25/12/2026 correct.",
+          "Fix: The \"Link copied\" message shows only after the link was really copied.",
+          "Fix: Demo photos in galleries made with 2.4.5 load from the plugin, not from another site, in the editor and on the page.",
+          "Fix: The style switch in the block toolbar no longer logs a warning in the editor.",
+          "Tweak: The Google Fonts, uninstall and image size settings use new bigb_ names. Saved choices are copied for you.",
+          "Tweak: Class names start with bigb, and the editor styles apply only to this plugin's own panels.",
+          "Tweak: Common class names in the gallery and lightbox markup (modal, title, controls, flex and similar) now start with bigb-, so themes no longer restyle them by mistake. Custom CSS that used the old names needs the new ones.",
+          "Fix: Old galleries no longer show unsaved changes when they open in the editor.",
+          "Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too.",
+          "Fix: The lightbox item has its own id, so no id appears twice on the page.",
+          "Tweak: Gallery posts no longer show in the site search.",
         ],
       },
       {

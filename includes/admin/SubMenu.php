@@ -38,8 +38,7 @@ class bigbSubMenu {
 					'adminUrl' => admin_url(),
 					'logo' => BIGB_DIR_URL . 'assets/icon.svg',
 					'nonce' => wp_create_nonce('bigb_activation_nonce'),
-					'licenseActiveNonce' => wp_create_nonce( 'bigb_activation_nonce' ),
-					'uninstallNonce' => wp_create_nonce('bigb_activation_nonce'),
+					'uninstallNonce' => wp_create_nonce( 'bigb_uninstall_nonce' ),
 					'deleteDataOnUninstall' => (bool) bigb_free_get_option( 'delete_data_on_uninstall' ),
 					'googleFonts' => (bool) bigb_free_get_option( 'google_fonts' ),
 					'googleFontsNonce' => wp_create_nonce( 'bigb_google_fonts' ),
@@ -79,7 +78,7 @@ class bigbSubMenu {
 
 	function handleUninstallOption() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : null;
-		if ( ! wp_verify_nonce( $nonce, 'bigb_activation_nonce' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bigb_uninstall_nonce' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid security token.', '3d-image-gallery' ) ] );
 		}
 

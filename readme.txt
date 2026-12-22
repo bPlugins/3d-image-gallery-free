@@ -258,6 +258,10 @@ This plugin uses the following third-party libraries:
 * Tweak: Removed a few unused styles and an unused function.
 * Tweak: Gallery, header, footer, button, popup, control and Polaroid class names (galleryItem, btnClose, popupGallery, controlArrow, polaroid-gallery and similar) now start with bigb-. Custom CSS that used the old names needs the new ones.
 * Fix: Child pages of a page named "Image Gallery" open again. Gallery posts have no web address, so they no longer add rewrite rules.
+* Fix: Old galleries no longer show unsaved changes when they open in the editor.
+* Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too.
+* Fix: The lightbox item has its own id, so no id appears twice on the page.
+* Tweak: Gallery posts no longer show in the site search.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

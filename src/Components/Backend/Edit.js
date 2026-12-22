@@ -32,6 +32,10 @@ const Edit = (props) => {
   } = props;
   const { gallery = [], slideSpeed, columns, styleSl } = attributes || {};
   const shownGallery = useMemo(() => withBundledDemoImages(gallery), [gallery]);
+  const shownImagesData = useMemo(
+    () => withBundledDemoImages(attributes?.imagesData),
+    [attributes?.imagesData],
+  );
   const isGalleryPostType = currentPostType === "image-gallery";
   const [activeIndex, setActiveIndex] = useState(null);
   const [activeAlbum, setActiveAlbum] = useState("*");
@@ -54,16 +58,19 @@ const Edit = (props) => {
     [cId, clientId],
   );
 
+  // Giving an old block its missing id, or migrating it, is not counted as an
+  // edit, so opening an old post does not show "unsaved changes".
+  const { __unstableMarkNextChangeAsNotPersistent: markNotPersistent } =
+    useDispatch("core/block-editor");
+
   useEffect(() => {
     if (clientId && (!cId || hasDuplicateId)) {
+      if (!cId) markNotPersistent?.();
       setAttributes({ cId: clientId.substring(0, 10) });
     }
   }, [clientId, cId, hasDuplicateId]);
 
-  // Migrate old blocks to new structure. Not counted as an edit, so opening
-  // an old post does not show "unsaved changes".
-  const { __unstableMarkNextChangeAsNotPersistent: markNotPersistent } =
-    useDispatch("core/block-editor");
+  // Migrate old blocks to the new structure.
   useEffect(() => {
     if (needsMigration(attributes)) {
       markNotPersistent?.();
@@ -200,7 +207,11 @@ const Edit = (props) => {
               setActiveAlbum={setActiveAlbum}
             />
             <PolaroidImageGallary
-              attributes={{ ...attributes, gallery: shownGallery }}
+              attributes={{
+                ...attributes,
+                gallery: shownGallery,
+                imagesData: shownImagesData,
+              }}
               activeAlbum={activeAlbum}
             />
           </>
