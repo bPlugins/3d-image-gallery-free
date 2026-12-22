@@ -26,7 +26,7 @@ const Watermark = ({ watermark, location = "gallery" }) => {
 
   if (type === "image" && image) {
     return (
-      <div className={`bigbWatermark bigbWatermark--image ${posClass}`} style={style}>
+      <div className={`bigbWatermark bigbWatermark--image igWatermark igWatermark--image ${posClass}`} style={style}>
         <img src={image} alt="" />
       </div>
     );
@@ -35,7 +35,7 @@ const Watermark = ({ watermark, location = "gallery" }) => {
   if (text) {
     return (
       <div
-        className={`bigbWatermark bigbWatermark--text ${posClass}`}
+        className={`bigbWatermark bigbWatermark--text igWatermark igWatermark--text ${posClass}`}
         style={{
           ...style,
           fontSize: `${fontSize || 14}px`,

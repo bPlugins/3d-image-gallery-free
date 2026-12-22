@@ -59,14 +59,14 @@ const GalleryImages = ({
   location = "gallery",
 }) => (
   <div
-    className="bigb-gallery-images"
+    className="bigb-gallery-images galleryImages"
     ref={container}
     style={{ position: "relative" }}>
     {images?.length > 0 &&
       images.map((image, i) => (
         <img
           key={i}
-          className={imgIndex === i ? "bigb-image-visible" : ""}
+          className={imgIndex === i ? "bigb-image-visible imageVisible" : ""}
           src={image}
           {...responsiveProps({ responsive }, image, sizes)}
           alt={resolveAlt(
@@ -78,10 +78,10 @@ const GalleryImages = ({
           onLoad={() => {
             loadCount.current++;
             if (loadCount.current === images.length) {
-              container.current?.classList.add("bigb-gallery-images-loaded");
+              container.current?.classList.add("bigb-gallery-images-loaded", "galleryImagesLoaded");
               wrapper.current
                 ?.querySelector(".bigb-gallery-loader")
-                ?.classList.remove("bigb-visible");
+                ?.classList.remove("bigb-visible", "visible");
             }
           }}
         />
@@ -91,9 +91,9 @@ const GalleryImages = ({
 );
 
 const GalleryLoader = () => (
-  <span className="bigb-gallery-loader galleryLoader bigb-visible">
+  <span className="bigb-gallery-loader galleryLoader bigb-visible visible">
     {[...Array(5)].map((_, i) => (
-      <span key={i} className="bigb-bar"></span>
+      <span key={i} className="bigb-bar bar"></span>
     ))}
   </span>
 );
@@ -109,7 +109,7 @@ const GalleryHeader = ({
   onDownload,
   onShare,
 }) => (
-  <header className="bigb-gallery-header">
+  <header className="bigb-gallery-header galleryHeader">
     <div className="bigb-gallery-headings galleryHeadings">
       <h3>{title}</h3>
       <h5>{subtitle}</h5>
@@ -134,7 +134,7 @@ const GalleryHeader = ({
       </span>
     )}
     <div
-      className="bigb-gallery-header-actions"
+      className="bigb-gallery-header-actions galleryHeaderActions"
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -146,7 +146,7 @@ const GalleryHeader = ({
       }}>
       {onShare && (
         <button
-          className="bigb-btn-share"
+          className="bigb-btn-share btnShare"
           onClick={onShare}
           aria-label={__("Share image link", "3d-image-gallery")}
           style={{
@@ -175,7 +175,7 @@ const GalleryHeader = ({
       )}
       {onDownload && (
         <button
-          className="bigb-btn-download"
+          className="bigb-btn-download btnDownload"
           onClick={onDownload}
           aria-label={__("Download image", "3d-image-gallery")}
           style={{
@@ -204,7 +204,7 @@ const GalleryHeader = ({
       )}
       {onFullscreen && (
         <button
-          className="bigb-btn-fullscreen"
+          className="bigb-btn-fullscreen btnFullscreen"
           onClick={onFullscreen}
           aria-label={
             isFullscreen
@@ -248,7 +248,7 @@ const GalleryHeader = ({
       )}
       {onClick && (
         <button
-          className="bigb-btn-close"
+          className="bigb-btn-close btnClose"
           onClick={onClick}
           aria-label={__("Close", "3d-image-gallery")}>
           <svg
@@ -419,10 +419,9 @@ const Gallery = ({
           const container = galleryImgContainerRefs.current[index]?.current;
           if (container) {
             container.childNodes.forEach((el, i) => {
-              el.classList.toggle(
-                "bigb-image-visible",
-                i === galleryImgIndexes.current[index],
-              );
+              const isShown = i === galleryImgIndexes.current[index];
+              el.classList.toggle("bigb-image-visible", isShown);
+              el.classList.toggle("imageVisible", isShown);
             });
           }
         },
@@ -489,7 +488,7 @@ const Gallery = ({
       lastTriggerRef.current = galleryItemRefs.current[index]?.current || null;
       setActiveIndex(index);
       setEditActiveIndex && setEditActiveIndex(index);
-      isPopup && popupGallery.current?.classList.add("bigb-active");
+      isPopup && popupGallery.current?.classList.add("bigb-active", "active");
     },
     [gallery, enableLightbox, isPopup, setEditActiveIndex],
   );
@@ -497,7 +496,7 @@ const Gallery = ({
   useEffect(() => {
     if (isPopup && activeIndex !== null && popupGallery.current) {
       requestAnimationFrame(() => {
-        popupGallery.current?.classList.add("bigb-active");
+        popupGallery.current?.classList.add("bigb-active", "active");
       });
     }
   }, [isPopup, activeIndex]);
@@ -603,7 +602,7 @@ const Gallery = ({
     setTimeout(() => {
       setActiveIndex(null);
     }, 750);
-    popupGallery.current?.classList.remove("bigb-active");
+    popupGallery.current?.classList.remove("bigb-active", "active");
     popupImgLoadCount.current = 0;
     lastTriggerRef.current?.focus?.();
   }, []);
@@ -648,7 +647,7 @@ const Gallery = ({
     <>
       <div
         ref={galleryGridRef}
-        className={`bigb-gallery-items bigb-columns-${
+        className={`bigb-gallery-items galleryItems bigb-columns-${
           columns?.desktop || 3
         } bigb-columns-tablet-${columns?.tablet || 2} bigb-columns-mobile-${
           columns?.mobile || 1
@@ -660,7 +659,7 @@ const Gallery = ({
             <div
               key={originalIndex}
               data-item-key={`item-${originalIndex}`}
-              className={`bigb-gallery-item ${
+              className={`bigb-gallery-item galleryItem ${
                 editActiveIndex !== null && originalIndex === editActiveIndex
                   ? "bPlNowEditing"
                   : ""
@@ -742,7 +741,7 @@ const Gallery = ({
       )}
       {isPopup && enableLightbox && popupItem && (
         <div
-          className="bigb-popup"
+          className="bigb-popup popupGallery"
           ref={popupGallery}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -751,7 +750,7 @@ const Gallery = ({
           aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}>
           <div className="bigb-popup-content popupContent">
             <div
-              className={`bigb-gallery-item ${
+              className={`bigb-gallery-item galleryItem ${
                 editActiveIndex !== null && activeIndex === editActiveIndex
                   ? "nowEditing"
                   : ""
@@ -815,10 +814,10 @@ const Gallery = ({
                       }
                     />
                     {isMultiImg ? (
-                      <footer className="bigb-gallery-footer">
-                        <nav className="bigb-controls">
+                      <footer className="bigb-gallery-footer galleryFooter">
+                        <nav className="bigb-controls controls">
                           <button
-                            className="bigb-control bigb-control-arrow"
+                            className="bigb-control bigb-control-arrow control controlArrow"
                             aria-label={__("Previous image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
@@ -832,8 +831,8 @@ const Gallery = ({
                           {popupItem.images.map((_, i) => (
                             <button
                               key={i}
-                              className={`bigb-control bigb-control-dot ${
-                                i === popupImgIndex ? "bigb-control-dot-active" : ""
+                              className={`bigb-control bigb-control-dot control controlDot ${
+                                i === popupImgIndex ? "bigb-control-dot-active controlDotActive" : ""
                               }`}
                               aria-label={sprintf(
                                 /* translators: %d: image number */
@@ -848,7 +847,7 @@ const Gallery = ({
                               }></button>
                           ))}
                           <button
-                            className="bigb-control bigb-control-arrow"
+                            className="bigb-control bigb-control-arrow control controlArrow"
                             aria-label={__("Next image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
@@ -862,10 +861,10 @@ const Gallery = ({
                         </nav>
                       </footer>
                     ) : displayedItems.length > 1 ? (
-                      <footer className="bigb-gallery-footer">
-                        <nav className="bigb-controls">
+                      <footer className="bigb-gallery-footer galleryFooter">
+                        <nav className="bigb-controls controls">
                           <button
-                            className="bigb-control bigb-control-arrow"
+                            className="bigb-control bigb-control-arrow control controlArrow"
                             aria-label={__(
                               "Previous gallery item",
                               "3d-image-gallery",
@@ -876,9 +875,9 @@ const Gallery = ({
                           {displayedItems.map((item, i) => (
                             <button
                               key={i}
-                              className={`bigb-control bigb-control-dot ${
+                              className={`bigb-control bigb-control-dot control controlDot ${
                                 i === currentDisplayIndex
-                                  ? "bigb-control-dot-active"
+                                  ? "bigb-control-dot-active controlDotActive"
                                   : ""
                               }`}
                               aria-label={sprintf(
@@ -899,7 +898,7 @@ const Gallery = ({
                               }}></button>
                           ))}
                           <button
-                            className="bigb-control bigb-control-arrow"
+                            className="bigb-control bigb-control-arrow control controlArrow"
                             aria-label={__(
                               "Next gallery item",
                               "3d-image-gallery",
@@ -917,7 +916,7 @@ const Gallery = ({
           </div>
           {toastMessage && (
             <div
-              className="bigb-lightbox-toast"
+              className="bigb-lightbox-toast lightboxToast"
               style={{
                 position: "absolute",
                 bottom: "32px",

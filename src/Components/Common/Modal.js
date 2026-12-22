@@ -154,7 +154,7 @@ export const Modal = ({
 
   return (
     <div
-      className="bigb-fixed bigb-modal-container bigb-inset-0 bigb-z-50 bigb-flex bigb-items-center bigb-justify-center bigb-bg-black bigb-bg-opacity-90 bigb-transition-opacity bigb-duration-300"
+      className="bigb-fixed bigb-modal-container modal-container bigb-inset-0 bigb-z-50 bigb-flex bigb-items-center bigb-justify-center bigb-bg-black bigb-bg-opacity-90 bigb-transition-opacity bigb-duration-300"
       role="dialog"
       aria-modal="true"
       aria-label={currentImage?.title || __("Image viewer", "3d-image-gallery")}
@@ -166,7 +166,7 @@ export const Modal = ({
         className="bigb-relative bigb-max-w-5xl bigb-w-full bigb-max-h-screen bigb-overflow-hidden bigb-p-4 bigb-flex bigb-flex-col bigb-modal">
         {showCounter && totalImages > 0 && (
           <div
-            className="bigb-polaroid-modal-counter"
+            className="bigb-polaroid-modal-counter polaroid-modal-counter"
             style={{
               position: "absolute",
               top: "16px",
@@ -227,7 +227,7 @@ export const Modal = ({
         </div>
         {toastMessage && (
           <div
-            className="bigb-modal-toast"
+            className="bigb-modal-toast modalToast"
             style={{
               position: "absolute",
               bottom: "24px",
@@ -275,12 +275,12 @@ export const Modal = ({
           </button>
         </div>
 
-        <div className="bigb-text-white bigb-text-center bigb-text-content bigb-pt-4">
-          <h3 className="bigb-text-xl bigb-text-white bigb-title">
+        <div className="bigb-text-white bigb-text-center bigb-text-content text-content bigb-pt-4">
+          <h3 className="bigb-text-xl bigb-text-white bigb-title title">
             {currentImage?.title}
           </h3>
           {currentImage?.description && (
-            <p className="bigb-text-gray-300 bigb-mt-1 bigb-text-sm bigb-description">
+            <p className="bigb-text-gray-300 bigb-mt-1 bigb-text-sm bigb-description description">
               {currentImage?.description}
             </p>
           )}

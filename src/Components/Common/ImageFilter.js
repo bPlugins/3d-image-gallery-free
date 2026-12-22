@@ -16,7 +16,7 @@ const ImageFilter = ({
 
   return (
     <div
-      className="bigbFilterBar"
+      className="bigbFilterBar igFilterBar"
       style={{
         textAlign: align,
         marginBottom: margin?.bottom || "25px",
@@ -24,7 +24,7 @@ const ImageFilter = ({
     >
       <button
         type="button"
-        className={`bigbFilterBtn ${activeAlbum === "*" ? "bigb-active" : ""}`}
+        className={`bigbFilterBtn igFilterBtn ${activeAlbum === "*" ? "bigb-active active" : ""}`}
         onClick={() => setActiveAlbum("*")}
         aria-pressed={activeAlbum === "*"}
       >
@@ -37,7 +37,7 @@ const ImageFilter = ({
           <button
             key={index}
             type="button"
-            className={`bigbFilterBtn ${isCurrent ? "bigb-active" : ""}`}
+            className={`bigbFilterBtn igFilterBtn ${isCurrent ? "bigb-active active" : ""}`}
             onClick={() => setActiveAlbum(album)}
             aria-pressed={isCurrent}
           >
