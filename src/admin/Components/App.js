@@ -53,14 +53,13 @@ const App = (props) => {
           <Route
             path="settings"
             element={
-              <>
+              <Settings
+                {...props}
+                ajaxAction="bigbSaveUninstallOption"
+                cleanupItems={[__("Plugin settings and options", "3d-image-gallery"), __("Cached image sizes", "3d-image-gallery")]}
+              >
                 <GoogleFontsSetting {...props} ajaxAction="bigbSaveGoogleFonts" />
-                <Settings
-                  {...props}
-                  ajaxAction="bigbSaveUninstallOption"
-                  cleanupItems={[__("Plugin settings and options", "3d-image-gallery"), __("Cached image sizes", "3d-image-gallery")]}
-                />
-              </>
+              </Settings>
             }
           />
 
