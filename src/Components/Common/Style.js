@@ -1,5 +1,6 @@
 import { safeStyleHtml } from "../../utils/sanitizeStyleTag";
 import { cssSafeAttributes } from "../../utils/cssSafeAttributes";
+import { cssSafeId } from "../../utils/cssSafeId";
 import {
   getBackgroundCSS,
   getShadowCSS,
@@ -15,7 +16,8 @@ import {
 // Empty until the site owner turns Google Fonts on (see utils/googleFonts.js).
 const googleFontLink = (typo) => getTypoCSS("", typo)?.googleFontLink || "";
 
-const Style = ({ attributes: savedAttributes, clientId }) => {
+const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
+  const clientId = cssSafeId(rawId);
   const {
     gallery = [],
     itemHeight,
