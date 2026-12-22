@@ -19,6 +19,8 @@ const REPLACEMENTS = {
 	// Pricing tab (a bare #pricing never matched a route of the hash router).
 	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",
 	"{isPremium && crownIcon}": "",
+	// No crown beside the upgrade link; a crown reads as a locked feature.
+	"{crownIcon}": "",
 	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
 	"href='#pricing'": "href='#/pricing'",
 };

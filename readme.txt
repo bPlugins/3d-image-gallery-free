@@ -262,6 +262,7 @@ This plugin uses the following third-party libraries:
 * Fix: The lightbox item has its own id, so no id appears twice on the page.
 * Tweak: Gallery posts no longer show in the site search.
 * Fix: The uninstall setting says that your galleries are kept.
+* Tweak: The upgrade link on the Welcome tab no longer shows a crown icon.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
