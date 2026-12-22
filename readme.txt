@@ -218,7 +218,7 @@ This plugin uses the following third-party libraries:
 * Sample photos - [WordPress Photo Directory](https://wordpress.org/photos/), CC0 (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
-* [Immer](https://github.com/immerjs/immer) 11.2.15 - MIT License (compiled into the block editor script).
+* [Immer](https://github.com/immerjs/immer) 11.2.16 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
