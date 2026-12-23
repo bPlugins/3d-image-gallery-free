@@ -42,8 +42,8 @@ export const migrateStyleOneAttributes = (attributes) => {
   const updatedStyles = { ...styles };
   let needsUpdate = false;
 
-  // Ensure card object exists
-  if (!updatedStyles.card) {
+  // A missing or broken card starts empty. Writing into a text stops the block.
+  if (!updatedStyles.card || "object" !== typeof updatedStyles.card) {
     updatedStyles.card = {};
     needsUpdate = true;
   }
@@ -72,7 +72,7 @@ export const needsMigration = (attributes) => {
     return false;
   }
 
-  if (!styles.card) {
+  if (!styles.card || "object" !== typeof styles.card) {
     return true;
   }
 

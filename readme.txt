@@ -234,6 +234,7 @@ This plugin uses the following third-party libraries:
 
 = 2.4.6 - 20 December 2026 =
 * Fix: A broken card value in a gallery no longer stops the page from loading.
+* Fix: A broken card value no longer stops the block from opening in the editor.
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Tweak: The Google Fonts setting is now a switch inside the Settings page.
 * Security: Gallery style values saved in a post are checked before they are printed as CSS.
