@@ -213,7 +213,7 @@ They make no requests on their own: the plans and features on the Pricing pages 
 This plugin uses the following third-party libraries:
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
-* [Lucide](https://lucide.dev) icons via lucide-react 1.94.0 - ISC License (bundled in the block scripts, used in the lightbox).
+* [Lucide](https://lucide.dev) icons via lucide-react 1.95.0 - ISC License (bundled in the block scripts, used in the lightbox).
 * [date-fns](https://github.com/date-fns/date-fns) 4.4.0 - MIT License (bundled in the block editor script, used to show image dates).
 * Sample photos - [WordPress Photo Directory](https://wordpress.org/photos/), CC0 (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).

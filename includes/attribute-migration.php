@@ -134,8 +134,8 @@ function bigb_free_get_seo_images($attributes) {
             if (empty($item['url']) || !is_string($item['url']) || 0 === strpos($item['url'], 'data:')) {
                 continue;
             }
-            $title   = isset($item['title']) ? (string) $item['title'] : '';
-            $caption = isset($item['description']) && '' !== $item['description']
+            $title   = isset($item['title']) && is_scalar($item['title']) ? (string) $item['title'] : '';
+            $caption = isset($item['description']) && is_scalar($item['description']) && '' !== $item['description']
                 ? (string) $item['description']
                 : $title;
             $images[] = array(
@@ -156,8 +156,8 @@ function bigb_free_get_seo_images($attributes) {
         : array();
 
     foreach ($gallery as $card) {
-        $title    = isset($card['title']) ? (string) $card['title'] : '';
-        $subtitle = isset($card['subtitle']) ? (string) $card['subtitle'] : '';
+        $title    = isset($card['title']) && is_scalar($card['title']) ? (string) $card['title'] : '';
+        $subtitle = isset($card['subtitle']) && is_scalar($card['subtitle']) ? (string) $card['subtitle'] : '';
         $caption  = trim($title . ('' !== $subtitle ? ' - ' . $subtitle : ''));
         $urls     = isset($card['images']) && is_array($card['images']) ? $card['images'] : array();
 
