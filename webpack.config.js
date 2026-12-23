@@ -83,15 +83,16 @@ const dropProOnlyStyles = {
 };
 
 // bpl-tools styles for components this plugin does not use (media picker, custom popover,
-// url input, rate box, video modal, demos gallery, unused spacing and tab sizes).
-// Their markup is never rendered here.
+// url input, rate box, video modal and tutorial button, demos gallery, unused spacing, tab and
+// button variants, billing cycle tabs). Their markup is never rendered here. The cycle tabs show
+// only if the first price in src/admin/utils/product.js gets more than a lifetime price.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|gap\d+|m[lr]\d+|mt(?:0|3|30|35)|mb(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|gap\d+|m[lr]\d+|mt(?:0|3|30|35)|mb(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   AtRule: {
     keyframes: (atRule) => {
-      if (/^bPlVideo(FadeIn|Pop)$/.test(atRule.params)) {
+      if (/^bPlVideo(FadeIn|Pop|BtnSlideIn(Left|Right))$/.test(atRule.params)) {
         atRule.remove();
       }
     },
@@ -184,10 +185,15 @@ class AssetPhpGuard {
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
-  // bpl-tools has its own immer copy; one copy is bundled, the plugin's.
+  // bpl-tools has its own copies of immer and dnd-kit; the plugin's are bundled, so the
+  // versions are fixed by its lock file.
   resolve: {
     ...defaultConfig.resolve,
-    alias: { ...defaultConfig.resolve?.alias, immer: path.resolve(__dirname, "node_modules/immer") },
+    alias: {
+      ...defaultConfig.resolve?.alias,
+      immer: path.resolve(__dirname, "node_modules/immer"),
+      "@dnd-kit": path.resolve(__dirname, "node_modules/@dnd-kit"),
+    },
   },
   entry: {
     ...defaultConfig.entry(),

@@ -1,4 +1,4 @@
-=== Image Gallery Block – Showcase Photos in Stunning Responsive Grids ===
+=== Image Gallery Block ===
 Contributors: bplugins, himur98, abuhayat
 Tags: gallery, image gallery, photo gallery, portfolio, lightbox
 Tested up to: 7.2
@@ -192,7 +192,7 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.1.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag named `v` plus your installed version, for example `git checkout v2.4.4`. Exceptions: 2.4.2 and 2.2.x have no matching commit, 2.4.5 is commit 67f85cf, 2.4.4 and 2.4.1 match their tags, 2.4.3 is commit 708f10e, and 2.4.0 and 2.3.0 differ from commits 604201f and 6699b25 only in the header of index.php
+1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag named `v` plus your installed version, for example `git checkout v2.4.4`. Exceptions: 2.1.5 and older, 2.2.x and 2.4.2 have no matching commit, 2.4.5 is commit 67f85cf, 2.4.4 and 2.4.1 match their tags, 2.4.3 is commit 708f10e, and 2.4.0 and 2.3.0 differ from commits 604201f and 6699b25 only in the header of index.php
 2. Clone bpl-tools next to it, check out its tag with `git checkout v3.1.2`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`

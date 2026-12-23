@@ -129,7 +129,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             </PanelRow>
             <NumberControl
               style={{ width: "100%" }}
-              id="columns-select"
+              id="bigb-columns-select"
               value={styles?.columns?.[device]}
               onChange={(cols) => {
                 setAttributes({

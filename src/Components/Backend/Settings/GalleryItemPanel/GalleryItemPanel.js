@@ -181,7 +181,7 @@ const GalleryPanel = ({
             <div className="bigb-item-date-section">
               <SelectControl
                 label={__("Date Format", "3d-image-gallery")}
-                id={`format-select-${index}`}
+                id={`bigb-format-select-${index}`}
                 value={dateFormat}
                 options={formatOptions}
                 onChange={handleFormatChange}
