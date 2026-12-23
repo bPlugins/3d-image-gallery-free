@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T02:15:24+00:00\n"
+"POT-Creation-Date: 2026-12-23T03:52:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -608,6 +608,26 @@ msgid "Tweak: The upgrade link on the Welcome tab no longer shows a crown icon."
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Fix: The Columns box of the Polaroid style shows the number you set."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Removed two shadow buttons that did nothing on the Default gallery."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A Slide Speed of 0 no longer makes the images change non stop."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Activating the plugin from another screen or app no longer redirects a later admin page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Removed a few more unused styles and settings."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Tweak: Added an offers page to the plugin menu."
 msgstr ""
 
@@ -729,34 +749,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Add: New Admin Dashboard UI with improved layout and user experience."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Access premium gallery styles (Style Two, Style Three, Style Four, Style Five, Style Six, Style Seven) for diverse layouts."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Add, remove, and sort images with a sortable design for premium styles."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Customize title font, color, margin, overlay, and padding for Style Two, Style Three, Style Four, Style Five."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Set image border radius, overlay color, shadow, hover shadow, size, and gap for Style Two, Style Three, Style Five, Style Six."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Adjust card border radius, shadow, width, height, gap, and alignment for Style Four."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Configure button icons, colors, border radius, size, and positioning for Style Seven."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Customize container background, border radius, margin, padding, width, height, and slider height for premium styles."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1683,10 +1675,6 @@ msgid "All"
 msgstr ""
 
 #: build/index.js
-msgid "Shadow:"
-msgstr ""
-
-#: build/index.js
 msgid "Horizontal Offset:"
 msgstr ""
 
@@ -1712,10 +1700,6 @@ msgstr ""
 
 #: build/index.js
 msgid "Shadow Inset?"
-msgstr ""
-
-#: build/index.js
-msgid "Add New Shadow"
 msgstr ""
 
 #: build/index.js
@@ -2504,6 +2488,14 @@ msgstr ""
 
 #: build/index.js
 msgid "None"
+msgstr ""
+
+#: build/index.js
+msgid "Shadow:"
+msgstr ""
+
+#: build/index.js
+msgid "Add New Shadow"
 msgstr ""
 
 #: build/index.js

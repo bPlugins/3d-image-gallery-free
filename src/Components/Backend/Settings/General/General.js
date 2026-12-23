@@ -749,7 +749,7 @@ const General = ({
             <RangeControl
               value={slideSpeed}
               onChange={(val) => setAttributes({ slideSpeed: val })}
-              min={0}
+              min={0.5}
               max={10}
               step={0.01}
               beforeIcon="slides"

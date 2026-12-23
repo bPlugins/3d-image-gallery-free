@@ -86,7 +86,7 @@ const dropProOnlyStyles = {
 // url input, rate box, video modal, demos gallery, unused spacing and tab sizes).
 // Their markup is never rendered here.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|gap\d+|m[lr]\d+|mt(?:0|3|30|35)|mb(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|gap\d+|m[lr]\d+|mt(?:0|3|30|35)|mb(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   AtRule: {

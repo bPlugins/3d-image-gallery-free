@@ -88,6 +88,10 @@ export const dashboardInfo = (info) => {
           __("Fix: The uninstall setting says that your galleries are kept.", "3d-image-gallery"),
           __("Tweak: The upgrade link on the Welcome tab no longer shows a crown icon.", "3d-image-gallery"),
           __("Fix: The Columns box of the Polaroid style shows the number you set.", "3d-image-gallery"),
+          __("Fix: Removed two shadow buttons that did nothing on the Default gallery.", "3d-image-gallery"),
+          __("Fix: A Slide Speed of 0 no longer makes the images change non stop.", "3d-image-gallery"),
+          __("Fix: Activating the plugin from another screen or app no longer redirects a later admin page.", "3d-image-gallery"),
+          __("Tweak: Removed a few more unused styles and settings.", "3d-image-gallery"),
         ],
       },
       {

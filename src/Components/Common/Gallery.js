@@ -403,6 +403,9 @@ const Gallery = ({
     galleryImgLoadCountRefs.current.push({ current: 0 });
   }
 
+  // A saved 0 would change images non-stop, so it uses the default.
+  const slideDelay = (slideSpeed > 0 ? slideSpeed : 3) * 1000;
+
   useEffect(() => {
     const intervals = [];
 
@@ -425,12 +428,12 @@ const Gallery = ({
             });
           }
         },
-        slideSpeed * 1000 + index * 200,
+        slideDelay + index * 200,
       );
     });
 
     return () => intervals.forEach(clearInterval);
-  }, [gallery, slideSpeed]);
+  }, [gallery, slideDelay]);
 
   const { start: startPopupInterval } = useInterval(
     () => {
@@ -438,7 +441,7 @@ const Gallery = ({
         currentIndex >= activeItemImgLength.current - 1 ? 0 : currentIndex + 1,
       );
     },
-    slideSpeed * 1000,
+    slideDelay,
     0,
   );
 

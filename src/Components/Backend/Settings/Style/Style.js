@@ -69,14 +69,12 @@ const Style = ({ setAttributes, attributes, device }) => {
                 label={__("Shadow", "3d-image-gallery")}
                 value={galleryShadow}
                 onChange={(val) => setAttributes({ shadow: val })}
-                defaults={[
-                  {
-                    vOffset: "4px",
-                    blur: "4px",
-                    spreed: "0px",
-                    color: "#000a1459",
-                  },
-                ]}
+                defaults={{
+                  vOffset: "4px",
+                  blur: "4px",
+                  spreed: "0px",
+                  color: "#000a1459",
+                }}
               />
 
               <CustomShadowControl

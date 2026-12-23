@@ -86,7 +86,7 @@ if ( $bigb_pro_active ) {
 		 */
 		function onActivation( $network_wide = false ) {
 			// Only the first single-site activation redirects.
-			if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || get_option( 'bigb_redirected_once' ) ) {
+			if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || get_option( 'bigb_redirected_once' ) ) {
 				return;
 			}
 			update_option( 'bigb_activation_redirect', true );
