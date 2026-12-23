@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T04:56:24+00:00\n"
+"POT-Creation-Date: 2026-12-23T02:15:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -359,23 +359,23 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:167
+#: includes/review-notice.php:166
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:172
+#: includes/review-notice.php:171
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:174
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:175
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:177
+#: includes/review-notice.php:176
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -404,11 +404,35 @@ msgid "Could not save the setting."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Load Google Fonts for typography (sends visitor IP to Google)"
+msgid "Google Fonts"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Off by default. When off, a chosen font family still applies and falls back to the system fonts."
+msgid "Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fonts load from Google"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "System fonts are used"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Saving..."
 msgstr ""
 
 #: build/admin/dashboard.js

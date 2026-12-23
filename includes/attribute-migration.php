@@ -81,13 +81,12 @@ function bigb_free_migrate_style_one_attributes($attributes) {
         return $attributes;
     }
 
-    // Ensure styles array exists
-    if (!isset($attributes['styles'])) {
+    // Missing or broken values start empty. Writing into a text or number stops the page.
+    if (!isset($attributes['styles']) || !is_array($attributes['styles'])) {
         $attributes['styles'] = [];
     }
 
-    // Ensure card object exists
-    if (!isset($attributes['styles']['card'])) {
+    if (!isset($attributes['styles']['card']) || !is_array($attributes['styles']['card'])) {
         $attributes['styles']['card'] = [];
     }
 

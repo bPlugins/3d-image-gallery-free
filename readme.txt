@@ -179,7 +179,7 @@ Please report security vulnerabilities found in the source code of the Image Gal
 The non-minified source code for this plugin is available on our public repository:
 [GitHub Repository](https://github.com/bPlugins/3d-image-gallery-free)
 
-Releases are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Version 2.4.2 has no tag. Version 2.4.5 on WordPress.org was built from the files of commit 67f85cf, and the tag v2.4.5 points at a later commit.
+From 2.4.6 on, each release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag. Tags of older versions may not match the released files exactly. Version 2.4.5 on WordPress.org was built from the files of commit 67f85cf.
 
 == Build Process ==
 
@@ -229,6 +229,7 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.4.6 - 20 December 2026 =
+* Fix: A broken card value in a gallery no longer stops the page from loading.
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Tweak: The Google Fonts setting is now a switch inside the Settings page.
 * Security: Gallery style values saved in a post are checked before they are printed as CSS.
