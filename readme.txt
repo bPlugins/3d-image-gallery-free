@@ -175,6 +175,10 @@ Please report security vulnerabilities found in the source code of the Image Gal
 3. Polaroid Photo Gallery
 4. Masonry Image Gallery (Pro)
 5. Hexagonal Gallery Layout (Pro)
+6. Dynamic Motion Gallery (Pro)
+7. 3D Parallax Gallery (Pro)
+8. 3D Slider Gallery (Pro)
+9. Image Carousel Slider (Pro)
 
 == Source Code ==
 
