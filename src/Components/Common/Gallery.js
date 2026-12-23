@@ -758,11 +758,7 @@ const Gallery = ({
           aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}>
           <div className={`bigb-popup-content ${legacy("popupContent")}`}>
             <div
-              className={`bigb-gallery-item ${legacy("galleryItem")} ${
- editActiveIndex !== null && activeIndex === editActiveIndex
- ? "bigb-now-editing"
- : ""
- }`}
+              className={`bigb-gallery-item ${legacy("galleryItem")}`}
               id={`bigb-lightbox-item-${clientId}-${activeIndex}`}
               ref={popupGalleryItem}>
               <GalleryImages

@@ -53,6 +53,9 @@ export const dashboardInfo = (info) => {
         version: "2.4.6 - 20 Dec 26",
         type: "update",
         list: [
+          __("Fix: A broken card value in a gallery no longer stops the page from loading.", "3d-image-gallery"),
+          __("Security: Text typed into block markup can no longer add its own CSS to the page.", "3d-image-gallery"),
+          __("Tweak: The Google Fonts setting is now a switch inside the Settings page.", "3d-image-gallery"),
           __("Security: Gallery style values saved in a post are checked before they are printed as CSS.", "3d-image-gallery"),
           __("Fix: The first-activation redirect to the dashboard no longer fires during background requests or WP-CLI.", "3d-image-gallery"),
           __("Fix: Dashboard texts can now be translated.", "3d-image-gallery"),
@@ -74,7 +77,7 @@ export const dashboardInfo = (info) => {
           __("Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard.", "3d-image-gallery"),
           __("Tweak: The Free and Pro feature lists name what each version really has.", "3d-image-gallery"),
           __("Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.", "3d-image-gallery"),
-          __("Tweak: New installs use only bigb- class names. Sites that already use the gallery keep the old names too.", "3d-image-gallery"),
+          __("Tweak: New single site installs use only bigb- class names. Sites that already use the gallery keep the old names too.", "3d-image-gallery"),
           __("Tweak: Updated lucide-react, immer, date-fns and React Router.", "3d-image-gallery"),
           __("Fix: Changing the date format keeps dates like 25/12/2026 correct.", "3d-image-gallery"),
           __("Fix: The \"Link copied\" message shows only after the link was really copied.", "3d-image-gallery"),
@@ -93,6 +96,7 @@ export const dashboardInfo = (info) => {
           __("Fix: A Slide Speed of 0 no longer makes the images change non stop.", "3d-image-gallery"),
           __("Fix: Activating the plugin from another screen or app no longer redirects a later admin page.", "3d-image-gallery"),
           __("Tweak: Removed a few more unused styles and settings.", "3d-image-gallery"),
+          __("Fix: The dashboard menu stays visible on laptop screens.", "3d-image-gallery"),
         ],
       },
       {

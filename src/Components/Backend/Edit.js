@@ -225,7 +225,6 @@ const Edit = (props) => {
 export default withSelect((select) => {
   const editor = select("core/editor");
   return {
-    isEditorSidebarOpened: !!select("core/edit-post")?.isEditorSidebarOpened(),
     device: editor?.getDeviceType?.()?.toLowerCase(),
     currentPostId: editor?.getCurrentPostId?.(),
     currentPostType: editor?.getCurrentPostType?.(),

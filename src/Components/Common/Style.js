@@ -145,8 +145,7 @@ ${gallerySl} .bigb-gallery-items {
             }
             ` : ""}
 
-            ${gallerySl} .bigb-gallery-item:hover,
-            ${gallerySl} .bigb-gallery-item.bigb-now-editing {
+            ${gallerySl} .bigb-gallery-item:hover {
               box-shadow: ${getShadowCSS(galleryHoverShadow)};
             }
 

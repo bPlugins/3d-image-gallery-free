@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T05:16:07+00:00\n"
+"POT-Creation-Date: 2026-12-23T05:31:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -472,6 +472,18 @@ msgid "The Image Gallery Block Plugin for WordPress allows you to create beautif
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Fix: A broken card value in a gallery no longer stops the page from loading."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Text typed into block markup can no longer add its own CSS to the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The Google Fonts setting is now a switch inside the Settings page."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Security: Gallery style values saved in a post are checked before they are printed as CSS."
 msgstr ""
 
@@ -556,7 +568,7 @@ msgid "Tweak: Smaller stylesheet, the Pro layout styles are no longer in the fre
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Tweak: New installs use only bigb- class names. Sites that already use the gallery keep the old names too."
+msgid "Tweak: New single site installs use only bigb- class names. Sites that already use the gallery keep the old names too."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -629,6 +641,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: Removed a few more unused styles and settings."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The dashboard menu stays visible on laptop screens."
 msgstr ""
 
 #: build/admin/dashboard.js
