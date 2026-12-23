@@ -173,6 +173,8 @@ Please report security vulnerabilities found in the source code of the Image Gal
 1. Image Gallery Block Settings
 2. Responsive Image Gallery
 3. Polaroid Photo Gallery
+4. Masonry Image Gallery (Pro)
+5. Hexagonal Gallery Layout (Pro)
 
 == Source Code ==
 
