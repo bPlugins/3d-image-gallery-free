@@ -26,7 +26,6 @@ const Style = ({ setAttributes, attributes, device }) => {
     title,
     description,
     container,
-    columns,
     shadow,
     hoverShadow,
     date,
@@ -133,7 +132,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             <NumberControl
               style={{ width: "100%" }}
               id="columns-select"
-              value={columns?.[device]}
+              value={styles?.columns?.[device]}
               onChange={(cols) => {
                 setAttributes({
                   styles: updateData(styles, cols, "columns", device),

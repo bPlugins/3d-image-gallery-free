@@ -87,6 +87,7 @@ export const dashboardInfo = (info) => {
           __("Tweak: Gallery posts no longer show in the site search.", "3d-image-gallery"),
           __("Fix: The uninstall setting says that your galleries are kept.", "3d-image-gallery"),
           __("Tweak: The upgrade link on the Welcome tab no longer shows a crown icon.", "3d-image-gallery"),
+          __("Fix: The Columns box of the Polaroid style shows the number you set.", "3d-image-gallery"),
         ],
       },
       {
@@ -205,16 +206,6 @@ export const dashboardInfo = (info) => {
         type: "update",
       },
     ],
-    proFeatures: [
-      __("Access premium gallery styles (Style Two, Style Three, Style Four, Style Five, Style Six, Style Seven) for diverse layouts.", "3d-image-gallery"),
-      __("Add, remove, and sort images with a sortable design for premium styles.", "3d-image-gallery"),
-      __("Customize title font, color, margin, overlay, and padding for Style Two, Style Three, Style Four, Style Five.", "3d-image-gallery"),
-      __("Set image border radius, overlay color, shadow, hover shadow, size, and gap for Style Two, Style Three, Style Five, Style Six.", "3d-image-gallery"),
-      __("Adjust card border radius, shadow, width, height, gap, and alignment for Style Four.", "3d-image-gallery"),
-      __("Configure button icons, colors, border radius, size, and positioning for Style Seven.", "3d-image-gallery"),
-      __("Customize container background, border radius, margin, padding, width, height, and slider height for premium styles.", "3d-image-gallery"),
-    ],
-
     startButton: {
       label: __("Start Now", "3d-image-gallery"),
       url: `${adminUrl}post-new.php?post_type=page&title=Image Gallery Block&content=<!-- wp:bigb/image-gallery {"cId":"20fab628-8"} /-->&nonce=${nonce}`,
