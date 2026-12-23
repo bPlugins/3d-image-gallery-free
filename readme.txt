@@ -188,7 +188,7 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.1.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`
+1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of this version with `git checkout v2.4.6`. Older releases: 2.4.5 is commit 67f85cf, 2.4.4 and 2.4.1 match their tags, 2.4.3 is commit 708f10e, and 2.4.0 and 2.3.0 differ from commits 604201f and 6699b25 only in the header of index.php
 2. Clone bpl-tools next to it, check out its tag with `git checkout v3.1.2`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
@@ -249,6 +249,7 @@ This plugin uses the following third-party libraries:
 * Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard.
 * Tweak: The Free and Pro feature lists name what each version really has.
 * Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.
+* Tweak: New installs use only bigb- class names. Sites that already use the gallery keep the old names too.
 * Tweak: Updated lucide-react, immer, date-fns and React Router.
 * Fix: Changing the date format keeps dates like 25/12/2026 correct.
 * Fix: The "Link copied" message shows only after the link was really copied.

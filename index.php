@@ -85,11 +85,36 @@ if ( $bigb_pro_active ) {
 		 * Set a flag so we know a redirect is needed on the next admin page load.
 		 */
 		function onActivation( $network_wide = false ) {
+			if ( ! $network_wide ) {
+				$this->chooseClassNames();
+			}
+
 			// Only the first single-site activation redirects.
 			if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || get_option( 'bigb_redirected_once' ) ) {
 				return;
 			}
 			update_option( 'bigb_activation_redirect', true );
+		}
+
+		// Only a site that never used the gallery goes without the old class names. No saved choice keeps them.
+		function chooseClassNames() {
+			if ( get_option( 'bigb_redirected_once' ) || get_option( 'bigb_schema' ) ) {
+				return;
+			}
+
+			global $wpdb;
+			$like = '%' . $wpdb->esc_like( 'wp:bigb/image-gallery' ) . '%';
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one look on activation.
+			$used = $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE post_content LIKE %s UNION SELECT 1 FROM {$wpdb->options} WHERE option_name = 'widget_block' AND option_value LIKE %s LIMIT 1", $like, $like ) );
+			if ( ! $used ) {
+				add_option( 'bigb_legacy_classes', 0 );
+			}
+		}
+
+		// The block scripts print the old class names unless this says otherwise.
+		function classNamesFlag() {
+			$legacy = apply_filters( 'bigb_legacy_class_names', (bool) get_option( 'bigb_legacy_classes', true ) );
+			return $legacy ? '' : 'window.bigbLegacyClasses=false;';
 		}
 
 		/**
@@ -155,7 +180,7 @@ if ( $bigb_pro_active ) {
 			$block = register_block_type(__DIR__ . '/build');
 			if ( $block ) {
 				foreach ( $block->editor_script_handles as $handle ) {
-					wp_add_inline_script( $handle, bigbSubMenu::googleFontsFlag( true ), 'before' );
+					wp_add_inline_script( $handle, bigbSubMenu::googleFontsFlag( true ) . $this->classNamesFlag(), 'before' );
 				}
 			}
 
@@ -174,7 +199,7 @@ if ( $bigb_pro_active ) {
 					true
 				);
 				wp_set_script_translations('bigb-image-gallery-view', '3d-image-gallery', BIGB_DIR_PATH . 'languages');
-				wp_add_inline_script( 'bigb-image-gallery-view', bigbSubMenu::googleFontsFlag(), 'before' );
+				wp_add_inline_script( 'bigb-image-gallery-view', bigbSubMenu::googleFontsFlag() . $this->classNamesFlag(), 'before' );
 			}
 		}
 	}

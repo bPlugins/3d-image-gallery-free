@@ -29,7 +29,7 @@ $primaryColor: #146ef5;
     gap: 11px;
   }
 
-  .bPlPanelBody .chooseStyle {
+  .bPlPanelBody .bigb-choose-style {
     margin-top: 16px;
     margin-bottom: 20px;
   }
@@ -48,15 +48,15 @@ $primaryColor: #146ef5;
     padding: 0px 12px !important;
   }
 
-  .bPlPanelBody .addRemoveItems {
+  .bPlPanelBody .bigb-add-remove-items {
     // padding: 0;
   }
 
-  .bPlPanelBody .editItem {
+  .bPlPanelBody .bigb-edit-item {
     margin-top: 3px;
     margin-bottom: 15px;
 
-    .editItemHeading {
+    .bigb-edit-item-heading {
       font-weight: 600;
       color: $primaryColor;
     }
@@ -121,7 +121,7 @@ $primaryColor: #146ef5;
   }
 
   /* Bulk Add Button Group */
-  .bulkAddItem {
+  .bigb-bulk-add-item {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -186,7 +186,7 @@ $primaryColor: #146ef5;
     }
   }
 
-  .bPlPanelBody .editItem > .addItem {
+  .bPlPanelBody .bigb-edit-item > .addItem {
     margin-bottom: 16px;
   }
 }
@@ -239,7 +239,7 @@ $primaryColor: #146ef5;
     color: #146ef5;
   }
 
-  .bPlButton {
+  .bigb-load-more {
     justify-content: center;
     width: 100%;
     margin: 0 !important;

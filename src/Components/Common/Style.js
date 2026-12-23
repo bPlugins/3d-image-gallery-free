@@ -1,3 +1,4 @@
+import { styleClass } from "../../utils/legacyClass";
 import { safeStyleHtml } from "../../utils/sanitizeStyleTag";
 import { cssSafeAttributes } from "../../utils/cssSafeAttributes";
 import { cssSafeId } from "../../utils/cssSafeId";
@@ -36,6 +37,7 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
     filterBtnColors,
     filterBtnActiveColors,
     filterBtnTypo,
+    columns: galleryColumns,
   } = cssSafeAttributes(savedAttributes) || {};
 
   const {
@@ -62,7 +64,7 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
   const mainSl = `#bigbImageGallery-${clientId}`;
 
   // Polaroid layout
-  const polaroidMainBlockSl = `${mainSl} .bigbImageGallery.${styleSl} .bigb-polaroid-gallery`;
+  const polaroidMainBlockSl = `${mainSl} .bigbImageGallery.${styleClass(styleSl)} .bigb-polaroid-gallery`;
   const polaroidWrapperSl = `${polaroidMainBlockSl} .bigb-polaroid-wrapper`;
   const polaroidContainerSl = `${polaroidWrapperSl} .bigb-polaroid-container`;
   const polaroidImageSl = `${polaroidContainerSl} .bigb-polaroid-image`;
@@ -73,6 +75,20 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
   const modalTextContentSl = `${polaroidMainBlockSl} .bigb-modal-container .bigb-modal .bigb-text-content`;
   const modalTitleSl = `${modalTextContentSl} .bigb-title`;
   const modalDescriptionSl = `${modalTextContentSl} .bigb-description`;
+
+  // The stylesheet covers up to 6 columns. Galleries saved with more get their rule here.
+  const extraColumnsCSS = [
+    ["desktop", "", "not all and (max-width: 768px)"],
+    ["tablet", "-tablet", "(min-width: 576.02px) and (max-width: 768px)"],
+    ["mobile", "-mobile", "(max-width: 576px)"],
+  ]
+    .map(([device, suffix, media]) => {
+      const count = Number(galleryColumns?.[device]);
+      return count > 6
+        ? `@media ${media} { ${gallerySl} .bigb-gallery-items.bigb-columns${suffix}-${count} { grid-template-columns: repeat(${count}, minmax(0, 1fr)); } }`
+        : "";
+    })
+    .join("");
 
   const shadowValue =
     shadow?.map((s) => getShadowCSS(s, "box")).join(", ") || "none";
@@ -111,6 +127,8 @@ ${getTypoCSS(polaroidTitleSl, title?.typography)?.styles}
           ?.styles
       }
 
+${extraColumnsCSS}
+
 ${gallerySl} .bigb-gallery-items {
               grid-gap: ${rowGap} ${columnGap};
             }
@@ -128,7 +146,7 @@ ${gallerySl} .bigb-gallery-items {
             ` : ""}
 
             ${gallerySl} .bigb-gallery-item:hover,
-            ${gallerySl} .bigb-gallery-item.nowEditing {
+            ${gallerySl} .bigb-gallery-item.bigb-now-editing {
               box-shadow: ${getShadowCSS(galleryHoverShadow)};
             }
 

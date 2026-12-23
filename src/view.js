@@ -1,3 +1,4 @@
+import { legacy, styleClass } from "./utils/legacyClass";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.scss";
@@ -25,7 +26,7 @@ const FrontendGallery = ({ attributes }) => {
       <Style attributes={attributes} clientId={cId} />
 
       {styleSl === "styleDefault" && (
-        <div className={`bigbImageGallery ${styleSl}`}>
+        <div className={`bigbImageGallery ${styleClass(styleSl)} ${legacy(styleSl)}`}>
           <ImageFilter
             albums={albums}
             filter={filter}

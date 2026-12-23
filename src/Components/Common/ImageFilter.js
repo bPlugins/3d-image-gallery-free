@@ -1,3 +1,4 @@
+import { legacy } from "../../utils/legacyClass";
 import React from "react";
 import { __ } from "@wordpress/i18n";
 
@@ -16,7 +17,7 @@ const ImageFilter = ({
 
   return (
     <div
-      className="bigbFilterBar igFilterBar"
+      className={`bigbFilterBar ${legacy("igFilterBar")}`}
       style={{
         textAlign: align,
         marginBottom: margin?.bottom || "25px",
@@ -24,7 +25,7 @@ const ImageFilter = ({
     >
       <button
         type="button"
-        className={`bigbFilterBtn igFilterBtn ${activeAlbum === "*" ? "bigb-active active" : ""}`}
+        className={`bigbFilterBtn ${legacy("igFilterBtn")} ${activeAlbum === "*" ? `bigb-active ${legacy("active")}` : ""}`}
         onClick={() => setActiveAlbum("*")}
         aria-pressed={activeAlbum === "*"}
       >
@@ -37,7 +38,7 @@ const ImageFilter = ({
           <button
             key={index}
             type="button"
-            className={`bigbFilterBtn igFilterBtn ${isCurrent ? "bigb-active active" : ""}`}
+            className={`bigbFilterBtn ${legacy("igFilterBtn")} ${isCurrent ? `bigb-active ${legacy("active")}` : ""}`}
             onClick={() => setActiveAlbum(album)}
             aria-pressed={isCurrent}
           >

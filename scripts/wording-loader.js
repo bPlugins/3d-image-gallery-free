@@ -32,5 +32,7 @@ module.exports = function wordingLoader(source) {
 	for (const [from, to] of Object.entries(REPLACEMENTS)) {
 		out = out.split(from).join(to);
 	}
+	// Never shown here, and a crown reads as a locked feature.
+	out = out.replace( /export const (crownIcon|upgradeProIcon) = <svg[\s\S]*?<\/svg>;/g, 'export const $1 = null;' );
 	return out;
 };

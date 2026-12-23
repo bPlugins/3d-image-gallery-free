@@ -1,3 +1,4 @@
+import { legacy, legacyList } from "../../utils/legacyClass";
 import React, {
   useState,
   useEffect,
@@ -59,14 +60,14 @@ const GalleryImages = ({
   location = "gallery",
 }) => (
   <div
-    className="bigb-gallery-images galleryImages"
+    className={`bigb-gallery-images ${legacy("galleryImages")}`}
     ref={container}
     style={{ position: "relative" }}>
     {images?.length > 0 &&
       images.map((image, i) => (
         <img
           key={i}
-          className={imgIndex === i ? "bigb-image-visible imageVisible" : ""}
+          className={imgIndex === i ? `bigb-image-visible ${legacy("imageVisible")}` : ""}
           src={image}
           {...responsiveProps({ responsive }, image, sizes)}
           alt={resolveAlt(
@@ -78,7 +79,7 @@ const GalleryImages = ({
           onLoad={() => {
             loadCount.current++;
             if (loadCount.current === images.length) {
-              container.current?.classList.add("bigb-gallery-images-loaded", "galleryImagesLoaded");
+              container.current?.classList.add("bigb-gallery-images-loaded", ...legacyList("galleryImagesLoaded"));
               wrapper.current
                 ?.querySelector(".bigb-gallery-loader")
                 ?.classList.remove("bigb-visible", "visible");
@@ -91,9 +92,9 @@ const GalleryImages = ({
 );
 
 const GalleryLoader = () => (
-  <span className="bigb-gallery-loader galleryLoader bigb-visible visible">
+  <span className={`bigb-gallery-loader bigb-visible ${legacy("galleryLoader visible")}`}>
     {[...Array(5)].map((_, i) => (
-      <span key={i} className="bigb-bar bar"></span>
+      <span key={i} className={`bigb-bar ${legacy("bar")}`}></span>
     ))}
   </span>
 );
@@ -109,14 +110,14 @@ const GalleryHeader = ({
   onDownload,
   onShare,
 }) => (
-  <header className="bigb-gallery-header galleryHeader">
-    <div className="bigb-gallery-headings galleryHeadings">
+  <header className={`bigb-gallery-header ${legacy("galleryHeader")}`}>
+    <div className={`bigb-gallery-headings ${legacy("galleryHeadings")}`}>
       <h3>{title}</h3>
       <h5>{subtitle}</h5>
     </div>
     {counter && (
       <span
-        className="bigb-lightbox-counter galleryLightboxCounter"
+        className={`bigb-lightbox-counter ${legacy("galleryLightboxCounter")}`}
         style={{
           margin: "0 12px 0 auto",
           fontSize: "13px",
@@ -134,7 +135,7 @@ const GalleryHeader = ({
       </span>
     )}
     <div
-      className="bigb-gallery-header-actions galleryHeaderActions"
+      className={`bigb-gallery-header-actions ${legacy("galleryHeaderActions")}`}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -146,7 +147,7 @@ const GalleryHeader = ({
       }}>
       {onShare && (
         <button
-          className="bigb-btn-share btnShare"
+          className={`bigb-btn-share ${legacy("btnShare")}`}
           onClick={onShare}
           aria-label={__("Share image link", "3d-image-gallery")}
           style={{
@@ -175,7 +176,7 @@ const GalleryHeader = ({
       )}
       {onDownload && (
         <button
-          className="bigb-btn-download btnDownload"
+          className={`bigb-btn-download ${legacy("btnDownload")}`}
           onClick={onDownload}
           aria-label={__("Download image", "3d-image-gallery")}
           style={{
@@ -204,7 +205,7 @@ const GalleryHeader = ({
       )}
       {onFullscreen && (
         <button
-          className="bigb-btn-fullscreen btnFullscreen"
+          className={`bigb-btn-fullscreen ${legacy("btnFullscreen")}`}
           onClick={onFullscreen}
           aria-label={
             isFullscreen
@@ -248,7 +249,7 @@ const GalleryHeader = ({
       )}
       {onClick && (
         <button
-          className="bigb-btn-close btnClose"
+          className={`bigb-btn-close ${legacy("btnClose")}`}
           onClick={onClick}
           aria-label={__("Close", "3d-image-gallery")}>
           <svg
@@ -424,7 +425,7 @@ const Gallery = ({
             container.childNodes.forEach((el, i) => {
               const isShown = i === galleryImgIndexes.current[index];
               el.classList.toggle("bigb-image-visible", isShown);
-              el.classList.toggle("imageVisible", isShown);
+              if (legacy("imageVisible")) el.classList.toggle("imageVisible", isShown);
             });
           }
         },
@@ -491,7 +492,7 @@ const Gallery = ({
       lastTriggerRef.current = galleryItemRefs.current[index]?.current || null;
       setActiveIndex(index);
       setEditActiveIndex && setEditActiveIndex(index);
-      isPopup && popupGallery.current?.classList.add("bigb-active", "active");
+      isPopup && popupGallery.current?.classList.add("bigb-active", ...legacyList("active"));
     },
     [gallery, enableLightbox, isPopup, setEditActiveIndex],
   );
@@ -499,7 +500,7 @@ const Gallery = ({
   useEffect(() => {
     if (isPopup && activeIndex !== null && popupGallery.current) {
       requestAnimationFrame(() => {
-        popupGallery.current?.classList.add("bigb-active", "active");
+        popupGallery.current?.classList.add("bigb-active", ...legacyList("active"));
       });
     }
   }, [isPopup, activeIndex]);
@@ -650,13 +651,15 @@ const Gallery = ({
     <>
       <div
         ref={galleryGridRef}
-        className={`bigb-gallery-items galleryItems bigb-columns-${
-          columns?.desktop || 3
-        } columns-${columns?.desktop || 3} bigb-columns-tablet-${
-          columns?.tablet || 2
-        } columns-tablet-${columns?.tablet || 2} bigb-columns-mobile-${
-          columns?.mobile || 1
-        } columns-mobile-${columns?.mobile || 1}`}
+        className={[
+          "bigb-gallery-items",
+          `bigb-columns-${columns?.desktop || 3}`,
+          `bigb-columns-tablet-${columns?.tablet || 2}`,
+          `bigb-columns-mobile-${columns?.mobile || 1}`,
+          legacy(
+            `galleryItems columns-${columns?.desktop || 3} columns-tablet-${columns?.tablet || 2} columns-mobile-${columns?.mobile || 1}`,
+          ),
+        ].join(" ")}
         onContextMenu={(e) => disableRightClick && e.preventDefault()}>
         {displayedItems.map((item) => {
           const originalIndex = item.originalIndex;
@@ -664,11 +667,11 @@ const Gallery = ({
             <div
               key={originalIndex}
               data-item-key={`item-${originalIndex}`}
-              className={`bigb-gallery-item galleryItem ${
-                editActiveIndex !== null && originalIndex === editActiveIndex
-                  ? "bPlNowEditing"
-                  : ""
-              }`}
+              className={`bigb-gallery-item ${legacy("galleryItem")} ${
+ editActiveIndex !== null && originalIndex === editActiveIndex
+ ? "bPlNowEditing"
+ : ""
+ }`}
               id={`bigb-gallery-item-${clientId}-${originalIndex}`}
               onClick={() => onClickGalleryItem(originalIndex)}
               ref={galleryItemRefs.current[originalIndex]}
@@ -718,7 +721,7 @@ const Gallery = ({
             marginBottom: "30px",
           }}>
           <button
-            className="bPlButton"
+            className={`bigb-load-more ${legacy("bPlButton")}`}
             style={{
               padding: "10px 24px",
               cursor: "pointer",
@@ -746,20 +749,20 @@ const Gallery = ({
       )}
       {isPopup && enableLightbox && popupItem && (
         <div
-          className="bigb-popup popupGallery"
+          className={`bigb-popup ${legacy("popupGallery")}`}
           ref={popupGallery}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
           role="dialog"
           aria-modal="true"
           aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}>
-          <div className="bigb-popup-content popupContent">
+          <div className={`bigb-popup-content ${legacy("popupContent")}`}>
             <div
-              className={`bigb-gallery-item galleryItem ${
-                editActiveIndex !== null && activeIndex === editActiveIndex
-                  ? "nowEditing"
-                  : ""
-              }`}
+              className={`bigb-gallery-item ${legacy("galleryItem")} ${
+ editActiveIndex !== null && activeIndex === editActiveIndex
+ ? "bigb-now-editing"
+ : ""
+ }`}
               id={`bigb-lightbox-item-${clientId}-${activeIndex}`}
               ref={popupGalleryItem}>
               <GalleryImages
@@ -819,10 +822,10 @@ const Gallery = ({
                       }
                     />
                     {isMultiImg ? (
-                      <footer className="bigb-gallery-footer galleryFooter">
-                        <nav className="bigb-controls controls">
+                      <footer className={`bigb-gallery-footer ${legacy("galleryFooter")}`}>
+                        <nav className={`bigb-controls ${legacy("controls")}`}>
                           <button
-                            className="bigb-control bigb-control-arrow control controlArrow"
+                            className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__("Previous image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
@@ -836,8 +839,10 @@ const Gallery = ({
                           {popupItem.images.map((_, i) => (
                             <button
                               key={i}
-                              className={`bigb-control bigb-control-dot control controlDot ${
-                                i === popupImgIndex ? "bigb-control-dot-active controlDotActive" : ""
+                              className={`bigb-control bigb-control-dot ${legacy("control controlDot")} ${
+                                i === popupImgIndex
+                                  ? `bigb-control-dot-active ${legacy("controlDotActive")}`
+                                  : ""
                               }`}
                               aria-label={sprintf(
                                 /* translators: %d: image number */
@@ -852,7 +857,7 @@ const Gallery = ({
                               }></button>
                           ))}
                           <button
-                            className="bigb-control bigb-control-arrow control controlArrow"
+                            className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__("Next image", "3d-image-gallery")}
                             onClick={() =>
                               selectImgIndex(
@@ -866,10 +871,10 @@ const Gallery = ({
                         </nav>
                       </footer>
                     ) : displayedItems.length > 1 ? (
-                      <footer className="bigb-gallery-footer galleryFooter">
-                        <nav className="bigb-controls controls">
+                      <footer className={`bigb-gallery-footer ${legacy("galleryFooter")}`}>
+                        <nav className={`bigb-controls ${legacy("controls")}`}>
                           <button
-                            className="bigb-control bigb-control-arrow control controlArrow"
+                            className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__(
                               "Previous gallery item",
                               "3d-image-gallery",
@@ -880,9 +885,9 @@ const Gallery = ({
                           {displayedItems.map((item, i) => (
                             <button
                               key={i}
-                              className={`bigb-control bigb-control-dot control controlDot ${
+                              className={`bigb-control bigb-control-dot ${legacy("control controlDot")} ${
                                 i === currentDisplayIndex
-                                  ? "bigb-control-dot-active controlDotActive"
+                                  ? `bigb-control-dot-active ${legacy("controlDotActive")}`
                                   : ""
                               }`}
                               aria-label={sprintf(
@@ -903,7 +908,7 @@ const Gallery = ({
                               }}></button>
                           ))}
                           <button
-                            className="bigb-control bigb-control-arrow control controlArrow"
+                            className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__(
                               "Next gallery item",
                               "3d-image-gallery",
@@ -921,7 +926,7 @@ const Gallery = ({
           </div>
           {toastMessage && (
             <div
-              className="bigb-lightbox-toast lightboxToast"
+              className={`bigb-lightbox-toast ${legacy("lightboxToast")}`}
               style={{
                 position: "absolute",
                 bottom: "32px",

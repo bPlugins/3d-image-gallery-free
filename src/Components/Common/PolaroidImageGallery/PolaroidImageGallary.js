@@ -1,3 +1,4 @@
+import { legacy, styleClass } from "../../../utils/legacyClass";
 import { useState, useEffect } from "react";
 import { __ } from "@wordpress/i18n";
 import { Modal } from "../Modal";
@@ -84,18 +85,18 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
   const getRotation = (index) => (((index * 7) % 11) - 5);
 
   return (
-    <div className={`bigbImageGallery ${styleSl}`}>
+    <div className={`bigbImageGallery ${styleClass(styleSl)} ${legacy(styleSl)}`}>
       <div 
-        className="bigb-polaroid-gallery polaroid-gallery"
+        className={`bigb-polaroid-gallery ${legacy("polaroid-gallery")}`}
         onContextMenu={(e) => disableRightClick && e.preventDefault()}
       >
-        <div className="bigb-justify-center bigb-polaroid-wrapper polaroid-wrapper">
+        <div className={`bigb-justify-center bigb-polaroid-wrapper ${legacy("polaroid-wrapper")}`}>
           {displayedImages?.map((image, index) => {
             const rotation = getRotation(index);
             return (
               <div
                 key={image?.id}
-                className="bigb-polaroid-container polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 bigb-cursor-pointer"
+                className={`bigb-polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 bigb-cursor-pointer ${legacy("polaroid-container")}`}
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: "transform 0.3s ease",
@@ -118,7 +119,7 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
                   e.currentTarget.style.transform = `rotate(${rotation}deg)`;
                   e.currentTarget.style.zIndex = "0";
                 }}>
-                <div className="bigb-polaroid-image polaroid-image bigb-overflow-hidden" style={{ position: "relative" }}>
+                <div className={`bigb-polaroid-image bigb-overflow-hidden ${legacy("polaroid-image")}`} style={{ position: "relative" }}>
                   <img
                     src={image?.url}
                     {...responsiveProps(attributes, image?.url, polaroidSizes)}
@@ -129,17 +130,17 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
                   />
                   {watermark && <Watermark watermark={watermark} location="gallery" />}
                 </div>
-                <div className="bigb-p-4 bigb-text-content text-content bigb-bg-white">
-                  <h3 className="bigb-title title">
+                <div className={`bigb-p-4 bigb-text-content bigb-bg-white ${legacy("text-content")}`}>
+                  <h3 className={`bigb-title ${legacy("title")}`}>
                     {image?.title}
                   </h3>
                   {image?.description && (
-                    <p className="bigb-description description bigb-text-sm bigb-text-gray-600 bigb-mt-1">
+                    <p className={`bigb-description bigb-text-sm bigb-text-gray-600 bigb-mt-1 ${legacy("description")}`}>
                       {image.description}
                     </p>
                   )}
                   {imagesData?.showDate && (
-                    <p className="bigb-date date bigb-font-mono">
+                    <p className={`bigb-date bigb-font-mono ${legacy("date")}`}>
                       {image.date}
                     </p>
                   )}
@@ -151,7 +152,7 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
         {enableLoadMore && visibleCount < images.length && (
           <div style={{ textAlign: "center", marginTop: "30px", marginBottom: "30px" }}>
             <button 
-              className="bPlButton"
+              className={`bigb-load-more ${legacy("bPlButton")}`}
               style={{ 
                 padding: "10px 24px", 
                 cursor: "pointer", 

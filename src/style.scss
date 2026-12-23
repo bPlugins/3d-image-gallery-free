@@ -11,14 +11,14 @@ $primaryColor: #146ef5;
  * per-track minimum to stay readable.
  */
 .wp-block-bigb-image-gallery {
-  @for $i from 1 through 12 {
+  @for $i from 1 through 6 {
     .bigb-gallery-items.bigb-columns-#{$i} {
       grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 768px) {
-    @for $i from 1 through 12 {
+    @for $i from 1 through 6 {
       .bigb-gallery-items.bigb-columns-tablet-#{$i} {
         grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
       }
@@ -26,7 +26,7 @@ $primaryColor: #146ef5;
   }
 
   @media (max-width: 576px) {
-    @for $i from 1 through 12 {
+    @for $i from 1 through 6 {
       .bigb-gallery-items.bigb-columns-mobile-#{$i} {
         grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
       }
@@ -63,7 +63,7 @@ $primaryColor: #146ef5;
     box-sizing: border-box;
   }
 
-  .bigbImageGallery.styleDefault {
+  .bigbImageGallery.bigb-style-default {
     .bigb-gallery-items {
       display: grid;
     }
@@ -421,7 +421,7 @@ $primaryColor: #146ef5;
     }
   }
 
-  .bigbImageGallery.styleOne {
+  .bigbImageGallery.bigb-style-one {
     // box-sizing: border-box;
 
     // * {

@@ -1,3 +1,4 @@
+import { legacy, styleClass } from "../../utils/legacyClass";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { __ } from "@wordpress/i18n";
 import { withSelect, useSelect, useDispatch } from "@wordpress/data";
@@ -138,7 +139,7 @@ const Edit = (props) => {
         />
 
         {styleSl === "styleDefault" && gallery.length > 0 && (
-          <div className={`bigbImageGallery ${styleSl}`} ref={bigbImageGallery}>
+          <div className={`bigbImageGallery ${styleClass(styleSl)} ${legacy(styleSl)}`} ref={bigbImageGallery}>
             <ImageFilter
               albums={attributes?.albums}
               filter={attributes?.filter}

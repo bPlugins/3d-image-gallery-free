@@ -18,9 +18,6 @@ export const generalStyleTabs = [
 export const styleItems = {
   styleOne: {
     imagesData: {
-      id: "polaroid",
-      name: "Polaroid Style",
-      description: "Gallery with polaroid-like image frames",
       showDate: true,
       images: [
         {
@@ -28,17 +25,6 @@ export const styleItems = {
           url: cityImg,
           title: "Vintage City",
           description: "City street with vintage feel",
-          width: {
-            desktop: 800,
-            mobile: 400,
-            tablet: 600,
-          },
-          height: {
-            desktop: 1200,
-            mobile: 500,
-            tablet: 800,
-          },
-          category: "urban",
           date: "2023-04-15",
         },
         {
@@ -46,17 +32,6 @@ export const styleItems = {
           url: coffeeImg,
           title: "Coffee Moment",
           description: "Cup of coffee on wooden table",
-          width: {
-            desktop: 800,
-            mobile: 400,
-            tablet: 600,
-          },
-          height: {
-            desktop: 500,
-            mobile: 300,
-            tablet: 450,
-          },
-          category: "lifestyle",
           date: "2023-05-20",
         },
         {
@@ -64,17 +39,6 @@ export const styleItems = {
           url: autumnImg,
           title: "Autumn Leaves",
           description: "Colorful leaves in autumn",
-          width: {
-            desktop: 800,
-            mobile: 400,
-            tablet: 600,
-          },
-          height: {
-            desktop: 800,
-            mobile: 300,
-            tablet: 450,
-          },
-          category: "nature",
           date: "2023-10-10",
         },
         {
@@ -82,17 +46,6 @@ export const styleItems = {
           url: bicycleImg,
           title: "Retro Bicycle",
           description: "Vintage bicycle parked on street",
-          width: {
-            desktop: 800,
-            mobile: 400,
-            tablet: 600,
-          },
-          height: {
-            desktop: 1000,
-            mobile: 300,
-            tablet: 450,
-          },
-          category: "lifestyle",
           date: "2023-07-12",
         },
         {
@@ -100,17 +53,6 @@ export const styleItems = {
           url: colorfulImg,
           title: "Colorful Street",
           description: "Vibrant street with colorful buildings",
-          width: {
-            desktop: 800,
-            mobile: 400,
-            tablet: 600,
-          },
-          height: {
-            desktop: 600,
-            mobile: 300,
-            tablet: 450,
-          },
-          category: "lifestyle",
           date: "2023-07-12",
         },
         {
@@ -118,17 +60,6 @@ export const styleItems = {
           url: beachImg,
           title: "Summer Beach",
           description: "Sandy beach with blue sky",
-          width: {
-            desktop: 800,
-            mobile: 400,
-            tablet: 600,
-          },
-          height: {
-            desktop: 1100,
-            mobile: 300,
-            tablet: 450,
-          },
-          category: "nature",
           date: "2023-08-30",
         },
       ],
@@ -493,17 +424,6 @@ export const getNewItemByStyle = (styleSl) => {
         url: cityImg,
         title: "Vintage City",
         description: "City street with vintage feel",
-        width: {
-          desktop: 800,
-          mobile: 400,
-          tablet: 600,
-        },
-        height: {
-          desktop: 1200,
-          mobile: 500,
-          tablet: 800,
-        },
-        category: "urban",
         date: "2023-04-15",
       };
     default:

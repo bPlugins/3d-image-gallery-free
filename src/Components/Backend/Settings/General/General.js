@@ -364,7 +364,7 @@ const General = ({
         title={__("Gallery", "3d-image-gallery")}
         initialOpen={true}>
         <SelectControl
-          className="chooseStyle mb10"
+          className="bigb-choose-style mb10"
           label={__("Choose a Style", "3d-image-gallery")}
           labelPosition="left"
           value={styleSl}
@@ -380,7 +380,7 @@ const General = ({
             className="bPlPanelBody"
             title={`${__("Gallery Images", "3d-image-gallery")} (${(imagesData?.images || []).length})`}
             initialOpen={true}>
-            <div className="bulkAddItem mb10">
+            <div className="bigb-bulk-add-item mb10">
               <MediaUploadCheck>
                 <MediaUpload
                   onSelect={bulkAddImages}
@@ -511,13 +511,13 @@ const General = ({
       {styleSl === "styleDefault" && (
         <>
           <PanelBody
-            className="bPlPanelBody addRemoveItems"
+            className="bPlPanelBody bigb-add-remove-items"
             title={__("Add or Remove Items", "3d-image-gallery")}>
             {activeIndex !== null &&
               activeIndex >= 0 &&
               activeIndex < gallery.length && (
-                <div className="editItem">
-                  <Label className="mb5 editItemHeading">
+                <div className="bigb-edit-item">
+                  <Label className="mb5 bigb-edit-item-heading">
                     {
                       // translators: %d is the position of the item in the gallery.
                       sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)
@@ -526,7 +526,7 @@ const General = ({
 
                   <Label>{__("Images", "3d-image-gallery")}</Label>
                   {images?.map((img, i) => (
-                    <div key={i} className="igbImageRow">
+                    <div key={i} className="bigb-image-row">
                     <PanelRow>
                       <InlineMediaUpload
                         value={img}
@@ -581,7 +581,7 @@ const General = ({
                   ))}
 
                   <div
-                    className="addItem bulkAddItem"
+                    className="addItem bigb-bulk-add-item"
                     style={{ marginTop: "8px", gap: "8px" }}>
                     <Button
                       label={__("Add Image", "3d-image-gallery")}
@@ -713,7 +713,7 @@ const General = ({
                 </div>
               )}
 
-            <div className="addItem bulkAddItem">
+            <div className="addItem bigb-bulk-add-item">
               <Button
                 label={__("Add New Gallery Item", "3d-image-gallery")}
                 onClick={addGalleryItem}>

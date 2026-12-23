@@ -74,6 +74,7 @@ export const dashboardInfo = (info) => {
           __("Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard.", "3d-image-gallery"),
           __("Tweak: The Free and Pro feature lists name what each version really has.", "3d-image-gallery"),
           __("Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.", "3d-image-gallery"),
+          __("Tweak: New installs use only bigb- class names. Sites that already use the gallery keep the old names too.", "3d-image-gallery"),
           __("Tweak: Updated lucide-react, immer, date-fns and React Router.", "3d-image-gallery"),
           __("Fix: Changing the date format keeps dates like 25/12/2026 correct.", "3d-image-gallery"),
           __("Fix: The \"Link copied\" message shows only after the link was really copied.", "3d-image-gallery"),

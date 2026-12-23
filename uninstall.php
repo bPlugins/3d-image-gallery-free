@@ -35,6 +35,7 @@ foreach ( get_plugins() as $bigb_file => $bigb_data ) {
 $bigb_options_to_delete = array(
 	'bigb_delete_data_on_uninstall',
 	'bigb_google_fonts',
+	'bigb_legacy_classes',
 	'bigb_responsive_ver',
 	'bigb_schema',
 	'igb_delete_data_on_uninstall',
