@@ -170,15 +170,12 @@ Please report security vulnerabilities found in the source code of the Image Gal
 
 == Screenshots ==
 
-1. Image Gallery Block Settings
-2. Responsive Image Gallery
-3. Polaroid Photo Gallery
-4. Masonry Image Gallery (Pro)
-5. Hexagonal Gallery Layout (Pro)
-6. Dynamic Motion Gallery (Pro)
-7. 3D Parallax Gallery (Pro)
-8. 3D Slider Gallery (Pro)
-9. Image Carousel Slider (Pro)
+1. Image Gallery Block settings in the editor
+2. Responsive grid gallery
+3. Polaroid photo gallery
+4. Lightbox popup with toolbar
+5. Albums with a filter bar
+6. Gallery list with a shortcode to copy
 
 == Source Code ==
 
@@ -209,17 +206,17 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = Plugin dashboard (Help & Demos) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
-* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Live demos and guides** (`https://bblockswp.com`): only when you click a demo or documentation link in the dashboard or the block sidebar. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
 
-This plugin uses the following third-party libraries:
+This plugin uses the following third-party libraries. Their license texts are in `assets/licenses.txt` and `assets/fonts/OFL.txt`.
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
 * [Lucide](https://lucide.dev) icons via lucide-react 1.95.0 - ISC License (bundled in the block scripts, used in the lightbox).
 * [date-fns](https://github.com/date-fns/date-fns) 4.4.0 - MIT License (bundled in the block editor script, used to show image dates).
-* Sample photos - [WordPress Photo Directory](https://wordpress.org/photos/), CC0 (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
+* Sample photos - WordPress Photo Directory, CC0: [city](https://wordpress.org/photos/photo/5586a9e729/), [coffee](https://wordpress.org/photos/photo/3996acf821/), [autumn](https://wordpress.org/photos/photo/1506b11743/), [bicycle](https://wordpress.org/photos/photo/9446786923/), [colorful](https://wordpress.org/photos/photo/9446af3b5c/), [beach](https://wordpress.org/photos/photo/6866b0fad1/) (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script).
@@ -251,7 +248,7 @@ This plugin uses the following third-party libraries:
 * Fix: The gallery no longer cuts off theme containers, so sticky headers and full width blocks work again.
 * Tweak: Removed the bundled Freemius SDK and the options it left behind.
 * Tweak: Uninstall also removes cached image sizes, and the Settings page lists what it deletes.
-* Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard.
+* Tweak: Removed the Pro card from the block sidebar.
 * Tweak: The Free and Pro feature lists name what each version really has.
 * Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.
 * Tweak: New single site installs use only bigb- class names. Sites that already use the gallery keep the old names too.
@@ -278,6 +275,15 @@ This plugin uses the following third-party libraries:
 * Fix: Activating the plugin from another screen or app no longer redirects a later admin page.
 * Tweak: Removed a few more unused styles and settings.
 * Fix: The dashboard menu stays visible on laptop screens.
+* Fix: The Pro version can be activated while the free version is active.
+* Fix: A gallery title with a shortcode in square brackets no longer leaves the gallery empty.
+* Fix: A gallery inside a Group or Columns block shows when it is placed by shortcode.
+* Fix: The same gallery can be placed twice on a page, each with its own id.
+* Fix: Keyboard focus moves into the lightbox when it opens and stays there until it closes.
+* Fix: On a multisite network, Pro on one site no longer turns the free plugin off for the whole network.
+* Tweak: On a multisite network, uninstall cleans every site that has the delete setting on.
+* Tweak: The plugin menu uses the normal WordPress admin colors.
+* Tweak: The license texts of the bundled libraries and fonts ship with the plugin.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
