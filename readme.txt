@@ -49,7 +49,12 @@ Everything adapts automatically to desktop, tablet, and mobile, and scripts only
 
 ### Image Gallery Block Pro
 
-[Image Gallery Block Pro](https://bplugins.com/products/3d-image-gallery/pricing/) is a separate plugin with more gallery layouts. The free plugin does not need it and works fully on its own.
+[Image Gallery Block Pro](https://bplugins.com/products/3d-image-gallery/pricing/) is a separate plugin that adds:
+
+- **Six more layouts:** masonry, hexagon grid, dynamic motion, 3D parallax, 3D slider and image carousel.
+- **Media Highlights block:** story albums for photos and videos.
+
+Screenshots 7 to 12 show the Pro layouts. The free plugin does not need Pro and works fully on its own.
 
 ### How to Use Image Gallery Block - Quick Start
 
@@ -176,6 +181,12 @@ Please report security vulnerabilities found in the source code of the Image Gal
 4. Lightbox popup with toolbar
 5. Albums with a filter bar
 6. Gallery list with a shortcode to copy
+7. Masonry layout (Pro)
+8. Hexagon grid layout (Pro)
+9. Dynamic motion layout (Pro)
+10. 3D parallax layout (Pro)
+11. 3D slider layout (Pro)
+12. Image carousel layout (Pro)
 
 == Source Code ==
 
