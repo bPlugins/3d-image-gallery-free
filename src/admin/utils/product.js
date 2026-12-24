@@ -20,7 +20,7 @@ export default () => ({
           "title": __("Responsive Title Font Sizes", "3d-image-gallery")
         },
         {
-          "title": __("Columns & Gaps per Device", "3d-image-gallery")
+          "title": __("Columns per Device", "3d-image-gallery")
         },
         {
           "title": __("Title & Text Style Controls", "3d-image-gallery")
@@ -64,7 +64,7 @@ export default () => ({
           "title": __("Responsive Title Font Sizes", "3d-image-gallery")
         },
         {
-          "title": __("Columns & Gaps per Device", "3d-image-gallery")
+          "title": __("Columns per Device", "3d-image-gallery")
         },
         {
           "title": __("Title & Text Style Controls", "3d-image-gallery")

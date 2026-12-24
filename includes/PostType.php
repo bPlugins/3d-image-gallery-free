@@ -161,15 +161,26 @@ public function shortcode( $atts ) {
  * @return string
  */
 private function displayContent( $post ) {
-	$blocks = parse_blocks( $post->post_content );
+	$block = $this->findGallery( parse_blocks( $post->post_content ) );
 
+	return $block ? render_block( $block ) : '';
+}
+
+/**
+ * The first gallery block, also when it sits inside a Group or Columns block.
+ *
+ * @param array $blocks Parsed blocks.
+ * @return array|null
+ */
+private function findGallery( $blocks ) {
 	foreach ( $blocks as $block ) {
-		if ( ! empty( $block['blockName'] ) && self::BLOCK === $block['blockName'] ) {
-			return render_block( $block );
+		$found = self::BLOCK === $block['blockName'] ? $block : $this->findGallery( $block['innerBlocks'] );
+		if ( $found ) {
+			return $found;
 		}
 	}
 
-	return '';
+	return null;
 }
 
 /**

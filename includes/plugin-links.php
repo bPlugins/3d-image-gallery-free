@@ -2,7 +2,7 @@
 /**
  * Plugins screen links, the same as the Video Player Block row.
  * Action links: a bold orange "Dashboard!" last.
- * Row meta: Support, Rate. Only links that point to a live page are added.
+ * Row meta: Support, Leave a review. Only links that point to a live page are added.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,7 +33,7 @@ add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 	};
 
 	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/', __( 'Support', '3d-image-gallery' ) );
-	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/reviews/#new-post', __( 'Rate ★★★★★', '3d-image-gallery' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/3d-image-gallery/reviews/#new-post', __( 'Leave a review', '3d-image-gallery' ) );
 
 	return $meta;
 }, 10, 2 );

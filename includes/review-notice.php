@@ -28,8 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function bigb_free_review_config() {
 	return array(
 		'name'    => 'Image Gallery Block',
-		// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
-		'is_premium' => '',
 		'slug'    => '3d-image-gallery', // WordPress.org plugin slug.
 		'option'  => 'bigb_review_state',
 		'param'   => 'bigb_review',
@@ -130,11 +128,7 @@ function bigb_free_review_notice() {
 		return;
 	}
 
-	$cfg = bigb_free_review_config();
-	if ( ! empty( $cfg['is_premium'] ) && is_callable( $cfg['is_premium'] ) && call_user_func( $cfg['is_premium'] ) ) {
-		return;
-	}
-
+	$cfg    = bigb_free_review_config();
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( ! $screen || ! in_array( $screen->id, $cfg['screens'], true ) ) {
 		return;

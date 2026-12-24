@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T05:57:21+00:00\n"
+"POT-Creation-Date: 2026-12-24T08:07:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -41,25 +41,25 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: includes/admin/SubMenu.php:25
+#: includes/admin/SubMenu.php:16
 msgid "Help - bPlugins"
 msgstr ""
 
-#: includes/admin/SubMenu.php:26
+#: includes/admin/SubMenu.php:17
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/admin/SubMenu.php:53
-#: includes/admin/SubMenu.php:82
+#: includes/admin/SubMenu.php:44
+#: includes/admin/SubMenu.php:73
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/admin/SubMenu.php:57
-#: includes/admin/SubMenu.php:86
+#: includes/admin/SubMenu.php:48
+#: includes/admin/SubMenu.php:77
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin/SubMenu.php:94
+#: includes/admin/SubMenu.php:85
 msgid "Setting saved successfully."
 msgstr ""
 
@@ -292,7 +292,8 @@ msgid "Support"
 msgstr ""
 
 #: includes/plugin-links.php:36
-msgid "Rate ★★★★★"
+#: includes/review-notice.php:168
+msgid "Leave a review"
 msgstr ""
 
 #: includes/PostType.php:65
@@ -344,46 +345,42 @@ msgstr ""
 msgid "Image Gallery Updated"
 msgstr ""
 
-#: includes/PostType.php:185
+#: includes/PostType.php:196
 #: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
-#: includes/PostType.php:186
+#: includes/PostType.php:197
 msgid "Date"
 msgstr ""
 
-#: includes/PostType.php:209
+#: includes/PostType.php:220
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:166
+#: includes/review-notice.php:160
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:171
+#: includes/review-notice.php:165
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:174
-msgid "Leave a review"
-msgstr ""
-
-#: includes/review-notice.php:175
+#: includes/review-notice.php:169
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:170
 msgid "I already did / don't show again"
 msgstr ""
 
-#: index.php:56
+#: index.php:58
 msgid "Image Gallery Block was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: index.php:57
+#: index.php:59
 msgid "Image Gallery Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -556,7 +553,7 @@ msgid "Tweak: Uninstall also removes cached image sizes, and the Settings page l
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard."
+msgid "Tweak: Removed the Pro card from the block sidebar."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -645,6 +642,42 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Fix: The dashboard menu stays visible on laptop screens."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The Pro version can be activated while the free version is active."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A gallery title with a shortcode in square brackets no longer leaves the gallery empty."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A gallery inside a Group or Columns block shows when it is placed by shortcode."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The same gallery can be placed twice on a page, each with its own id."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Keyboard focus moves into the lightbox when it opens and stays there until it closes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: On a multisite network, Pro on one site no longer turns the free plugin off for the whole network."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: On a multisite network, uninstall cleans every site that has the delete setting on."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The plugin menu uses the normal WordPress admin colors."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The license texts of the bundled libraries and fonts ship with the plugin."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -984,7 +1017,7 @@ msgid "Responsive Title Font Sizes"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Columns & Gaps per Device"
+msgid "Columns per Device"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1450,22 +1483,6 @@ msgstr ""
 
 #: build/index.js
 msgid "Lightbox Popup Only"
-msgstr ""
-
-#: build/index.js
-msgid "Recommended"
-msgstr ""
-
-#: build/index.js
-msgid "Go for Pro Plan"
-msgstr ""
-
-#: build/index.js
-msgid "Get more gallery layouts and controls with Pro."
-msgstr ""
-
-#: build/index.js
-msgid "Get Pro Access"
 msgstr ""
 
 #: build/index.js

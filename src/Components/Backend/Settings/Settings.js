@@ -17,7 +17,6 @@ import { switchStyle } from "../../../utils/styleSwitch";
 import General from "./General/General";
 import Style from "./Style/Style";
 import BPlBlockPreview from "../Panel/BplBlockPreview/BplBlockPreview";
-import ProCard from "./ProCard";
 
 const Settings = ({
   attributes,
@@ -85,8 +84,6 @@ const Settings = ({
             </>
           )}
         </TabPanel>
-
-        <ProCard />
       </InspectorControls>
 
       <BlockControls>

@@ -7,16 +7,7 @@ class bigbSubMenu {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
 		add_action( 'wp_ajax_bigbSaveUninstallOption', [ $this, 'handleUninstallOption' ] );
-		add_action( 'admin_enqueue_scripts', [ $this, 'menuStyles' ] );
 		add_action( 'wp_ajax_bigbSaveGoogleFonts', [ $this, 'handleGoogleFonts' ] );
-	}
-
-	// Orange "Help & Demos" and yellow-green "Upgrade" links in the admin menu.
-	function menuStyles() {
-		$link = 'a[href$="page=3d-image-gallery-dashboard"]';
-		$css  = "#adminmenu $link, #adminmenu $link *, #adminmenu li.current $link, #adminmenu li.current $link * { color: #f18500 !important; }";
-		$css .= ' #adminmenu .bigb-upgrade-menu { color: greenyellow; }';
-		wp_add_inline_style( 'admin-menu', $css );
 	}
 
 	function adminMenu(){

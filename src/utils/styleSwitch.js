@@ -3,7 +3,7 @@
  *
  * The block keeps content in two places depending on the layout:
  *   - styleDefault  -> attributes.gallery[]        (groups; images are URL strings)
- *   - styleOne..Seven -> attributes.imagesData.images[] (image objects)
+ *   - styleOne        -> attributes.imagesData.images[] (image objects)
  *
  * Switching layout used to overwrite both stores with demo data. This module
  * instead computes an *additive* attribute patch:

@@ -80,6 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ".wp-block-bigb-image-gallery",
   );
 
+  const usedIds = new Set();
+
   allImageGallery.forEach((imageGallery) => {
     const raw = imageGallery?.dataset?.attributes;
 
@@ -91,6 +93,13 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) {
       return e;
     }
+
+    // The same gallery placed twice: the second one gets its own id, which its styles use too.
+    if (usedIds.has(imageGallery.id)) {
+      attributes.cId = `${attributes.cId || ""}-${usedIds.size + 1}`;
+      imageGallery.id = `bigbImageGallery-${attributes.cId}`;
+    }
+    usedIds.add(imageGallery.id);
 
     createRoot(imageGallery).render(<FrontendGallery attributes={attributes} />);
 

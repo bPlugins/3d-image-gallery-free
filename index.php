@@ -19,16 +19,18 @@ if (! defined('ABSPATH')) {
 }
 
 // Do nothing while the Pro plugin is active, and switch this one off.
-$bigb_pro_active = ( static function ( $self ) {
-	$pro    = array_diff( array( '3d-image-gallery-pro/index.php', '3d-image-gallery/index.php' ), array( $self ) );
-	$active = (array) get_option( 'active_plugins', array() );
-	if ( is_multisite() ) {
-		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
-	}
-	return (bool) array_intersect( $pro, $active );
-} )( plugin_basename( __FILE__ ) );
+$bigb_pro_files    = array_diff( array( '3d-image-gallery-pro/index.php', '3d-image-gallery/index.php' ), array( plugin_basename( __FILE__ ) ) );
+$bigb_network      = is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) : array();
+$bigb_pro_network  = (bool) array_intersect( $bigb_pro_files, $bigb_network );
+// BIGB_HAS_PRO: Pro has already loaded, whatever its folder is called.
+$bigb_pro_active   = $bigb_pro_network || defined( 'BIGB_HAS_PRO' ) || array_intersect( $bigb_pro_files, (array) get_option( 'active_plugins', array() ) );
 
 if ( $bigb_pro_active ) {
+	// Network active here but Pro only on this site: stay idle, or every other site would lose its galleries.
+	if ( ! $bigb_pro_network && in_array( plugin_basename( __FILE__ ), $bigb_network, true ) ) {
+		return;
+	}
+
 	// Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
 	add_action( 'activated_plugin', static function ( $plugin ) {
 		if ( plugin_basename( __FILE__ ) === $plugin ) {
@@ -67,7 +69,17 @@ if ( $bigb_pro_active ) {
 	// Clears this plugin's old entry from the fs_active_plugins option.
 	require_once BIGB_DIR_PATH . 'includes/forget-old-freemius-sdk.php';
 
-	class BIGBImageGallery
+	// Released Pro versions look for this function to notice the free plugin. Without it Pro cannot be activated.
+	if ( ! function_exists( 'ig_fs' ) ) {
+		function ig_fs() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- the name released Pro versions look for.
+			return new class() {
+				public function set_basename() {}
+			};
+		}
+	}
+
+	// Pro has a class named BIGBImageGallery, so this one needs its own name.
+	class BIGBFreeImageGallery
 	{
 		function __construct()
 		{
@@ -204,7 +216,7 @@ if ( $bigb_pro_active ) {
 		}
 	}
 
-	new BIGBImageGallery();
+	new BIGBFreeImageGallery();
 
 require_once BIGB_DIR_PATH . '/includes/PostType.php';
 require_once __DIR__ . '/includes/plugin-links.php';

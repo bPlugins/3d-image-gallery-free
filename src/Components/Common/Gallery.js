@@ -12,6 +12,7 @@ import Watermark from "./Watermark";
 import cssSafeAttributes from "../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../utils/safeNav";
 import shareLink from "../../utils/shareLink";
+import trapFocus from "../../utils/trapFocus";
 import {
   resolveAlt,
   responsiveProps,
@@ -505,6 +506,17 @@ const Gallery = ({
     }
   }, [isPopup, activeIndex]);
 
+  // Focus moves in once, when the lightbox opens. It fades in and is still hidden for the
+  // first moment, when focus() does nothing, so wait a little.
+  const isOpen = isPopup && activeIndex !== null;
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const timer = setTimeout(() => {
+      popupGallery.current?.querySelector(".bigb-btn-close")?.focus();
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -614,11 +626,14 @@ const Gallery = ({
   useEffect(() => {
     if (!isPopup || activeIndex === null) return;
 
-    popupGallery.current?.querySelector(".bigb-btn-close")?.focus();
-
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         onClickClose();
+      } else if (e.key === "Tab") {
+        // Not while it fades out: focus is already back on the page.
+        if (popupGallery.current?.classList.contains("bigb-active")) {
+          trapFocus(e, popupGallery.current);
+        }
       } else if (e.key === "ArrowLeft") {
         if (activeItemImgLength.current > 1) {
           selectImgIndex(startPopupInterval, popupImgIndex - 1, true);

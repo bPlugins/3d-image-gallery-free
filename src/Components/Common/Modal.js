@@ -5,6 +5,7 @@ import { __ } from "@wordpress/i18n";
 import Watermark from "./Watermark";
 import { resolveAlt } from "../../utils/imageModel";
 import shareLink from "../../utils/shareLink";
+import trapFocus from "../../utils/trapFocus";
 import { isSafeHttpUrl } from "../../utils/safeNav";
 
 export const Modal = ({
@@ -117,6 +118,8 @@ export const Modal = ({
 
       if (e.key === "Escape") {
         handleClose();
+      } else if (e.key === "Tab") {
+        trapFocus(e, modalRef.current);
       } else if (e.key === "ArrowLeft") {
         onPrev();
       } else if (e.key === "ArrowRight") {

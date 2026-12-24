@@ -74,7 +74,7 @@ export const dashboardInfo = (info) => {
           __("Fix: The gallery no longer cuts off theme containers, so sticky headers and full width blocks work again.", "3d-image-gallery"),
           __("Tweak: Removed the bundled Freemius SDK and the options it left behind.", "3d-image-gallery"),
           __("Tweak: Uninstall also removes cached image sizes, and the Settings page lists what it deletes.", "3d-image-gallery"),
-          __("Tweak: The Pro card in the block sidebar shows only to users who can open the dashboard.", "3d-image-gallery"),
+          __("Tweak: Removed the Pro card from the block sidebar.", "3d-image-gallery"),
           __("Tweak: The Free and Pro feature lists name what each version really has.", "3d-image-gallery"),
           __("Tweak: Smaller stylesheet, the Pro layout styles are no longer in the free plugin.", "3d-image-gallery"),
           __("Tweak: New single site installs use only bigb- class names. Sites that already use the gallery keep the old names too.", "3d-image-gallery"),
@@ -97,6 +97,15 @@ export const dashboardInfo = (info) => {
           __("Fix: Activating the plugin from another screen or app no longer redirects a later admin page.", "3d-image-gallery"),
           __("Tweak: Removed a few more unused styles and settings.", "3d-image-gallery"),
           __("Fix: The dashboard menu stays visible on laptop screens.", "3d-image-gallery"),
+          __("Fix: The Pro version can be activated while the free version is active.", "3d-image-gallery"),
+          __("Fix: A gallery title with a shortcode in square brackets no longer leaves the gallery empty.", "3d-image-gallery"),
+          __("Fix: A gallery inside a Group or Columns block shows when it is placed by shortcode.", "3d-image-gallery"),
+          __("Fix: The same gallery can be placed twice on a page, each with its own id.", "3d-image-gallery"),
+          __("Fix: Keyboard focus moves into the lightbox when it opens and stays there until it closes.", "3d-image-gallery"),
+          __("Fix: On a multisite network, Pro on one site no longer turns the free plugin off for the whole network.", "3d-image-gallery"),
+          __("Tweak: On a multisite network, uninstall cleans every site that has the delete setting on.", "3d-image-gallery"),
+          __("Tweak: The plugin menu uses the normal WordPress admin colors.", "3d-image-gallery"),
+          __("Tweak: The license texts of the bundled libraries and fonts ship with the plugin.", "3d-image-gallery"),
         ],
       },
       {
@@ -179,7 +188,7 @@ export const dashboardInfo = (info) => {
       },
       {
         version: "2.2.9 - 15 Mar 26",
-        list: ["Fix: Premium Overlay Issue (Pro)"],
+        list: ["Fix: Overlay issue"],
         type: "fix",
       },
       {
