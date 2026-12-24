@@ -15,13 +15,13 @@ Responsive image gallery block for Gutenberg - photo galleries with grid and Pol
 
 **Turn plain photo collections into beautiful responsive galleries your visitors can browse in a smooth lightbox - right inside the block editor, no code required.**
 
-[**Image Gallery Block**](https://bplugins.com/products/3d-image-gallery/) | [**Pricing**](https://bplugins.com/products/3d-image-gallery/pricing/) | [**Support**](https://bplugins.com/support/) | [**Live Demo**](https://bblockswp.com/demo/image-gallery-default/)
+[**Image Gallery Block**](https://bplugins.com/products/3d-image-gallery/) | [**Pricing**](https://bplugins.com/products/3d-image-gallery/pricing/) | [**Support**](https://bplugins.com/support/) | [**Live Demo**](https://bblockswp.com/demo/image-gallery-block-style-default/)
 
 ### Why Image Gallery Block?
 
 **Image Gallery Block** is a lightweight Gutenberg gallery plugin that lets you create responsive image galleries, photo galleries, Polaroid galleries, portfolio galleries, and lightbox galleries directly inside the WordPress block editor. Display images in elegant grids, stylish cards, or Polaroid-style layouts, organize photos into albums, and open every image in a clean lightbox popup.
 
-Everything adapts automatically to desktop, tablet, and mobile, and scripts only load on pages that actually use the block - so your galleries look great without slowing your site down. Titles, subtitles, dates, typography, gradients, shadows, and hover effects are all configurable from the block sidebar.
+Everything adapts automatically to desktop, tablet, and mobile, and scripts only load on pages that actually use the block. Titles, subtitles, dates, typography, gradients, shadows, and hover effects are all configurable from the block sidebar.
 
 ### Free Features - Everything You Need to Get Started
 
@@ -44,8 +44,8 @@ Everything adapts automatically to desktop, tablet, and mobile, and scripts only
 - **Aspect Ratio Control:** Force gallery thumbnails to a square, 4:3, 16:9, 3:2, or 9:16 crop instead of a fixed height.
 - **Right-Click Protection:** Optionally prevent visitors from right-clicking to save gallery images.
 - **Keyboard & Screen Reader Accessible:** Gallery items and the lightbox are fully keyboard-operable, with proper ARIA roles and focus handling.
-- **Optimized Script Loading:** Scripts load only when the block is used, keeping pages fast.
-- **Translation Ready:** Fully compatible with multilingual websites.
+- **Optimized Script Loading:** Scripts load only on pages where the block is used.
+- **Translation Ready:** All plugin texts can be translated into your language.
 
 ### Image Gallery Block Pro
 
@@ -64,12 +64,12 @@ Screenshots 7 to 12 show the Pro layouts. The free plugin does not need Pro and 
 4. Add titles and subtitles, set columns, styling, and enable the lightbox popup from the block settings panel.
 5. Preview your gallery on different devices, then hit **Publish**.
 
-[**Live Demo**](https://bblockswp.com/demo/image-gallery-default/)
+**Live demos:** [Default grid](https://bblockswp.com/demo/image-gallery-block-style-default/) | [Polaroid](https://bblockswp.com/demo/image-gallery-style-one/)
 
 ### Use Cases
 
 - **Photography Portfolios:** Present your best shots in grids or Polaroid styles.
-- **WooCommerce Product Galleries:** Build product showcases and visual collections on shop sites.
+- **Shop Pages:** Show photos of your products on shop and landing pages.
 - **Travel Photo Galleries:** Share trip albums with dates, titles, and lightbox viewing.
 - **Blog Image Galleries:** Enrich articles with responsive photo collections.
 - **Portfolio Showcases:** Highlight creative work with hover effects and the Polaroid layout.
@@ -77,11 +77,9 @@ Screenshots 7 to 12 show the Pro layouts. The free plugin does not need Pro and 
 
 Did you like this plugin? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback').
 
-### Check Out The Parent Plugin of This Plugin-
+### Check Out Our Other WordPress Plugins-
 
 [**B Blocks**](https://bblockswp.com) - A blocks collection and page building tool for Gutenberg.
-
-### Check Out Our Other WordPress Plugins-
 
 [**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) - Display videos as single and playlist in multiple skins.
 
@@ -143,11 +141,11 @@ Yes. All gallery layouts automatically adapt to desktop, tablet, and mobile devi
 
 = Does Image Gallery Block work with WooCommerce? =
 
-Yes. You can use Image Gallery Block to create product galleries, product showcases, and visual collections on WooCommerce-powered websites.
+Yes, you can add the block to pages and posts of a WooCommerce site and show the product photos you pick. It does not read your products and does not replace the image gallery on the product page.
 
 = Will the gallery slow down my website? =
 
-No. The plugin uses optimized script loading - its scripts only load on pages where the block is actually used, helping maintain site performance.
+The scripts only load on pages where the block is used, and thumbnails load as visitors scroll to them. The photos themselves still have to load, so use photos in a sensible size, and turn on Load More for big galleries.
 
 = Can I add titles, subtitles, and dates to gallery images? =
 
@@ -163,7 +161,7 @@ The block itself has not changed. If you only need a gallery on one page, adding
 
 = Is Image Gallery Block translation ready? =
 
-Yes. The plugin is translation ready and fully compatible with multilingual websites.
+Yes. All plugin texts can be translated into your language.
 
 = How do I get support? =
 
@@ -217,7 +215,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = Plugin dashboard (Help & Demos) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
-* **Live demos and guides** (`https://bblockswp.com`): only when you click a demo or documentation link in the dashboard or the block sidebar. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Live demos** (`https://bblockswp.com`): only when you click a demo link in the dashboard. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
@@ -295,6 +293,10 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Tweak: On a multisite network, uninstall cleans every site that has the delete setting on.
 * Tweak: The plugin menu uses the normal WordPress admin colors.
 * Tweak: The license texts of the bundled libraries and fonts ship with the plugin.
+* Fix: Disable Right Click also works in the lightbox of the Default style.
+* Tweak: Style One is now called Style One (Polaroid).
+* Tweak: The refund texts on the Pricing pages match our refund policy.
+* Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

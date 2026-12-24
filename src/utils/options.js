@@ -440,7 +440,7 @@ export const toolTipPresets = [
     width: "160px",
   },
   {
-    label: __("Style One", "3d-image-gallery"),
+    label: __("Style One (Polaroid)", "3d-image-gallery"),
     value: "styleOne",
     img: tooltipStyleOneImg,
     height: "auto",
@@ -450,5 +450,5 @@ export const toolTipPresets = [
 
 export const galleryOptions = [
   { label: __("Default", "3d-image-gallery"), value: "styleDefault" },
-  { label: __("Style One", "3d-image-gallery"), value: "styleOne" },
+  { label: __("Style One (Polaroid)", "3d-image-gallery"), value: "styleOne" },
 ];

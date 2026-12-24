@@ -75,9 +75,6 @@ export default () => ({
           "title": __("Card Shadow Styling", "3d-image-gallery")
         },
         {
-          "title": __("Modal Shadow Styling", "3d-image-gallery")
-        },
-        {
           "title": __("6 Pro Gallery Layout Styles", "3d-image-gallery")
         },
         {

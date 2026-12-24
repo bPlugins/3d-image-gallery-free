@@ -14,7 +14,7 @@ Image Gallery Block helps you create responsive photo galleries with grid and Po
 - **Flexible Grid Controls**: Adjust gallery columns (1–6) and spacing to create responsive image gallery layouts.
 - **Custom Styling Controls**: Design gallery cards using gradients, shadows, and hover effects.
 - **Drag-and-Drop Sorting**: Put gallery images in the order you want.
-- **Optimized Performance**: Scripts only load when the block is used, helping maintain site performance.
+- **Optimized Performance**: Scripts only load on pages where the block is used.
 
 ## Pro Version
 **Image Gallery Block Pro** is a separate plugin with more gallery layouts: Masonry, Dynamic Motion, 3D Parallax, Hexagonal, 3D Slider and Carousel. The free plugin does not need it and works fully on its own.
@@ -37,4 +37,4 @@ Image Gallery Block helps you create responsive photo galleries with grid and Po
 This project is licensed under the GPLv3 or later.
 
 ---
-[bPlugins](https://bplugins.com) | [Support](https://bplugins.com/support/) | [Live Demo](https://bblockswp.com/demo/image-gallery-default/)
+[bPlugins](https://bplugins.com) | [Support](https://bplugins.com/support/) | [Live Demo](https://bblockswp.com/demo/image-gallery-block-style-default/)

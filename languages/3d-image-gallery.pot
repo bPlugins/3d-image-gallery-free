@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T09:43:29+00:00\n"
+"POT-Creation-Date: 2026-12-24T10:23:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -681,6 +681,22 @@ msgid "Tweak: The license texts of the bundled libraries and fonts ship with the
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Fix: Disable Right Click also works in the lightbox of the Default style."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Style One is now called Style One (Polaroid)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The refund texts on the Pricing pages match our refund policy."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Tweak: Added an offers page to the plugin menu."
 msgstr ""
 
@@ -817,7 +833,7 @@ msgid "Default"
 msgstr ""
 
 #: build/admin/dashboard.js build/index.js
-msgid "Style One"
+msgid "Style One (Polaroid)"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -857,7 +873,7 @@ msgid "Pick a Style & Publish"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Choose a <strong>style</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>."
+msgid "Choose a <strong>style</strong>, then fine-tune columns, gaps, shadows, and captions in the sidebar before you <strong>Publish</strong>."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -969,7 +985,7 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "See All Demos"
+msgid "See All Demos (Free and Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1005,6 +1021,10 @@ msgid "Buy Now"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Recommended"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Edit Gallery Items & Images"
 msgstr ""
 
@@ -1030,10 +1050,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Card Shadow Styling"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Modal Shadow Styling"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1895,10 +1911,6 @@ msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Get Pro now →"
 msgstr ""
 
@@ -1991,10 +2003,6 @@ msgid "Pick the plan that fits your project"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Same on every plan"
 msgstr ""
 
@@ -2004,14 +2012,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "14 days money back"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Risk-free purchase"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2064,10 +2064,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Do you offer refunds?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2255,18 +2251,6 @@ msgid "Read the %s Documentation"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Read Documentation →"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
@@ -2342,14 +2326,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Watch quick start · 2 min"
-msgstr ""
-
-#: build/admin/dashboard.js build/index.js
-msgid "Read Documentation"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "View Demos"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2817,7 +2793,27 @@ msgstr ""
 
 
 #: build/admin/dashboard.js
+msgid "Same powerful features on every plan — just choose how many sites you need. You can move to a bigger plan any time."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "14-day refund policy"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For full-price purchases"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Yes. You can upgrade any time from your account."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Upgrade to Pro and get every feature, future updates, and priority support."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2830,4 +2826,24 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Switching this on means that the next time this plugin is uninstalled, its settings and cached image sizes will be deleted. Your galleries are kept."
+msgstr ""
+
+#: build/admin/dashboard.js build/index.js
+msgid "Read the FAQ"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "View Demo"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Questions and Answers"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Common questions about this plugin, answered on WordPress.org."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Read the FAQ →"
 msgstr ""

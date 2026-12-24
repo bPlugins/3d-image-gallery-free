@@ -39,8 +39,7 @@ export const dashboardInfo = (info) => {
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      landing: "https://bblockswp.com/demo/image-gallery-default/", // the "View Demos" button
-      //   docs: `https://bplugins.com/docs/${slug}/`,
+      landing: "https://bblockswp.com/demo/image-gallery-block-style-default/", // the "View Demo" button
       pricing: `https://bplugins.com/products/${slug}/pricing`,
     },
     freemius: {
@@ -106,6 +105,10 @@ export const dashboardInfo = (info) => {
           __("Tweak: On a multisite network, uninstall cleans every site that has the delete setting on.", "3d-image-gallery"),
           __("Tweak: The plugin menu uses the normal WordPress admin colors.", "3d-image-gallery"),
           __("Tweak: The license texts of the bundled libraries and fonts ship with the plugin.", "3d-image-gallery"),
+          __("Fix: Disable Right Click also works in the lightbox of the Default style.", "3d-image-gallery"),
+          __("Tweak: Style One is now called Style One (Polaroid).", "3d-image-gallery"),
+          __("Tweak: The refund texts on the Pricing pages match our refund policy.", "3d-image-gallery"),
+          __("Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro.", "3d-image-gallery"),
         ],
       },
       {
@@ -236,7 +239,7 @@ export const welcomeInfo = (adminUrl = "") => ({
   keywordsLabel: __("Styles", "3d-image-gallery"),
   keywords: [
     __("Default", "3d-image-gallery"),
-    __("Style One", "3d-image-gallery"),
+    __("Style One (Polaroid)", "3d-image-gallery"),
   ],
 
   // Tabbed getting-started guide shown beside the hero card.
@@ -265,7 +268,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 4,
             title: __("Pick a Style & Publish", "3d-image-gallery"),
-            body: __("Choose a <strong>style</strong>, then fine-tune columns, gaps, overlays, and captions in the sidebar before you <strong>Publish</strong>.", "3d-image-gallery"),
+            body: __("Choose a <strong>style</strong>, then fine-tune columns, gaps, shadows, and captions in the sidebar before you <strong>Publish</strong>.", "3d-image-gallery"),
           },
         ],
       },
@@ -368,7 +371,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 });
 
 export const demoInfo = {
-  allInOneLabel: __("See All Demos", "3d-image-gallery"),
+  allInOneLabel: __("See All Demos (Free and Pro)", "3d-image-gallery"),
   allInOneLink: "https://bblockswp.com/demo/image-gallery-default/",
   demos: [
     {
@@ -380,7 +383,7 @@ export const demoInfo = {
           url: "https://bblockswp.com/demo/image-gallery-block-style-default/",
         },
         {
-          title: __("Style One", "3d-image-gallery"),
+          title: __("Style One (Polaroid)", "3d-image-gallery"),
           url: "https://bblockswp.com/demo/image-gallery-style-one/",
         },
         {
@@ -433,5 +436,6 @@ export const pricingInfo = {
   },
   featured: {
     selected: 3, // choose from licenses item
+    text: __("Recommended", "3d-image-gallery"),
   },
 };

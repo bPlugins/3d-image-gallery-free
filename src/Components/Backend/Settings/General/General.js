@@ -357,7 +357,7 @@ const General = ({
     <>
       <HelpPanel
         slug="3d-image-gallery"
-        docsLink="https://bblockswp.com/docs/3d-image-gallery-block"
+        docsLink="https://wordpress.org/plugins/3d-image-gallery/#faq"
       />
       <PanelBody
         className="bPlPanelBody"

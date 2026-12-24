@@ -767,7 +767,8 @@ const Gallery = ({
           onTouchEnd={onTouchEnd}
           role="dialog"
           aria-modal="true"
-          aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}>
+          aria-label={popupItem?.title || __("Image viewer", "3d-image-gallery")}
+          onContextMenu={(e) => disableRightClick && e.preventDefault()}>
           <div className={`bigb-popup-content ${legacy("popupContent")}`}>
             <div
               className={`bigb-gallery-item ${legacy("galleryItem")}`}
