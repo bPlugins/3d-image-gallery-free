@@ -35,7 +35,7 @@ Everything adapts automatically to desktop, tablet, and mobile, and scripts only
 - **Image & Content Management:** Add, remove, duplicate, and edit gallery images, titles, and subtitles.
 - **Typography Controls:** Responsive text sizing for titles and subtitles on every device.
 - **Custom Styling Controls:** Design gallery cards with gradients, shadows, and hover effects.
-- **Date Display Controls:** Show or hide image dates and format them with the built-in date picker.
+- **Date Display Controls:** Show or hide image dates in the Polaroid style and format them with the built-in date picker.
 - **Bulk Import from Media Library:** Select multiple photos at once and add them as gallery items or images in one step, instead of one at a time.
 - **Albums & Filter Bar:** Group images into albums and let visitors filter the gallery with a clickable filter bar.
 - **Image Watermarking:** Overlay a text or logo watermark on gallery and lightbox images, with position, opacity, and where it applies all configurable.
@@ -149,7 +149,7 @@ The scripts only load on pages where the block is used, and thumbnails load as v
 
 = Can I add titles, subtitles, and dates to gallery images? =
 
-Yes. You can add and edit titles and subtitles for each image, customize their typography responsively, and show or hide image dates formatted with the built-in date picker.
+Yes. You can add and edit titles and subtitles for each image, customize their typography responsively. In the Polaroid style you can also show or hide image dates formatted with the built-in date picker.
 
 = Can I use a shortcode instead of the block? =
 
