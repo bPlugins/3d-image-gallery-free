@@ -12,6 +12,7 @@ import Watermark from "./Watermark";
 import cssSafeAttributes from "../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../utils/safeNav";
 import shareLink from "../../utils/shareLink";
+import focusWhenVisible from "../../utils/focusWhenVisible";
 import trapFocus from "../../utils/trapFocus";
 import {
   resolveAlt,
@@ -506,15 +507,11 @@ const Gallery = ({
     }
   }, [isPopup, activeIndex]);
 
-  // Focus moves in once, when the lightbox opens. It fades in and is still hidden for the
-  // first moment, when focus() does nothing, so wait a little.
+  // Focus moves in once, when the lightbox opens.
   const isOpen = isPopup && activeIndex !== null;
   useEffect(() => {
     if (!isOpen) return undefined;
-    const timer = setTimeout(() => {
-      popupGallery.current?.querySelector(".bigb-btn-close")?.focus();
-    }, 80);
-    return () => clearTimeout(timer);
+    return focusWhenVisible(() => popupGallery.current?.querySelector(".bigb-btn-close"));
   }, [isOpen]);
 
   const [isFullscreen, setIsFullscreen] = useState(false);

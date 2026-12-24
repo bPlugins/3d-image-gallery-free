@@ -167,14 +167,20 @@ private function displayContent( $post ) {
 }
 
 /**
- * The first gallery block, also when it sits inside a Group or Columns block.
+ * The first gallery block. Without one at the top level, it looks inside Group and Columns blocks.
  *
  * @param array $blocks Parsed blocks.
  * @return array|null
  */
 private function findGallery( $blocks ) {
 	foreach ( $blocks as $block ) {
-		$found = self::BLOCK === $block['blockName'] ? $block : $this->findGallery( $block['innerBlocks'] );
+		if ( self::BLOCK === $block['blockName'] ) {
+			return $block;
+		}
+	}
+
+	foreach ( $blocks as $block ) {
+		$found = $this->findGallery( $block['innerBlocks'] );
 		if ( $found ) {
 			return $found;
 		}
