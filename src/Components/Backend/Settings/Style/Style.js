@@ -558,7 +558,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           />
 
           <ColorsControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Active Button Colors", "3d-image-gallery")}
             value={cssSafeAttributes(filterBtnActiveColors)}
             onChange={(val) =>
@@ -572,7 +572,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           />
 
           <Typography
-            className="mt20"
+            className="bPlMT20"
             label={__("Button Typography", "3d-image-gallery")}
             value={filterBtnTypo}
             onChange={(val) => setAttributes({ filterBtnTypo: val })}

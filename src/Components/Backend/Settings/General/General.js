@@ -364,7 +364,7 @@ const General = ({
         title={__("Gallery", "3d-image-gallery")}
         initialOpen={true}>
         <SelectControl
-          className="bigb-choose-style mb10"
+          className="bigb-choose-style bPlMB10"
           label={__("Choose a Style", "3d-image-gallery")}
           labelPosition="left"
           value={styleSl}
@@ -380,7 +380,7 @@ const General = ({
             className="bPlPanelBody"
             title={`${__("Gallery Images", "3d-image-gallery")} (${(imagesData?.images || []).length})`}
             initialOpen={true}>
-            <div className="bigb-bulk-add-item mb10">
+            <div className="bigb-bulk-add-item bPlMB10">
               <MediaUploadCheck>
                 <MediaUpload
                   onSelect={bulkAddImages}
@@ -466,7 +466,7 @@ const General = ({
                   }}
                 />
                 <div style={{ marginTop: "12px" }}>
-                  <Label className="mb5">
+                  <Label className="bPlMB5">
                     {__("Apply Global Date (Sets date for all images):", "3d-image-gallery")}
                   </Label>
                   <div style={{ width: "100%", marginTop: "6px" }}>
@@ -517,7 +517,7 @@ const General = ({
               activeIndex >= 0 &&
               activeIndex < gallery.length && (
                 <div className="bigb-edit-item">
-                  <Label className="mb5 bigb-edit-item-heading">
+                  <Label className="bPlMB5 bigb-edit-item-heading">
                     {
                       // translators: %d is the position of the item in the gallery.
                       sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)
@@ -619,7 +619,7 @@ const General = ({
                     </MediaUploadCheck>
                   </div>
 
-                  <Label className="mb5">{__("Title", "3d-image-gallery")}</Label>
+                  <Label className="bPlMB5">{__("Title", "3d-image-gallery")}</Label>
                   <TextControl
                     value={title}
                     onChange={(val) => updateGallery("title", val)}
@@ -642,8 +642,8 @@ const General = ({
                   />
 
                   {albums?.length > 0 && (
-                    <div className="bigb-item-albums mt20">
-                      <Label className="mb5">
+                    <div className="bigb-item-albums bPlMT20">
+                      <Label className="bPlMB5">
                         {__("Assign to albums", "3d-image-gallery")}
                       </Label>
                       <div className="bigb-item-album-list">
@@ -671,7 +671,7 @@ const General = ({
                   )}
 
                   <ColorsControl
-                    className="mt20"
+                    className="bPlMT20"
                     value={cssSafeAttributes(colors)}
                     onChange={(val) => updateGallery("colors", val)}
                     defaults={{
@@ -692,7 +692,7 @@ const General = ({
                     }}
                   />
 
-                  <PanelRow className="itemAction mt20">
+                  <PanelRow className="itemAction bPlMT20">
                     <Button
                       className="removeItem"
                       label={__("Remove", "3d-image-gallery")}
@@ -743,7 +743,7 @@ const General = ({
             className="bPlPanelBody"
             title={__("Gallery Settings", "3d-image-gallery")}
             initialOpen={false}>
-            <Label className="mb5">
+            <Label className="bPlMB5">
               {__("Slide Speed (in seconds):", "3d-image-gallery")}
             </Label>
             <RangeControl
@@ -756,7 +756,7 @@ const General = ({
             />
 
             <SelectControl
-              className="mt20"
+              className="bPlMT20"
               label={__("Aspect Ratio", "3d-image-gallery")}
               value={aspectRatio}
               options={[
@@ -772,7 +772,7 @@ const General = ({
 
             {aspectRatio !== "original" && (
               <SelectControl
-                className="mt10"
+                className="bPlMT10"
                 label={__("Thumbnail Object Fit", "3d-image-gallery")}
                 value={objectFit}
                 options={[
@@ -786,7 +786,7 @@ const General = ({
 
             {(!aspectRatio || aspectRatio === "original") && (
               <UnitControl
-                className="mt20"
+                className="bPlMT20"
                 label={__("Item Height:", "3d-image-gallery")}
                 labelPosition="left"
                 value={itemHeight}
@@ -801,7 +801,7 @@ const General = ({
             title={__("Layout Settings", "3d-image-gallery")}
             initialOpen={false}>
             <PanelRow>
-              <Label className="mb5">{__("Columns:", "3d-image-gallery")}</Label>
+              <Label className="bPlMB5">{__("Columns:", "3d-image-gallery")}</Label>
               <Device />
             </PanelRow>
             <RangeControl
@@ -818,7 +818,7 @@ const General = ({
             />
 
             <UnitControl
-              className="mt20"
+              className="bPlMT20"
               label={__("Column Gap:", "3d-image-gallery")}
               labelPosition="left"
               value={columnGap}
@@ -827,7 +827,7 @@ const General = ({
             />
 
             <UnitControl
-              className="mt20"
+              className="bPlMT20"
               label={__("Row Gap:", "3d-image-gallery")}
               labelPosition="left"
               value={rowGap}
@@ -1001,7 +1001,7 @@ const General = ({
             )}
 
             <div className="bigb-album-manager">
-              <Label className="mb5">
+              <Label className="bPlMB5">
                 {__("Manage Albums / Categories:", "3d-image-gallery")}
               </Label>
               <div className="bigb-album-add-row">

@@ -1,7 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
-// Plans shown on the Pricing and Feature Comparison pages. The build gives them to the shared pages
-// in place of the plan request, see scripts/local-product-loader.js.
+// Plans shown on the Pricing and Feature Comparison pages.
 export default () => ({
   "id": "19835",
   "plans": [

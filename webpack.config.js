@@ -26,50 +26,9 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
-// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
-// rule, a rule on the core editor canvas and block icon colours. Here they are limited to this
-// plugin's own panels and blocks; the canvas and icon rules are dropped (the block icon is
-// this plugin's own svg; bpl-tools is untouched).
-const OWN_PANELS = ":is(.bigbInspector, .bPlDropdownPopover)";
-const scopeBplToolsStyles = {
-  postcssPlugin: "scope-bpl-tools-styles",
-  Once(root, { result }) {
-    const file = String(root.source?.input?.file || result.opts?.from || "");
-    if (!/bpl-tools[\\/]Components[\\/]style\.scss/.test(file)) {
-      return;
-    }
-    root.each((node) => {
-      if (node.type !== "rule") {
-        return;
-      }
-      const selectors = node.selectors.map((selector) => {
-        if (selector === ".edit-post-visual-editor .editor-styles-wrapper" || selector.includes("svg.bPlBlockIcon")) {
-          return null;
-        }
-        if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
-          return OWN_PANELS + " " + selector;
-        }
-        if (/^(\.block-editor-block-list__block|\.wp-block)\[data-align=.?full.?\]$/.test(selector)) {
-          return '.wp-block[data-type^="bigb/"][data-align=full]';
-        }
-        if (selector === ".components-button.has-icon .dashicon") {
-          return OWN_PANELS + " " + selector;
-        }
-        return selector;
-      }).filter(Boolean);
-      if (!selectors.length) {
-        node.remove();
-        return;
-      }
-      node.selectors = Array.from(new Set(selectors));
-    });
-  },
-};
-
-// Pro badge, upgrade button and sale styles from bpl-tools have no markup in
+// Pro badge and upgrade button styles from bpl-tools have no markup in
 // the free plugin, so they are left out of the CSS.
-const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade|\.onSale/;
+const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade/;
 const dropProOnlyStyles = {
   postcssPlugin: "drop-pro-only-styles",
   Rule(rule) {
@@ -83,19 +42,14 @@ const dropProOnlyStyles = {
 };
 
 // bpl-tools styles for components this plugin does not use (media picker, custom popover,
-// url input, rate box, video modal and tutorial button, demos gallery, unused spacing, tab and
+// url input, rate box, tutorial button, block icon colours, demos gallery, unused spacing, tab and
 // button variants, billing cycle tabs). Their markup is never rendered here. The cycle tabs show
 // only if the first price in src/admin/utils/product.js gets more than a lifetime price.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlVideoModal\w*|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|gap\d+|m[lr]\d+|mt(?:0|3|30|35)|mb(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|bPlGap\d+|bPlM[LR]\d+|bPlMT(?:0|3|30|35)|bPlMB(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   AtRule: {
-    keyframes: (atRule) => {
-      if (/^bPlVideo(FadeIn|Pop|BtnSlideIn(Left|Right))$/.test(atRule.params)) {
-        atRule.remove();
-      }
-    },
     // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on
     // a 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
     container: (atRule) => {
@@ -125,7 +79,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, dropProOnlyStyles, dropUnusedBplStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles],
       },
     },
   };
@@ -144,11 +98,6 @@ const rules = [
       ? { ...rule, use: rule.use.map(withFontImportsDropped) }
       : keepImageNames(rule),
   ),
-  {
-    test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare|DealPage)[\\/]index\.js$/,
-    enforce: "pre",
-    use: path.resolve(__dirname, "scripts/local-product-loader.js"),
-  },
   {
     test: /bpl-tools[\\/].*\.jsx?$/,
     exclude: /node_modules/,

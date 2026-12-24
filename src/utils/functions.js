@@ -53,7 +53,7 @@ const CustomShadowControl = (props) => {
 
   return (
     <PanelRow className={`bPlDropdown ${className}`}>
-      <Label className="mt5">{label}</Label>
+      <Label className="bPlMT5">{label}</Label>
 
       <Dropdown
         className="bPlDropdownContainer"

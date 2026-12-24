@@ -188,7 +188,7 @@ const GalleryPanel = ({
               />
               
               <div style={{ marginTop: "10px" }}>
-                <Label className="mb5">{__("Item Date:", "3d-image-gallery")}</Label>
+                <Label className="bPlMB5">{__("Item Date:", "3d-image-gallery")}</Label>
                 <div style={{ width: "100%", marginTop: "4px" }}>
                   <input
                     type="date"
@@ -214,7 +214,7 @@ const GalleryPanel = ({
 
           {premiumProps?.rootAttributes?.albums?.length > 0 && (
             <div className="bigb-item-albums">
-              <Label className="mb5">
+              <Label className="bPlMB5">
                 {__("Assign to Albums:", "3d-image-gallery")}
               </Label>
               <div className="bigb-item-album-list">
