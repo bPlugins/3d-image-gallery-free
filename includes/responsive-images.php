@@ -70,17 +70,6 @@ function bigb_free_responsive_source_for( $url, $attachment_id = 0 ) {
 	}
 
 	$id = absint( $attachment_id );
-	if ( ! $id ) {
-		// Only a file in this site's uploads folder can be an attachment, so
-		// other URLs skip the lookup.
-		$uploads = wp_get_upload_dir();
-		$base    = preg_replace( '#^https?:#i', '', (string) $uploads['baseurl'] );
-		if ( '' === $base || 0 !== strpos( preg_replace( '#^https?:#i', '', $url ), $base . '/' ) ) {
-			return '';
-		}
-		$id = (int) attachment_url_to_postid( $url );
-	}
-
 	if ( ! $id || 'attachment' !== get_post_type( $id ) || ! wp_attachment_is_image( $id ) ) {
 		return '';
 	}
@@ -102,6 +91,56 @@ function bigb_free_responsive_source_for( $url, $attachment_id = 0 ) {
 		return is_string( $u ) ? strtok( $u, '?#' ) : '';
 	};
 	return ( $cached['full'] && $strip( $cached['full'] ) === $strip( $url ) ) ? $cached['srcset'] : '';
+}
+
+
+
+/**
+ * Fill in missing attachment ids with one query for the whole gallery.
+ *
+ * @param array $candidates Image URL => attachment id, 0 if unknown.
+ * @return array Same map with the ids found.
+ */
+function bigb_free_find_attachment_ids( $candidates ) {
+	// Only a file in this site's uploads folder can be an attachment.
+	$uploads = wp_get_upload_dir();
+	$base    = preg_replace( '#^https?:#i', '', (string) $uploads['baseurl'] ) . '/';
+	$files   = array();
+	foreach ( $candidates as $url => $id ) {
+		$path = preg_replace( '#^https?:#i', '', (string) $url );
+		if ( ! $id && 0 === strpos( $path, $base ) ) {
+			$files[ $url ] = substr( $path, strlen( $base ) );
+		}
+	}
+	if ( ! $files ) {
+		return $candidates;
+	}
+
+	$ids = get_posts(
+		array(
+			'post_type'   => 'attachment',
+			'post_status' => 'any',
+			'nopaging'    => true,
+			'fields'      => 'ids',
+			'meta_query'  => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one query for the gallery in place of one per photo.
+				array(
+					'key'     => '_wp_attached_file',
+					'value'   => array_values( array_unique( $files ) ),
+					'compare' => 'IN',
+				),
+			),
+		)
+	);
+
+	_prime_post_caches( $ids, false, true );
+	$found = array();
+	foreach ( $ids as $id ) {
+		$found[ get_post_meta( $id, '_wp_attached_file', true ) ] = $id;
+	}
+	foreach ( $files as $url => $file ) {
+		$candidates[ $url ] = isset( $found[ $file ] ) ? $found[ $file ] : 0;
+	}
+	return $candidates;
 }
 
 
@@ -149,11 +188,30 @@ function bigb_free_add_responsive_sources( $attributes ) {
 		return $attributes;
 	}
 
+	$candidates = bigb_free_find_attachment_ids( array_slice( $candidates, 0, BIGB_RESPONSIVE_MAX_IMAGES, true ) );
+
+	// Load the photos and their cached sizes together, not one by one.
+	$ids = array_filter( array_unique( array_values( $candidates ) ) );
+	$ver = bigb_free_responsive_cache_version();
+	_prime_post_caches( $ids, false, true );
+	if ( ! wp_using_ext_object_cache() ) {
+		$options = array();
+		foreach ( $ids as $id ) {
+			$options[] = '_transient_bigb_rs_' . $id . '_' . $ver;
+			$options[] = '_transient_timeout_bigb_rs_' . $id . '_' . $ver;
+		}
+		wp_prime_option_caches( $options );
+	}
+
 	$map = array();
-	foreach ( array_slice( $candidates, 0, BIGB_RESPONSIVE_MAX_IMAGES, true ) as $url => $id ) {
+	foreach ( $candidates as $url => $id ) {
 		$srcset = bigb_free_responsive_source_for( $url, $id );
 		if ( '' !== $srcset ) {
-			$map[ $url ] = array( 'srcset' => $srcset );
+			$meta        = wp_get_attachment_metadata( $id );
+			$map[ $url ] = array(
+				'srcset' => $srcset,
+				'ratio'  => ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? round( $meta['width'] / $meta['height'], 3 ) : 0,
+			);
 		}
 	}
 

@@ -38,6 +38,8 @@ const FrontendGallery = ({ attributes }) => {
             gallery={gallery}
             slideSpeed={slideSpeed}
             columns={columns}
+            itemHeight={attributes?.itemHeight}
+            aspectRatio={attributes?.aspectRatio}
             responsive={attributes?.responsive}
             activeAlbum={activeAlbum}
             watermark={watermark}
@@ -74,7 +76,7 @@ const FrontendGallery = ({ attributes }) => {
   );
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+const mountGalleries = () => {
   syncGoogleFonts();
   const allImageGallery = document.querySelectorAll(
     ".wp-block-bigb-image-gallery",
@@ -105,4 +107,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     imageGallery?.removeAttribute("data-attributes");
   });
-});
+};
+
+// Speed plugins may run this file after the page has loaded.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", mountGalleries);
+} else {
+  mountGalleries();
+}

@@ -45,7 +45,7 @@ Everything adapts automatically to desktop, tablet, and mobile, and scripts only
 - **Right-Click Protection:** Optionally prevent visitors from right-clicking to save gallery images.
 - **Keyboard & Screen Reader Accessible:** Gallery items and the lightbox are fully keyboard-operable, with proper ARIA roles and focus handling.
 - **Optimized Script Loading:** Scripts load only on pages where the block is used.
-- **Translation Ready:** All plugin texts can be translated into your language.
+- **Translation Ready:** The plugin screens, buttons and messages can be translated into your language.
 
 ### Image Gallery Block Pro
 
@@ -112,7 +112,7 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 
 1. Go to **Image Gallery > Add New** in your admin menu.
 2. Build the gallery and click **Publish**.
-3. Go to **Image Gallery > All Image Gallery** and click the shortcode in the **Shortcode** column to copy it, e.g. `[bigb_image_gallery id=123]`.
+3. Go to **Image Gallery > All Galleries** and click the shortcode in the **Shortcode** column to copy it, e.g. `[bigb_image_gallery id=123]`.
 4. Paste it into any post, page, widget, page-builder row or theme template.
 
 Edit the gallery once and every place you pasted it updates.
@@ -161,7 +161,7 @@ The block itself has not changed. If you only need a gallery on one page, adding
 
 = Is Image Gallery Block translation ready? =
 
-Yes. All plugin texts can be translated into your language.
+Yes. The plugin screens, buttons and messages can be translated into your language.
 
 = How do I get support? =
 
@@ -210,7 +210,7 @@ Build Tools Used: Webpack, Babel, PostCSS.
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the sample photos ship with the plugin.
 
 = Google Fonts =
-* (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Load Google Fonts for typography" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
+* (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Load Google Fonts" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
 * Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
@@ -242,7 +242,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: A broken card value in a gallery no longer stops the page from loading.
 * Fix: A broken card value no longer stops the block from opening in the editor.
 * Security: Text typed into block markup can no longer add its own CSS to the page.
-* Tweak: The Google Fonts setting is now a switch inside the Settings page.
+* Tweak: Google Fonts are now off until an administrator turns on "Load Google Fonts" on the dashboard Settings page. Galleries that use a Google font show a system font until then.
 * Security: Gallery style values saved in a post are checked before they are printed as CSS.
 * Fix: The first-activation redirect to the dashboard no longer fires during background requests or WP-CLI.
 * Fix: Dashboard texts can now be translated.
@@ -253,7 +253,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Security: Cached image sizes are kept per Media Library image, so requests cannot fill the database.
 * Security: A new page is filled in only from the dashboard Start button.
 * Fix: A quote in a caption no longer stops the gallery from showing.
-* Fix: The Google Fonts setting now loads the font you pick.
+* Fix: With Google Fonts on, the font you pick loads on the page and in the editor.
 * Fix: The gallery no longer cuts off theme containers, so sticky headers and full width blocks work again.
 * Tweak: Removed the bundled Freemius SDK and the options it left behind.
 * Tweak: Uninstall also removes cached image sizes, and the Settings page lists what it deletes.
@@ -273,6 +273,19 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Tweak: Removed a few unused styles and an unused function.
 * Fix: Child pages of a page named "Image Gallery" open again. Gallery posts have no web address, so they no longer add rewrite rules.
 * Fix: Old galleries no longer show unsaved changes when they open in the editor.
+* Fix: Photos no longer stay blank after an album filter is used and "All" is clicked again.
+* Fix: With an aspect ratio set, the lightbox fits the screen again and its close button can be reached.
+* Fix: One deleted or empty photo no longer hides the other photos of the same item.
+* Fix: Photos added in bulk to the Polaroid style get their real upload date and no sample text.
+* Fix: The date field of a Polaroid photo reads every date format correctly and follows the photo when you sort.
+* Fix: Adding, duplicating or removing an item keeps you on that item in the sidebar.
+* Fix: Clicking an item with a custom link in the editor selects it and no longer leaves the editor.
+* Fix: Closing the lightbox and quickly opening another photo no longer closes the new one.
+* Fix: Deleting an album also removes it from Polaroid photos.
+* Fix: A shortcode in square brackets in a title no longer breaks the data for search engines.
+* Fix: The gradient, font family, weight, tablet and mobile size of the filter buttons and the tablet margin of the Polaroid date now work. If you had set them before, they show after this update.
+* Fix: The keyboard focus is visible on the filter buttons.
+* Tweak: Photos saved without a Media Library id are looked up with one query per gallery.
 * Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too.
 * Fix: The lightbox item has its own id, so no id appears twice on the page.
 * Tweak: Gallery posts no longer show in the site search.
@@ -298,6 +311,23 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Tweak: The Default style has a real preview picture in the style picker.
 * Tweak: The refund texts on the Pricing pages match our refund policy.
 * Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro.
+* Fix: Photos no longer act as buttons when the lightbox is off and there is no link.
+* Tweak: Photos wait while you point at them or have the lightbox open, and the lightbox stops changing by itself once a visitor picks a photo. Visitors who ask for reduced motion see no automatic changes.
+* Fix: Previous and Next are on the correct side on right-to-left sites, and hidden when the Polaroid lightbox has one photo.
+* Fix: Switching the style keeps the Custom Link of each photo.
+* Fix: The page source no longer holds the photos of the style that is not shown.
+* Fix: Wide photos in tall tiles look sharp on tablets and desktops.
+* Fix: The tablet preview in the editor shows the Tablet columns.
+* Fix: The Polaroid lightbox saves photos with names in any language, and no longer saves an error page for a deleted photo.
+* Fix: The shortcode in the gallery list can be copied with the keyboard.
+* Fix: Photos show without a long wait after an album filter or Load More in large galleries.
+* Fix: The block opens on the Widgets screen and in the Customizer, and its settings work there.
+* Fix: The gallery shows when a speed plugin loads its script late.
+* Fix: The Polaroid lightbox stays above sticky headers, and an item without a photo no longer shows a broken image.
+* Fix: Pinch zoom in the lightbox no longer changes the photo, and the arrows stay above the browser bar on phones.
+* Fix: Left and Right of the filter buttons are correct on right-to-left sites.
+* Fix: Screen readers read only the photo that is shown in the lightbox, and hear when a link was copied.
+* Fix: Changing the date format no longer turns a text such as "December 2" into a wrong date.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

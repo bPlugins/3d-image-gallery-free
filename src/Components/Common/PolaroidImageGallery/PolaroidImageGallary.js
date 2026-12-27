@@ -4,11 +4,12 @@ import { __ } from "@wordpress/i18n";
 import { Modal } from "../Modal";
 import Watermark from "../Watermark";
 import cssSafeAttributes from "../../../utils/cssSafeAttributes";
-import { safeNavigate } from "../../../utils/safeNav";
+import { isSafeHttpUrl, safeNavigate } from "../../../utils/safeNav";
+import focusFirstNew from "../../../utils/focusFirstNew";
 import { responsiveProps, cssLengthToPx } from "../../../utils/imageModel";
 import { resolveAlt } from "../../../utils/imageModel";
 
-const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
+const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false }) => {
   // Card width is fixed by the card style, so size hints come from it; if it
   // cannot be read (%, calc...) fall back to 100vw, which can never blur.
   const cardW = attributes?.styles?.card?.width || {};
@@ -35,13 +36,14 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
     loadMoreBtnTypo,
   } = attributes;
   const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
-  const rawImages = imagesData?.images || [];
-  const images =
-    activeAlbum && activeAlbum !== "*"
-      ? rawImages.filter(
-          (img) => Array.isArray(img?.albs) && img.albs.includes(activeAlbum)
-        )
-      : rawImages;
+  const rawImages = Array.isArray(imagesData?.images) ? imagesData.images : [];
+  // An item without a photo shows only in the editor.
+  const images = rawImages.filter(
+    (img) =>
+      (isEditor || img?.url) &&
+      (!activeAlbum || activeAlbum === "*" ||
+        (Array.isArray(img?.albs) && img.albs.includes(activeAlbum)))
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(enableLoadMore ? imagesPerLoad : rawImages.length);
@@ -56,7 +58,8 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
 
   const openModal = (index) => {
     const item = displayedImages[index];
-    if (item?.link && safeNavigate(item.link)) {
+    // In the editor a click selects the block, it does not follow the link.
+    if (item?.link && (isEditor || safeNavigate(item.link))) {
       return;
     }
     if (!enableLightbox) return;
@@ -93,18 +96,21 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
         <div className={`bigb-justify-center bigb-polaroid-wrapper ${legacy("polaroid-wrapper")}`}>
           {displayedImages?.map((image, index) => {
             const rotation = getRotation(index);
+            // Without a link or a lightbox the frame is a plain photo, not a button.
+            const isLink = isSafeHttpUrl(image?.link);
+            const isActive = isLink || enableLightbox;
             return (
               <div
-                key={image?.id}
-                className={`bigb-polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 bigb-cursor-pointer ${legacy("polaroid-container")}`}
+                key={rawImages.indexOf(image)}
+                className={`bigb-polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 ${isActive ? "bigb-cursor-pointer" : ""} ${legacy("polaroid-container")}`}
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: "transform 0.3s ease",
                 }}
                 onClick={() => openModal(index)}
-                role="button"
-                tabIndex={0}
-                aria-label={image?.title || __("Open image", "3d-image-gallery")}
+                role={isActive ? (isLink ? "link" : "button") : undefined}
+                tabIndex={isActive ? 0 : undefined}
+                aria-label={isActive ? image?.title || __("Open image", "3d-image-gallery") : undefined}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
@@ -162,9 +168,12 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*" }) => {
                 borderRadius: `${loadMoreBtnTypo?.borderRadius !== undefined ? loadMoreBtnTypo.borderRadius : 4}px`,
                 fontSize: `${loadMoreBtnTypo?.fontSize !== undefined ? loadMoreBtnTypo.fontSize : 16}px`
               }}
-              onClick={() => setVisibleCount((prev) => prev + imagesPerLoad)}
+              onClick={(e) => {
+                focusFirstNew(e, displayedImages.length);
+                setVisibleCount((prev) => prev + imagesPerLoad);
+              }}
             >
-              {loadMoreBtnText}
+              {loadMoreBtnText || __("Load More", "3d-image-gallery")}
             </button>
           </div>
         )}

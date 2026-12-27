@@ -110,7 +110,7 @@ const CustomShadowControl = (props) => {
                 {type === "box" && (
                   <PanelRow>
                     <UnitControl
-                      label={__("Spreed:", "3d-image-gallery")}
+                      label={__("Spread:", "3d-image-gallery")}
                       labelPosition="left"
                       value={spreed}
                       onChange={(val) => updateShadow("spreed", val)}

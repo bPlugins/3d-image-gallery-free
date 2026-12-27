@@ -17,6 +17,12 @@ import {
 // Empty until the site owner turns Google Fonts on (see utils/googleFonts.js).
 const googleFontLink = (typo) => getTypoCSS("", typo)?.googleFontLink || "";
 
+const filterBtnCSS = (colors) => {
+  const { color, bgType, bg, gradient } = colors || {};
+  const background = bgType === "gradient" && gradient ? gradient : bg;
+  return `${color ? `color: ${color};` : ""} ${background ? `background: ${background};` : ""}`;
+};
+
 const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
   const clientId = cssSafeId(rawId);
   const {
@@ -63,6 +69,25 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
   const gallerySl = `#bigbImageGallery-${clientId} .bigbImageGallery`;
   const mainSl = `#bigbImageGallery-${clientId}`;
 
+  // Filter buttons. The tablet and mobile sizes had no effect before 2.4.6, so an untouched
+  // default (14) there still follows the desktop size and saved galleries look the same.
+  const filterBtnSl = `${mainSl} .bigbFilterBar .bigbFilterBtn`;
+  const { desktop: filterSize, tablet: filterTabSize, mobile: filterMobSize } =
+    filterBtnTypo?.fontSize || {};
+  const filterTypo = {
+    ...filterBtnTypo,
+    fontSize: {
+      desktop: filterSize,
+      tablet: filterTabSize === 14 ? filterSize : filterTabSize,
+      mobile: filterMobSize === 14 ? filterSize : filterMobSize,
+    },
+  };
+
+  // The same for the tablet date margin: only a changed one is printed.
+  const tabletDateMargin = getBoxCSS(date?.margin?.tablet);
+  const isTabletDateMarginSet =
+    date?.margin?.tablet && tabletDateMargin !== "8px 0px 8px 0px";
+
   // Polaroid layout
   const polaroidMainBlockSl = `${mainSl} .bigbImageGallery.${styleClass(styleSl)} .bigb-polaroid-gallery`;
   const polaroidWrapperSl = `${polaroidMainBlockSl} .bigb-polaroid-wrapper`;
@@ -90,11 +115,10 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
     })
     .join("");
 
-  const shadowValue =
-    shadow?.map((s) => getShadowCSS(s, "box")).join(", ") || "none";
-
-  const hoverShadowValue =
-    hoverShadow?.map((s) => getShadowCSS(s, "box")).join(", ") || "none";
+  const shadowsCSS = (list) =>
+    (Array.isArray(list) && list.map((s) => getShadowCSS(s, "box")).join(", ")) || "none";
+  const shadowValue = shadowsCSS(shadow);
+  const hoverShadowValue = shadowsCSS(hoverShadow);
 
   return (
     <>
@@ -112,6 +136,7 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
 ${googleFontLink(date?.typography)}
       ${googleFontLink(modalTitle?.typography)}
       ${googleFontLink(modalDescription?.typography)}
+      ${googleFontLink(filterTypo)}
 
 ${getTypoCSS(`${gallerySl} .bigb-gallery-header h3`, titleTypo)?.styles || ""}
       ${
@@ -133,8 +158,11 @@ ${gallerySl} .bigb-gallery-items {
               grid-gap: ${rowGap} ${columnGap};
             }
 
-            ${gallerySl} .bigb-gallery-item {
+            ${gallerySl} :where(.bigb-gallery-items) .bigb-gallery-item {
               ${aspectRatio && aspectRatio !== "original" ? `aspect-ratio: ${aspectRatio}; height: auto !important;` : `height: ${itemHeight};`}
+            }
+
+            ${gallerySl} .bigb-gallery-item {
               ${getBackgroundCSS(background)}
               box-shadow: ${getShadowCSS(galleryShadow)};
             }
@@ -150,19 +178,18 @@ ${gallerySl} .bigb-gallery-items {
             }
 
             ${mainSl} .bigbFilterBar {
-              ${filter?.align ? `justify-content: ${filter.align === 'left' ? 'flex-start' : filter.align === 'right' ? 'flex-end' : 'center'};` : ""}
+              ${filter?.align ? `justify-content: ${['left', 'right'].includes(filter.align) ? filter.align : 'center'};` : ""}
               ${filter?.margin?.bottom ? `margin-bottom: ${filter.margin.bottom};` : ""}
             }
 
-            ${mainSl} .bigbFilterBar .bigbFilterBtn {
-              ${filterBtnColors?.color ? `color: ${filterBtnColors.color};` : ""}
-              ${filterBtnColors?.bg ? `background-color: ${filterBtnColors.bg};` : ""}
-              ${filterBtnTypo?.fontSize?.desktop ? `font-size: ${filterBtnTypo.fontSize.desktop}px;` : ""}
+            ${getTypoCSS(filterBtnSl, filterTypo)?.styles || ""}
+
+            ${filterBtnSl} {
+              ${filterBtnCSS(filterBtnColors)}
             }
 
-            ${mainSl} .bigbFilterBar .bigbFilterBtn.bigb-active {
-              ${filterBtnActiveColors?.color ? `color: ${filterBtnActiveColors.color};` : ""}
-              ${filterBtnActiveColors?.bg ? `background-color: ${filterBtnActiveColors.bg};` : ""}
+            ${filterBtnSl}.bigb-active {
+              ${filterBtnCSS(filterBtnActiveColors)}
             }
 
 ${polaroidContainerSl}{
@@ -226,6 +253,8 @@ ${tabBreakpoint}{
 			${polaroidDescriptionSl}{
 			margin: ${getBoxCSS(description?.margin?.tablet)};
 			}
+
+			${isTabletDateMarginSet ? `${polaroidDateSl}{ margin: ${tabletDateMargin}; }` : ""}
 
 			${polaroidMainBlockSl}{
 				${getBackgroundCSS(container?.bg?.tablet)}
@@ -291,7 +320,8 @@ ${tabBreakpoint}{
         dangerouslySetInnerHTML={safeStyleHtml({
           __html: gallery
             ?.map((item, index) => {
-              const { colors = {}, btnColors = {} } = item;
+              const colors = item?.colors || {};
+              const btnColors = item?.btnColors || {};
 
               // The grid item and its lightbox copy have their own ids.
               const itemId = `#bigb-gallery-item-${clientId}-${index}`;

@@ -47,6 +47,7 @@ export const migrateStyleOneAttributes = (attributes) => {
     updatedStyles.card = {};
     needsUpdate = true;
   }
+  updatedStyles.card = { ...updatedStyles.card };
 
   // Migrate each card attribute
   Object.keys(DEFAULT_CARD_ATTRIBUTES).forEach((key) => {

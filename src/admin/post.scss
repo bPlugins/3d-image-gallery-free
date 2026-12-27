@@ -9,7 +9,6 @@ $primaryColor: #146EF5;
 		cursor: pointer;
 		text-align: center;
 		border: none;
-		outline: none;
 		background-color: $primaryColor;
 		color: #fff;
 		padding: 4px 10px;
@@ -44,7 +43,8 @@ $primaryColor: #146EF5;
 		}
 	}
 
-	&:hover .bigb-tooltip {
+	&:hover .bigb-tooltip,
+	&:focus-within .bigb-tooltip {
 		visibility: visible;
 		opacity: 1;
 	}

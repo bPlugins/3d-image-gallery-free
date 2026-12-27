@@ -93,7 +93,9 @@ $primaryColor: #146ef5;
       &:hover .bigb-gallery-header,
       &.bPlNowEditing .bigb-gallery-header,
       &:hover .bigb-gallery-header::before,
-      &.bPlNowEditing .bigb-gallery-header::before {
+      &.bPlNowEditing .bigb-gallery-header::before,
+      &:focus-visible .bigb-gallery-header,
+      &:focus-visible .bigb-gallery-header::before {
         opacity: 1;
       }
 
@@ -102,12 +104,16 @@ $primaryColor: #146ef5;
       &:hover .bigb-gallery-header h3,
       &.bPlNowEditing .bigb-gallery-header h3,
       &:hover .bigb-gallery-header h5,
-      &.bPlNowEditing .bigb-gallery-header h5 {
+      &.bPlNowEditing .bigb-gallery-header h5,
+      &:focus-visible .bigb-gallery-header,
+      &:focus-visible .bigb-gallery-header h3,
+      &:focus-visible .bigb-gallery-header h5 {
         transform: translateX(0);
       }
 
       &:hover .bigb-gallery-header::before,
-      &.bPlNowEditing .bigb-gallery-header::before {
+      &.bPlNowEditing .bigb-gallery-header::before,
+      &:focus-visible .bigb-gallery-header::before {
         transform: skew(-15deg) translateX(0);
       }
     }
@@ -279,6 +285,7 @@ $primaryColor: #146ef5;
 
       nav.bigb-controls {
         display: flex;
+        direction: ltr; // Previous stays on the left on right-to-left sites.
         align-items: center;
 
         .bigb-control {
@@ -339,6 +346,7 @@ $primaryColor: #146ef5;
     .bigb-popup {
       width: 100vw;
       height: 100vh;
+      height: 100dvh; // Without the browser bar on phones.
       position: fixed;
       top: 0;
       left: 0;
@@ -374,6 +382,7 @@ $primaryColor: #146ef5;
         .bigb-gallery-item {
           width: 100% !important;
           height: calc(100vh - 60px) !important;
+          height: calc(100dvh - 60px) !important;
           margin: 0;
 
           &:hover,
@@ -622,6 +631,11 @@ $primaryColor: #146ef5;
       transition-duration: 300ms;
     }
 
+    // Above sticky headers, like the lightbox of the Default style.
+    .bigb-modal-container {
+      z-index: 2000;
+    }
+
     /* Modal Content */
     .bigb-relative {
       position: relative;
@@ -818,7 +832,6 @@ $primaryColor: #146ef5;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease-in-out;
-    outline: none;
     line-height: 1.4;
 
     &:hover,
@@ -892,7 +905,7 @@ $primaryColor: #146ef5;
    see no change. Covers every clickable gallery card, the filter and load-more
    buttons, and every control inside the lightbox. */
 .wp-block-bigb-image-gallery {
-  .bigb-gallery-item[role="button"]:focus-visible,
+  .bigb-gallery-item[role]:focus-visible,
   .bigb-polaroid-container:focus-visible {
     outline: 3px solid #146ef5;
     outline-offset: 3px;

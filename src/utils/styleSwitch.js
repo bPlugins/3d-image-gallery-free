@@ -105,6 +105,7 @@ export const groupsToItems = (gallery, template = {}) => {
           ? `${group.title} ${i + 1}`
           : group.title || "";
       item.description = group.subtitle || "";
+      if (group.link) item.link = group.link;
       if (meta.attachmentId) item.attachmentId = meta.attachmentId;
       if (meta.alt !== undefined) item.alt = meta.alt;
       if (meta.decorative) item.decorative = true;
@@ -149,6 +150,7 @@ export const itemsToGroups = (images, groupTemplate = {}) =>
         bg: "#000a1480",
       },
       albs: Array.isArray(item.albs) ? [...item.albs] : [],
+      ...(item.link && { link: item.link }),
       imageMeta: [itemMeta(item)],
     }));
 

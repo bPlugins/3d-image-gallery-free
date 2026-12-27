@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 const root = path.resolve(import.meta.dirname, "..");
 const copy = path.join(import.meta.dirname, "_parseGalleryDate.tmp.mjs");
 fs.copyFileSync(path.join(root, "src/utils/parseGalleryDate.js"), copy);
-const { default: parseGalleryDate } = await import(pathToFileURL(copy).href);
+const { default: parseGalleryDate, galleryDateFormat } = await import(pathToFileURL(copy).href);
 fs.unlinkSync(copy);
 
 const ymd = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()];
@@ -29,4 +29,17 @@ test("empty or odd values give null", () => {
   assert.equal(parseGalleryDate(""), null);
   assert.equal(parseGalleryDate(undefined), null);
   assert.equal(parseGalleryDate("not a date"), null);
+  assert.equal(parseGalleryDate("Summer 2019"), null);
+  assert.equal(parseGalleryDate("December 2"), null);
+  assert.equal(parseGalleryDate("June 1, 20"), null);
+  assert.equal(parseGalleryDate("Room 12"), null);
+  assert.deepEqual(ymd(parseGalleryDate("Dec 25, 2026")), [2026, 12, 25]);
+});
+
+test("finds the format a date was saved in", () => {
+  assert.equal(galleryDateFormat("03-04-2026"), "MM-dd-yyyy");
+  assert.equal(galleryDateFormat("25/12/2026"), "dd/MM/yyyy");
+  assert.equal(galleryDateFormat("December 25, 2026 "), "MMMM d, yyyy");
+  assert.equal(galleryDateFormat("December 2"), undefined);
+  assert.equal(galleryDateFormat(undefined), undefined);
 });

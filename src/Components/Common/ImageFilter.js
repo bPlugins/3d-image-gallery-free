@@ -12,7 +12,7 @@ const ImageFilter = ({
     return null;
   }
 
-  const { allText = __("All", "3d-image-gallery"), align = "center", margin = {} } =
+  const { allText, align = "center", margin = {} } =
     filter;
 
   return (
@@ -29,10 +29,10 @@ const ImageFilter = ({
         onClick={() => setActiveAlbum("*")}
         aria-pressed={activeAlbum === "*"}
       >
-        {allText}
+        {allText || __("All", "3d-image-gallery")}
       </button>
       {albums.map((album, index) => {
-        if (!album || !album.trim()) return null;
+        if (typeof album !== "string" || !album.trim()) return null;
         const isCurrent = activeAlbum === album;
         return (
           <button

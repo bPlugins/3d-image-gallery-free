@@ -31,7 +31,7 @@ export const styleItems = {
           id: "2",
           url: coffeeImg,
           title: "Coffee Moment",
-          description: "Cup of coffee on wooden table",
+          description: "Cup of coffee beside a jar of beans",
           date: "2023-05-20",
         },
         {
@@ -51,8 +51,8 @@ export const styleItems = {
         {
           id: "5",
           url: colorfulImg,
-          title: "Colorful Street",
-          description: "Vibrant street with colorful buildings",
+          title: "Hillside Homes",
+          description: "Colorful houses on a hillside",
           date: "2023-07-12",
         },
         {
@@ -422,9 +422,9 @@ export const getNewItemByStyle = (styleSl) => {
       return {
         id: Math.random().toString(36).substring(2, 9),
         url: cityImg,
-        title: "Vintage City",
-        description: "City street with vintage feel",
-        date: "2023-04-15",
+        title: __("Photo title", "3d-image-gallery"),
+        description: __("Add a short line", "3d-image-gallery"),
+        date: "",
       };
     default:
       return {};

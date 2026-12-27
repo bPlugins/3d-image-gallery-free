@@ -10,12 +10,12 @@ import {
   BoxControl,
   ColorControl,
   ColorsControl,
-  Device,
   Label,
   ShadowControl,
   Typography,
 } from "../../../../../../bpl-tools/Components";
 
+import DeviceSwitch from "../DeviceSwitch";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import CustomShadowControl from "../../../../utils/functions";
 import cssSafeAttributes from "../../../../utils/cssSafeAttributes";
@@ -125,7 +125,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           >
             <PanelRow>
               <Label>{__("Columns", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <NumberControl
               style={{ width: "100%" }}
@@ -145,7 +145,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Cards Width", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <UnitControl
               value={card?.width?.[device]}
@@ -165,7 +165,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Images Height", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <UnitControl
               value={card?.height?.[device]}
@@ -185,7 +185,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Cards Gap", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <UnitControl
               value={card?.gap?.[device]}
@@ -238,7 +238,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Title Margin", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <BoxControl
               values={title?.margin?.[device]}
@@ -286,7 +286,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Description Margin", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <BoxControl
               values={description?.margin?.[device]}
@@ -335,7 +335,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Date Margin", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <BoxControl
               values={date?.margin?.[device]}
@@ -473,7 +473,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           >
             <PanelRow>
               <Label>{__("Background", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <Background
               value={container?.bg?.[device]}
@@ -500,7 +500,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Margin", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <BoxControl
               values={container?.margin?.[device]}
@@ -521,7 +521,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
             <PanelRow>
               <Label>{__("Padding", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <BoxControl
               values={container?.padding?.[device]}

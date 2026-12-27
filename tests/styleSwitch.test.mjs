@@ -102,3 +102,14 @@ test("authored Default groups are never overwritten from layout items", () => {
   const d = apply(more, "styleDefault");
   assert.deepEqual(d.gallery, s.gallery);
 });
+
+test("the Custom Link goes along when the style changes, both ways", () => {
+  const link = "https://x.test/shop";
+  const a = { styleSl: "styleDefault", albums: [], styles: {}, gallery: [{ title: "A", subtitle: "", images: ["https://x.test/1.jpg"], albs: [], link }, { title: "B", subtitle: "", images: ["https://x.test/2.jpg"], albs: [] }], imagesData: { images: [] } };
+  const p = apply(a, "styleOne").imagesData.images;
+  assert.equal(p[0].link, link);
+  assert.equal("link" in p[1], false);
+  const d = apply({ styleSl: "styleOne", albums: [], styles: {}, gallery: [], imagesData: { images: p } }, "styleDefault").gallery;
+  assert.equal(d[0].link, link);
+  assert.equal("link" in d[1], false);
+});

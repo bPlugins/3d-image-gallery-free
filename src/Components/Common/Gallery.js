@@ -12,47 +12,27 @@ import Watermark from "./Watermark";
 import cssSafeAttributes from "../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../utils/safeNav";
 import shareLink from "../../utils/shareLink";
+import downloadImage from "../../utils/downloadImage";
 import focusWhenVisible from "../../utils/focusWhenVisible";
 import trapFocus from "../../utils/trapFocus";
+import focusFirstNew from "../../utils/focusFirstNew";
+import { swipeStart, swipeDirection } from "../../utils/swipe";
 import {
   resolveAlt,
   responsiveProps,
-  buildSizes,
+  coverSizes,
+  dropEmptyImages,
 } from "../../utils/imageModel";
 
-const useInterval = (callback, time, delay) => {
-  const intervalRef = useRef();
-
-  const stop = useCallback(() => clearInterval(intervalRef.current), []);
-
-  const start = useCallback((delay) => {
-    const _start = () => {
-      intervalRef.current = setInterval(callback, time);
-    };
-
-    stop();
-
-    if (+delay > 0) {
-      setTimeout(_start, delay);
-    } else {
-      _start();
-    }
-  }, []);
-
-  useEffect(() => {
-    start(delay);
-    return stop;
-  }, []);
-
-  return { intervalRef, start, stop };
-};
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
 const GalleryImages = ({
   images,
   imgIndex = 0,
   wrapper,
   container,
-  loadCount,
   altText = "",
   imageMeta = [],
   responsive = null,
@@ -60,7 +40,20 @@ const GalleryImages = ({
   eager = false,
   watermark = null,
   location = "gallery",
-}) => (
+}) => {
+  // Kept per mount: a tile that comes back after filtering counts again. A photo
+  // that fails counts too, so one deleted photo does not hide the others.
+  const settled = useRef(new Set());
+  const onSettled = (index) => {
+    settled.current.add(index);
+    if (settled.current.size < images.length) return;
+    container.current?.classList.add("bigb-gallery-images-loaded", ...legacyList("galleryImagesLoaded"));
+    wrapper.current
+      ?.querySelector(".bigb-gallery-loader")
+      ?.classList.remove("bigb-visible", "visible");
+  };
+
+  return (
   <div
     className={`bigb-gallery-images ${legacy("galleryImages")}`}
     ref={container}
@@ -71,27 +64,22 @@ const GalleryImages = ({
           key={i}
           className={imgIndex === i ? `bigb-image-visible ${legacy("imageVisible")}` : ""}
           src={image}
-          {...responsiveProps({ responsive }, image, sizes)}
+          {...responsiveProps({ responsive }, image, sizes?.(responsive?.[image]?.ratio))}
           alt={resolveAlt(
             imageMeta?.[i],
             images.length > 1 ? `${altText} ${i + 1}`.trim() : altText,
           )}
+          aria-hidden={location === "popup" && imgIndex !== i ? "true" : undefined}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          onLoad={() => {
-            loadCount.current++;
-            if (loadCount.current === images.length) {
-              container.current?.classList.add("bigb-gallery-images-loaded", ...legacyList("galleryImagesLoaded"));
-              wrapper.current
-                ?.querySelector(".bigb-gallery-loader")
-                ?.classList.remove("bigb-visible", "visible");
-            }
-          }}
+          onLoad={() => onSettled(i)}
+          onError={() => onSettled(i)}
         />
       ))}
     {watermark && <Watermark watermark={watermark} location={location} />}
   </div>
-);
+  );
+};
 
 const GalleryLoader = () => (
   <span className={`bigb-gallery-loader bigb-visible ${legacy("galleryLoader visible")}`}>
@@ -270,9 +258,11 @@ const GalleryHeader = ({
 
 const Gallery = ({
   clientId = "",
-  gallery = [],
+  gallery: savedGallery = [],
   slideSpeed,
   columns,
+  itemHeight,
+  aspectRatio,
   responsive = null,
   isPopup = true,
   editActiveIndex = null,
@@ -292,6 +282,7 @@ const Gallery = ({
   loadMoreBtnTypo,
 }) => {
   const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
+  const gallery = useMemo(() => savedGallery.map(dropEmptyImages), [savedGallery]);
   const galleryGridRef = useRef(null);
   const prevRectsRef = useRef(new Map());
   const isFirstRenderRef = useRef(true);
@@ -315,9 +306,10 @@ const Gallery = ({
     }
   }, [enableLoadMore, imagesPerLoad, activeAlbum]); // Reset on album change too
 
-  const displayedItems = enableLoadMore
-    ? visibleItems.slice(0, visibleCount)
-    : visibleItems;
+  const displayedItems = useMemo(
+    () => (enableLoadMore ? visibleItems.slice(0, visibleCount) : visibleItems),
+    [visibleItems, enableLoadMore, visibleCount],
+  );
 
   useLayoutEffect(() => {
     if (isFirstRenderRef.current) {
@@ -332,8 +324,19 @@ const Gallery = ({
     const containerRect = container.getBoundingClientRect();
     const itemEls = container.querySelectorAll(".bigb-gallery-item[data-item-key]");
 
-    if (prevRects && prevRects.size > 0) {
-      itemEls.forEach((el, visualIndex) => {
+    // Moving and new tiles are animated. After that the stylesheet takes over again.
+    const clearWhenDone = (el) => {
+      const onEnd = (e) => {
+        if (e.target !== el) return;
+        el.removeEventListener("transitionend", onEnd);
+        el.style.transform = el.style.transition = el.style.opacity = "";
+      };
+      el.addEventListener("transitionend", onEnd);
+    };
+
+    if (prevRects.size > 0 && !prefersReducedMotion()) {
+      let newCount = 0;
+      itemEls.forEach((el) => {
         const key = el.dataset.itemKey;
         const prevData = prevRects.get(key);
         const newRect = el.getBoundingClientRect();
@@ -348,9 +351,10 @@ const Gallery = ({
             el.getBoundingClientRect();
             el.style.transition = "transform 0.4s cubic-bezier(0.2, 0, 0.2, 1)";
             el.style.transform = "";
+            clearWhenDone(el);
           }
         } else {
-          const delay = visualIndex * 30;
+          const delay = Math.min(newCount++ * 30, 300);
           el.style.opacity = "0";
           el.style.transform = "scale(0.85)";
           el.style.transition = "none";
@@ -358,6 +362,7 @@ const Gallery = ({
           el.style.transition = `transform 0.4s cubic-bezier(0.2, 0, 0.2, 1) ${delay}ms, opacity 0.4s ease ${delay}ms`;
           el.style.opacity = "1";
           el.style.transform = "scale(1)";
+          clearWhenDone(el);
         }
       });
     }
@@ -375,7 +380,6 @@ const Gallery = ({
   const popupGallery = useRef(null);
   const popupGalleryItem = useRef(null);
   const popupImgContainer = useRef();
-  const popupImgLoadCount = useRef(0);
   const activeItemImgLength = useRef(0);
 
   const [activeIndex, setActiveIndex] = useState(null);
@@ -387,7 +391,6 @@ const Gallery = ({
   const galleryImgIndexes = useRef([]);
   const galleryImgContainerRefs = useRef([]);
   const galleryItemRefs = useRef([]);
-  const galleryImgLoadCountRefs = useRef([]);
 
   // Grow the per-item ref arrays to match `gallery` (items can be appended
   // -- e.g. bulk-adding from the Media Library -- after these refs were
@@ -402,14 +405,12 @@ const Gallery = ({
   while (galleryItemRefs.current.length < gallery.length) {
     galleryItemRefs.current.push(React.createRef());
   }
-  while (galleryImgLoadCountRefs.current.length < gallery.length) {
-    galleryImgLoadCountRefs.current.push({ current: 0 });
-  }
 
   // A saved 0 would change images non-stop, so it uses the default.
   const slideDelay = (slideSpeed > 0 ? slideSpeed : 3) * 1000;
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
     const intervals = [];
 
     gallery.forEach((item, index) => {
@@ -417,6 +418,10 @@ const Gallery = ({
 
       intervals[index] = setInterval(
         () => {
+          // Wait while the visitor looks at this tile or has the lightbox open.
+          const tile = galleryItemRefs.current[index]?.current;
+          if (tile?.matches(":hover, :focus") || popupGallery.current) return;
+
           galleryImgIndexes.current[index]++;
           if (galleryImgIndexes.current[index] >= item.images.length) {
             galleryImgIndexes.current[index] = 0;
@@ -438,26 +443,27 @@ const Gallery = ({
     return () => intervals.forEach(clearInterval);
   }, [gallery, slideDelay]);
 
-  const { start: startPopupInterval } = useInterval(
-    () => {
+  // The lightbox changes photos by itself until the visitor picks one.
+  const isOpen = isPopup && activeIndex !== null;
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [openCount, setOpenCount] = useState(0);
+
+  useEffect(() => {
+    if (!isOpen || !isPlaying || prefersReducedMotion()) return undefined;
+    const timer = setInterval(() => {
       setPopupImgIndex((currentIndex) =>
         currentIndex >= activeItemImgLength.current - 1 ? 0 : currentIndex + 1,
       );
-    },
-    slideDelay,
-    0,
-  );
+    }, slideDelay);
+    return () => clearInterval(timer);
+  }, [isOpen, isPlaying, activeIndex, slideDelay]);
 
-  const selectImgIndex = useCallback(
-    (popupInterval, newIndex, reset = false) => {
-      reset && popupInterval();
-      const total = activeItemImgLength.current;
-      if (total <= 0) return;
-      const wrappedIndex = ((newIndex % total) + total) % total;
-      setPopupImgIndex(wrappedIndex);
-    },
-    [],
-  );
+  const selectImgIndex = useCallback((newIndex) => {
+    const total = activeItemImgLength.current;
+    if (total <= 0) return;
+    setIsPlaying(false);
+    setPopupImgIndex(((newIndex % total) + total) % total);
+  }, []);
 
   const navigateItem = useCallback(
     (direction) => {
@@ -472,17 +478,18 @@ const Gallery = ({
       const nextOriginalIndex = displayedItems[nextIdx].originalIndex;
       setActiveIndex(nextOriginalIndex);
       setPopupImgIndex(0);
-      popupImgLoadCount.current = 0;
     },
     [displayedItems, activeIndex],
   );
 
   const lastTriggerRef = useRef(null);
+  const closeTimer = useRef(null);
 
   const onClickGalleryItem = useCallback(
     (index) => {
       const item = gallery[index];
-      if (item?.link && safeNavigate(item.link)) {
+      // In the editor a click selects the item, it does not follow the link.
+      if (isPopup && item?.link && safeNavigate(item.link)) {
         return;
       }
       if (!enableLightbox && isPopup) {
@@ -492,6 +499,10 @@ const Gallery = ({
       }
 
       lastTriggerRef.current = galleryItemRefs.current[index]?.current || null;
+      clearTimeout(closeTimer.current);
+      setPopupImgIndex(0);
+      setIsPlaying(true);
+      setOpenCount((count) => count + 1);
       setActiveIndex(index);
       setEditActiveIndex && setEditActiveIndex(index);
       isPopup && popupGallery.current?.classList.add("bigb-active", ...legacyList("active"));
@@ -507,12 +518,11 @@ const Gallery = ({
     }
   }, [isPopup, activeIndex]);
 
-  // Focus moves in once, when the lightbox opens.
-  const isOpen = isPopup && activeIndex !== null;
+  // Focus moves in once, each time the lightbox opens.
   useEffect(() => {
     if (!isOpen) return undefined;
     return focusWhenVisible(() => popupGallery.current?.querySelector(".bigb-btn-close"));
-  }, [isOpen]);
+  }, [isOpen, openCount]);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -535,70 +545,24 @@ const Gallery = ({
   }, []);
 
   const [toastMessage, setToastMessage] = useState(null);
-  const touchStartPos = useRef({ x: 0, y: 0 });
+  const touchStartPos = useRef(null);
 
   const onTouchStart = useCallback((e) => {
-    if (e.touches && e.touches.length === 1) {
-      touchStartPos.current = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY,
-      };
-    }
+    touchStartPos.current = swipeStart(e);
   }, []);
 
   const onTouchEnd = useCallback(
     (e) => {
-      if (!e.changedTouches || e.changedTouches.length === 0) return;
-      const deltaX = e.changedTouches[0].clientX - touchStartPos.current.x;
-      const deltaY = e.changedTouches[0].clientY - touchStartPos.current.y;
-
-      if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-        if (deltaX < 0) {
-          if (activeItemImgLength.current > 1) {
-            selectImgIndex(startPopupInterval, popupImgIndex + 1, true);
-          } else {
-            navigateItem(1);
-          }
-        } else {
-          if (activeItemImgLength.current > 1) {
-            selectImgIndex(startPopupInterval, popupImgIndex - 1, true);
-          } else {
-            navigateItem(-1);
-          }
-        }
+      const direction = swipeDirection(touchStartPos.current, e);
+      if (!direction) return;
+      if (activeItemImgLength.current > 1) {
+        selectImgIndex(popupImgIndex + direction);
+      } else {
+        navigateItem(direction);
       }
     },
-    [popupImgIndex, navigateItem, selectImgIndex, startPopupInterval],
+    [popupImgIndex, navigateItem, selectImgIndex],
   );
-
-  const handleDownload = useCallback((url, title) => {
-    if (!isSafeHttpUrl(url)) return;
-    fetch(url)
-      .then((res) => res.blob())
-      .then((blob) => {
-        const blobUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = blobUrl;
-        const ext = url.split(".").pop().split(/[#?]/)[0] || "jpg";
-        a.download = `${
-          title ? title.replace(/[^a-z0-9]/gi, "_").toLowerCase() : "image"
-        }.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(blobUrl);
-        document.body.removeChild(a);
-      })
-      .catch(() => {
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = title || "image";
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      });
-  }, []);
 
   const handleShare = useCallback((url, title) => {
     shareLink(url, title, () => {
@@ -612,11 +576,11 @@ const Gallery = ({
       document.exitFullscreen?.().catch(() => {});
     }
     setIsFullscreen(false);
-    setTimeout(() => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
       setActiveIndex(null);
     }, 750);
     popupGallery.current?.classList.remove("bigb-active", "active");
-    popupImgLoadCount.current = 0;
     lastTriggerRef.current?.focus?.();
   }, []);
 
@@ -624,22 +588,21 @@ const Gallery = ({
     if (!isPopup || activeIndex === null) return;
 
     const handleKeyDown = (e) => {
+      // Not while it fades out: focus is already back on the page.
+      if (!popupGallery.current?.classList.contains("bigb-active")) return;
       if (e.key === "Escape") {
         onClickClose();
       } else if (e.key === "Tab") {
-        // Not while it fades out: focus is already back on the page.
-        if (popupGallery.current?.classList.contains("bigb-active")) {
-          trapFocus(e, popupGallery.current);
-        }
+        trapFocus(e, popupGallery.current);
       } else if (e.key === "ArrowLeft") {
         if (activeItemImgLength.current > 1) {
-          selectImgIndex(startPopupInterval, popupImgIndex - 1, true);
+          selectImgIndex(popupImgIndex - 1);
         } else if (displayedItems.length > 1) {
           navigateItem(-1);
         }
       } else if (e.key === "ArrowRight") {
         if (activeItemImgLength.current > 1) {
-          selectImgIndex(startPopupInterval, popupImgIndex + 1, true);
+          selectImgIndex(popupImgIndex + 1);
         } else if (displayedItems.length > 1) {
           navigateItem(1);
         }
@@ -654,7 +617,6 @@ const Gallery = ({
     popupImgIndex,
     onClickClose,
     selectImgIndex,
-    startPopupInterval,
     displayedItems.length,
     navigateItem,
   ]);
@@ -675,6 +637,9 @@ const Gallery = ({
         onContextMenu={(e) => disableRightClick && e.preventDefault()}>
         {displayedItems.map((item) => {
           const originalIndex = item.originalIndex;
+          // Without a link or a lightbox the tile is a plain photo, not a button.
+          const isLink = isPopup && isSafeHttpUrl(item?.link);
+          const isActive = isPopup && (isLink || enableLightbox);
           return (
             <div
               key={originalIndex}
@@ -687,15 +652,16 @@ const Gallery = ({
               id={`bigb-gallery-item-${clientId}-${originalIndex}`}
               onClick={() => onClickGalleryItem(originalIndex)}
               ref={galleryItemRefs.current[originalIndex]}
-              role={isPopup ? "button" : undefined}
-              tabIndex={isPopup ? 0 : undefined}
+              role={isActive ? (isLink ? "link" : "button") : undefined}
+              tabIndex={isActive ? 0 : undefined}
+              style={isPopup && !isActive ? { cursor: "default" } : undefined}
               aria-label={
-                isPopup
+                isActive
                   ? item?.title || __("Open image", "3d-image-gallery")
                   : undefined
               }
               onKeyDown={
-                isPopup
+                isActive
                   ? (e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
@@ -708,10 +674,9 @@ const Gallery = ({
                 images={item?.images || []}
                 imageMeta={item?.imageMeta}
                 responsive={responsive}
-                sizes={buildSizes(columns)}
+                sizes={(ratio) => coverSizes(columns, { itemHeight, aspectRatio }, ratio)}
                 wrapper={galleryItemRefs.current[originalIndex]}
                 container={galleryImgContainerRefs.current[originalIndex]}
-                loadCount={galleryImgLoadCountRefs.current[originalIndex]}
                 altText={item?.title || __("Gallery image", "3d-image-gallery")}
                 watermark={watermark}
                 location="gallery"
@@ -754,8 +719,11 @@ const Gallery = ({
                   : 16
               }px`,
             }}
-            onClick={() => setVisibleCount((prev) => prev + imagesPerLoad)}>
-            {loadMoreBtnText}
+            onClick={(e) => {
+              focusFirstNew(e, displayedItems.length);
+              setVisibleCount((prev) => prev + imagesPerLoad);
+            }}>
+            {loadMoreBtnText || __("Load More", "3d-image-gallery")}
           </button>
         </div>
       )}
@@ -780,7 +748,6 @@ const Gallery = ({
                 imgIndex={popupImgIndex}
                 wrapper={popupGalleryItem}
                 container={popupImgContainer}
-                loadCount={popupImgLoadCount}
                 altText={
                   popupItem?.title || __("Gallery image", "3d-image-gallery")
                 }
@@ -820,12 +787,12 @@ const Gallery = ({
                       }
                       isFullscreen={isFullscreen}
                       onDownload={
-                        showLightboxDownload && activeImgUrl
-                          ? () => handleDownload(activeImgUrl, popupItem?.title)
+                        showLightboxDownload && isSafeHttpUrl(activeImgUrl)
+                          ? () => downloadImage(activeImgUrl, popupItem?.title)
                           : null
                       }
                       onShare={
-                        showLightboxShare && activeImgUrl
+                        showLightboxShare && isSafeHttpUrl(activeImgUrl)
                           ? () => handleShare(activeImgUrl, popupItem?.title)
                           : null
                       }
@@ -837,11 +804,7 @@ const Gallery = ({
                             className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__("Previous image", "3d-image-gallery")}
                             onClick={() =>
-                              selectImgIndex(
-                                startPopupInterval,
-                                popupImgIndex - 1,
-                                true,
-                              )
+                              selectImgIndex(popupImgIndex - 1)
                             }>
                             &#8592;
                           </button>
@@ -862,18 +825,14 @@ const Gallery = ({
                                 i === popupImgIndex ? "true" : undefined
                               }
                               onClick={() =>
-                                selectImgIndex(startPopupInterval, i)
+                                selectImgIndex(i)
                               }></button>
                           ))}
                           <button
                             className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__("Next image", "3d-image-gallery")}
                             onClick={() =>
-                              selectImgIndex(
-                                startPopupInterval,
-                                popupImgIndex + 1,
-                                true,
-                              )
+                              selectImgIndex(popupImgIndex + 1)
                             }>
                             &#8594;
                           </button>
@@ -912,7 +871,6 @@ const Gallery = ({
                                 if (target) {
                                   setActiveIndex(target.originalIndex);
                                   setPopupImgIndex(0);
-                                  popupImgLoadCount.current = 0;
                                 }
                               }}></button>
                           ))}
@@ -936,6 +894,7 @@ const Gallery = ({
           {toastMessage && (
             <div
               className={`bigb-lightbox-toast ${legacy("lightboxToast")}`}
+              role="status"
               style={{
                 position: "absolute",
                 bottom: "32px",

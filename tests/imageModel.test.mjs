@@ -131,3 +131,23 @@ test("responsiveProps returns {} unless the server supplied a srcset for exactly
   assert.deepEqual(m.responsiveProps({}, "u"), {});
   assert.deepEqual(m.responsiveProps({ responsive: { u: { srcset: "" } } }, "u"), {});
 });
+
+test("dropEmptyImages removes empty slots and keeps each meta with its photo", () => {
+  const full = { title: "A", images: ["a", "b"] };
+  assert.equal(m.dropEmptyImages(full), full);
+  assert.deepEqual(
+    m.dropEmptyImages({ title: "A", images: ["a", "", "c"], imageMeta: [{ alt: "1" }, {}, { alt: "3" }] }),
+    { title: "A", images: ["a", "c"], imageMeta: [{ alt: "1" }, { alt: "3" }] },
+  );
+  assert.equal(m.dropEmptyImages(undefined), undefined);
+  assert.deepEqual(m.dropEmptyImages({ title: "A", images: "x.jpg" }), { title: "A", images: [] });
+});
+
+test("coverSizes: a photo wider than its tile asks for a larger file, phones keep the column width", () => {
+  const c = { desktop: 6, tablet: 3, mobile: 1 };
+  assert.equal(m.coverSizes(c, { itemHeight: "550px", aspectRatio: "original" }, 1.6), "(max-width: 767px) 100vw, (max-width: 1024px) max(33vw, 880px), max(17vw, 880px)");
+  assert.equal(m.coverSizes(c, { itemHeight: "550px", aspectRatio: "1/1" }, 2), "(max-width: 767px) 100vw, (max-width: 1024px) 67vw, 33vw");
+  assert.equal(m.coverSizes(c, { itemHeight: "550px", aspectRatio: "16/9" }, 1), m.buildSizes(c));
+  assert.equal(m.coverSizes(c, { itemHeight: "50%" }, 1.6), m.buildSizes(c));
+  assert.equal(m.coverSizes(c), m.buildSizes(c));
+});

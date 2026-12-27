@@ -16,6 +16,7 @@ import PolaroidImageGallary from "../Common/PolaroidImageGallery/PolaroidImageGa
 import ImageFilter from "../Common/ImageFilter";
 import FrontShortCode from "./FrontShortCode/FrontShortCode";
 import { withBundledDemoImages } from "../../utils/bundledDemoImages";
+import { metaFromMedia } from "../../utils/imageModel";
 import {
   migrateStyleOneAttributes,
   needsMigration,
@@ -48,25 +49,29 @@ const Edit = (props) => {
   const hasDuplicateId = useSelect(
     (select) => {
       if (!cId) return false;
-      const find = (blocks) =>
-        blocks.some(
-          (b) =>
-            (b.clientId !== clientId && b.attributes?.cId === cId) ||
-            find(b.innerBlocks || []),
-        );
-      return find(select("core/block-editor").getBlocks());
+      const findFirst = (blocks) => {
+        for (const b of blocks) {
+          if (b.attributes?.cId === cId) return b.clientId;
+          const inside = findFirst(b.innerBlocks || []);
+          if (inside) return inside;
+        }
+        return null;
+      };
+      // The first block keeps the id, so custom CSS for it keeps working.
+      const first = findFirst(select("core/block-editor").getBlocks());
+      return Boolean(first) && first !== clientId;
     },
     [cId, clientId],
   );
 
-  // Giving an old block its missing id, or migrating it, is not counted as an
+  // Giving a block its missing or own id, or migrating it, is not counted as an
   // edit, so opening an old post does not show "unsaved changes".
   const { __unstableMarkNextChangeAsNotPersistent: markNotPersistent } =
     useDispatch("core/block-editor");
 
   useEffect(() => {
     if (clientId && (!cId || hasDuplicateId)) {
-      if (!cId) markNotPersistent?.();
+      markNotPersistent?.();
       setAttributes({ cId: clientId.substring(0, 10) });
     }
   }, [clientId, cId, hasDuplicateId]);
@@ -83,8 +88,15 @@ const Edit = (props) => {
   useEffect(() => tabController(), [isSelected]);
 
   useEffect(() => {
-    setActiveIndex(!isSelected || !gallery.length ? null : 0);
-  }, [isSelected, gallery.length]);
+    setActiveIndex(isSelected && gallery.length ? 0 : null);
+  }, [isSelected]);
+
+  // Adding or removing an item keeps the one the button chose, as long as it exists.
+  useEffect(() => {
+    setActiveIndex((index) =>
+      isSelected && gallery.length ? Math.min(index ?? 0, gallery.length - 1) : null,
+    );
+  }, [gallery.length]);
 
   const bulkAddFromPlaceholder = (media) => {
     const items = Array.isArray(media) ? media : [media];
@@ -93,6 +105,7 @@ const Edit = (props) => {
       title: item?.title || `Title ${i + 1}`,
       subtitle: "",
       images: [item?.url],
+      imageMeta: [metaFromMedia(item)],
       colors: { color: "#fff", bgType: "solid", bg: "#505a64d9" },
       btnColors: { color: "#fff", bgType: "solid", bg: "#000a1480" },
       albs: [],
@@ -138,6 +151,17 @@ const Edit = (props) => {
           clientId={clientId}
         />
 
+        {!["styleDefault", "styleOne"].includes(styleSl) && (
+          <Placeholder
+            icon="format-gallery"
+            label={__("Image Gallery", "3d-image-gallery")}
+            instructions={__(
+              "This gallery uses a style that this version cannot show. Pick another style in the block settings. Your photos are kept.",
+              "3d-image-gallery"
+            )}
+          />
+        )}
+
         {styleSl === "styleDefault" && gallery.length > 0 && (
           <div className={`bigbImageGallery ${styleClass(styleSl)} ${legacy(styleSl)}`} ref={bigbImageGallery}>
             <ImageFilter
@@ -150,7 +174,8 @@ const Edit = (props) => {
               clientId={clientId}
               gallery={shownGallery}
               slideSpeed={slideSpeed}
-              columns={columns}
+              // The tablet preview is a bit wider than 768px, so it needs the tablet count here.
+              columns={device === "tablet" && columns?.tablet ? { ...columns, desktop: columns.tablet } : columns}
               isPopup={false}
               editActiveIndex={activeIndex}
               setEditActiveIndex={setActiveIndex}
@@ -214,6 +239,7 @@ const Edit = (props) => {
                 imagesData: shownImagesData,
               }}
               activeAlbum={activeAlbum}
+              isEditor
             />
           </>
         )}
@@ -225,7 +251,8 @@ const Edit = (props) => {
 export default withSelect((select) => {
   const editor = select("core/editor");
   return {
-    device: editor?.getDeviceType?.()?.toLowerCase(),
+    // The Widgets screen and the Customizer have no device switch.
+    device: editor?.getDeviceType?.()?.toLowerCase() || "desktop",
     currentPostId: editor?.getCurrentPostId?.(),
     currentPostType: editor?.getCurrentPostType?.(),
   };

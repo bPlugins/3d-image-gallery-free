@@ -26,6 +26,7 @@ const REPLACEMENTS = {
 	"'Read Documentation'": "'Read the FAQ'",
 	// The button opens the demo of the free Default style.
 	"View Demos": "View Demo",
+	"Spreed:": "Spread:",
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
 	// A bare #pricing does not match a route of the hash router.

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T03:35:51+00:00\n"
+"POT-Creation-Date: 2026-12-27T10:29:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -96,7 +96,7 @@ msgid "Recent work"
 msgstr ""
 
 #: includes/patterns.php:204
-msgid "Three collections from the past year. Open any album to see the full set."
+msgid "Write a short introduction here. Open any album to see the full set."
 msgstr ""
 
 #: includes/patterns.php:210
@@ -104,23 +104,17 @@ msgid "Coastline"
 msgstr ""
 
 #: includes/patterns.php:210
-msgid "18 photographs · Spring"
+#: includes/patterns.php:211
+#: includes/patterns.php:212
+msgid "Add a short line about this album"
 msgstr ""
 
 #: includes/patterns.php:211
 msgid "Highlands"
 msgstr ""
 
-#: includes/patterns.php:211
-msgid "24 photographs · Summer"
-msgstr ""
-
 #: includes/patterns.php:212
 msgid "After dark"
-msgstr ""
-
-#: includes/patterns.php:212
-msgid "11 photographs · Autumn"
 msgstr ""
 
 #: includes/patterns.php:228
@@ -132,11 +126,11 @@ msgid "Six tilted Polaroid frames on a wall, each with a caption and a date, for
 msgstr ""
 
 #: includes/patterns.php:232
-msgid "A year on the wall"
+msgid "Photo wall"
 msgstr ""
 
 #: includes/patterns.php:233
-msgid "Six frames from the last twelve months. Click any one to open it full size."
+msgid "Write a short introduction here. Click any photo to open it full size."
 msgstr ""
 
 #: includes/patterns.php:242
@@ -148,47 +142,32 @@ msgid "Cold light"
 msgstr ""
 
 #: includes/patterns.php:245
-msgid "The river before sunrise"
+#: includes/patterns.php:246
+#: includes/patterns.php:247
+#: includes/patterns.php:248
+#: includes/patterns.php:249
+#: includes/patterns.php:250
+msgid "Add your own caption"
 msgstr ""
 
 #: includes/patterns.php:246
 msgid "First warm week"
 msgstr ""
 
-#: includes/patterns.php:246
-msgid "Walked out at six for this one"
-msgstr ""
-
 #: includes/patterns.php:247
 msgid "Under the pines"
-msgstr ""
-
-#: includes/patterns.php:247
-msgid "Two hours in, no phone signal"
 msgstr ""
 
 #: includes/patterns.php:248
 msgid "Too bright to shoot"
 msgstr ""
 
-#: includes/patterns.php:248
-msgid "Shot it anyway"
-msgstr ""
-
 #: includes/patterns.php:249
 msgid "Everything gold"
 msgstr ""
 
-#: includes/patterns.php:249
-msgid "The last warm afternoon"
-msgstr ""
-
 #: includes/patterns.php:250
 msgid "Blue hour"
-msgstr ""
-
-#: includes/patterns.php:250
-msgid "Twenty minutes, then gone"
 msgstr ""
 
 #: includes/patterns.php:295
@@ -204,19 +183,16 @@ msgid "Selected projects"
 msgstr ""
 
 #: includes/patterns.php:305
-msgid "Northwind"
+msgid "Project one"
 msgstr ""
 
 #: includes/patterns.php:305
-msgid "Brand identity · 2026"
+#: includes/patterns.php:306
+msgid "Type of work · Year"
 msgstr ""
 
 #: includes/patterns.php:306
-msgid "Meridian"
-msgstr ""
-
-#: includes/patterns.php:306
-msgid "Packaging · 2025"
+msgid "Project two"
 msgstr ""
 
 #: includes/patterns.php:324
@@ -232,7 +208,7 @@ msgid "Autumn lookbook"
 msgstr ""
 
 #: includes/patterns.php:329
-msgid "Four ranges, photographed on location. Tap a card for the full set."
+msgid "Write a short introduction here. Tap a card for the full set."
 msgstr ""
 
 #: includes/patterns.php:335
@@ -240,31 +216,23 @@ msgid "Outerwear"
 msgstr ""
 
 #: includes/patterns.php:335
-msgid "9 pieces"
+#: includes/patterns.php:336
+#: includes/patterns.php:337
+#: includes/patterns.php:338
+#: build/index.js
+msgid "Add a short line"
 msgstr ""
 
 #: includes/patterns.php:336
 msgid "Knitwear"
 msgstr ""
 
-#: includes/patterns.php:336
-msgid "12 pieces"
-msgstr ""
-
 #: includes/patterns.php:337
 msgid "Denim"
 msgstr ""
 
-#: includes/patterns.php:337
-msgid "7 pieces"
-msgstr ""
-
 #: includes/patterns.php:338
 msgid "Accessories"
-msgstr ""
-
-#: includes/patterns.php:338
-msgid "15 pieces"
 msgstr ""
 
 #: includes/patterns.php:360
@@ -330,7 +298,8 @@ msgid "No Image Gallery found in Trash."
 msgstr ""
 
 #: includes/PostType.php:74
-msgid "All Image Gallery"
+#: build/admin/dashboard.js
+msgid "All Galleries"
 msgstr ""
 
 #: includes/PostType.php:75
@@ -357,6 +326,10 @@ msgstr ""
 #: includes/PostType.php:226
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
+msgstr ""
+
+#: includes/PostType.php:227
+msgid "Gallery shortcode, press Enter to copy"
 msgstr ""
 
 #. translators: %s: plugin name
@@ -477,7 +450,7 @@ msgid "Security: Text typed into block markup can no longer add its own CSS to t
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Tweak: The Google Fonts setting is now a switch inside the Settings page."
+msgid "Tweak: Google Fonts are now off until an administrator turns on \"Load Google Fonts\" on the dashboard Settings page. Galleries that use a Google font show a system font until then."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -537,7 +510,7 @@ msgid "Fix: A quote in a caption no longer stops the gallery from showing."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Fix: The Google Fonts setting now loads the font you pick."
+msgid "Fix: With Google Fonts on, the font you pick loads on the page and in the editor."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -598,6 +571,58 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Fix: Old galleries no longer show unsaved changes when they open in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Photos no longer stay blank after an album filter is used and \"All\" is clicked again."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: With an aspect ratio set, the lightbox fits the screen again and its close button can be reached."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: One deleted or empty photo no longer hides the other photos of the same item."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Photos added in bulk to the Polaroid style get their real upload date and no sample text."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The date field of a Polaroid photo reads every date format correctly and follows the photo when you sort."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Adding, duplicating or removing an item keeps you on that item in the sidebar."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Clicking an item with a custom link in the editor selects it and no longer leaves the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Closing the lightbox and quickly opening another photo no longer closes the new one."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Deleting an album also removes it from Polaroid photos."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A shortcode in square brackets in a title no longer breaks the data for search engines."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The gradient, font family, weight, tablet and mobile size of the filter buttons and the tablet margin of the Polaroid date now work. If you had set them before, they show after this update."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The keyboard focus is visible on the filter buttons."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Photos saved without a Media Library id are looked up with one query per gallery."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -698,6 +723,74 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Photos no longer act as buttons when the lightbox is off and there is no link."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Photos wait while you point at them or have the lightbox open, and the lightbox stops changing by itself once a visitor picks a photo. Visitors who ask for reduced motion see no automatic changes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Previous and Next are on the correct side on right-to-left sites, and hidden when the Polaroid lightbox has one photo."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Switching the style keeps the Custom Link of each photo."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The page source no longer holds the photos of the style that is not shown."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Wide photos in tall tiles look sharp on tablets and desktops."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The tablet preview in the editor shows the Tablet columns."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The Polaroid lightbox saves photos with names in any language, and no longer saves an error page for a deleted photo."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The shortcode in the gallery list can be copied with the keyboard."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Photos show without a long wait after an album filter or Load More in large galleries."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The block opens on the Widgets screen and in the Customizer, and its settings work there."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The gallery shows when a speed plugin loads its script late."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The Polaroid lightbox stays above sticky headers, and an item without a photo no longer shows a broken image."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Pinch zoom in the lightbox no longer changes the photo, and the arrows stay above the browser bar on phones."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Left and Right of the filter buttons are correct on right-to-left sites."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Screen readers read only the photo that is shown in the lightbox, and hear when a link was copied."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Changing the date format no longer turns a text such as \"December 2\" into a wrong date."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -905,11 +998,7 @@ msgid "Copy the Shortcode"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Go to <strong>Image Gallery, All Image Gallery</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>)."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "All Galleries"
+msgid "Go to <strong>Image Gallery, All Galleries</strong> and click the shortcode in the <strong>Shortcode</strong> column to copy it (e.g. <code>[bigb_image_gallery id=123]</code>)."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -961,7 +1050,7 @@ msgid "Get Gallery ID"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Go to <strong>Image Gallery, All Image Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed."
+msgid "Go to <strong>Image Gallery, All Galleries</strong> and note the <strong>ID</strong> of the gallery you want to embed."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1085,6 +1174,10 @@ msgid "Slider Height (Pro Layouts)"
 msgstr ""
 
 #: build/index.js
+msgid "This gallery uses a style that this version cannot show. Pick another style in the block settings. Your photos are kept."
+msgstr ""
+
+#: build/index.js
 msgid "Add photos to create your gallery or bulk import from your Media Library."
 msgstr ""
 
@@ -1146,6 +1239,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Assign to Albums:"
+msgstr ""
+
+#: build/index.js
+msgid "Select a style"
 msgstr ""
 
 #: build/index.js
@@ -1306,6 +1403,10 @@ msgid "Columns:"
 msgstr ""
 
 #: build/index.js
+msgid "Tablet is used on screens up to 768px wide, Mobile up to 576px."
+msgstr ""
+
+#: build/index.js
 msgid "Column Gap:"
 msgstr ""
 
@@ -1322,7 +1423,7 @@ msgid "Disable Right Click"
 msgstr ""
 
 #: build/index.js
-msgid "Prevent visitors from downloading images via right-click."
+msgid "Blocks the right-click menu on photos. The lightbox Download button has its own switch below."
 msgstr ""
 
 #: build/index.js
@@ -1698,6 +1799,10 @@ msgid "Gallery image"
 msgstr ""
 
 #: build/index.js build/view.js
+msgid "Load More"
+msgstr ""
+
+#: build/index.js build/view.js
 msgid "Image viewer"
 msgstr ""
 
@@ -1748,7 +1853,7 @@ msgid "Blur cannot be negative value!"
 msgstr ""
 
 #: build/index.js
-msgid "Spreed:"
+msgid "Spread:"
 msgstr ""
 
 #: build/index.js
@@ -1765,6 +1870,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Style"
+msgstr ""
+
+#: build/index.js
+msgid "Photo title"
 msgstr ""
 
 #: src/block.json

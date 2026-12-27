@@ -71,7 +71,7 @@ public function registerPostType() {
 				'search_items'       => __( 'Search Image Gallery', '3d-image-gallery' ),
 				'not_found'          => __( 'No Image Gallery found.', '3d-image-gallery' ),
 				'not_found_in_trash' => __( 'No Image Gallery found in Trash.', '3d-image-gallery' ),
-				'all_items'          => __( 'All Image Gallery', '3d-image-gallery' ),
+				'all_items'          => __( 'All Galleries', '3d-image-gallery' ),
 				'archives'           => __( 'Image Gallery Archives', '3d-image-gallery' ),
 				'item_published'     => __( 'Image Gallery Published', '3d-image-gallery' ),
 				'item_updated'       => __( 'Image Gallery Updated', '3d-image-gallery' ),
@@ -218,12 +218,13 @@ public function manageCustomColumns( $column_name, $post_id ) {
 
 	printf(
 		'<div class="bigb-admin-shortcode" id="bigb-admin-shortcode-%1$s">
-			<input value="%2$s" onclick="bigbCopyShortcode(\'%1$s\')" readonly>
-			<span class="bigb-tooltip">%3$s</span>
+			<input value="%2$s" aria-label="%4$s" onclick="bigbCopyShortcode(\'%1$s\')" onkeydown="if(\'Enter\'===event.key){event.preventDefault();bigbCopyShortcode(\'%1$s\')}" readonly>
+			<span class="bigb-tooltip" role="status">%3$s</span>
 		</div>',
 		esc_attr( $post_id ),
 		esc_attr( sprintf( '[bigb_image_gallery id=%d]', $post_id ) ),
-		esc_html__( 'Copy To Clipboard', '3d-image-gallery' )
+		esc_html__( 'Copy To Clipboard', '3d-image-gallery' ),
+		esc_attr__( 'Gallery shortcode, press Enter to copy', '3d-image-gallery' )
 	);
 }
 

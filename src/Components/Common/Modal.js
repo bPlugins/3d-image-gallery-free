@@ -5,7 +5,9 @@ import { __ } from "@wordpress/i18n";
 import Watermark from "./Watermark";
 import { resolveAlt } from "../../utils/imageModel";
 import shareLink from "../../utils/shareLink";
+import downloadImage from "../../utils/downloadImage";
 import trapFocus from "../../utils/trapFocus";
+import { swipeStart, swipeDirection } from "../../utils/swipe";
 import { isSafeHttpUrl } from "../../utils/safeNav";
 
 export const Modal = ({
@@ -28,56 +30,16 @@ export const Modal = ({
 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
-  const touchStartPos = useRef({ x: 0, y: 0 });
+  const touchStartPos = useRef(null);
 
   const handleTouchStart = (e) => {
-    if (e.touches && e.touches.length === 1) {
-      touchStartPos.current = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY,
-      };
-    }
+    touchStartPos.current = swipeStart(e);
   };
 
   const handleTouchEnd = (e) => {
-    if (!e.changedTouches || e.changedTouches.length === 0) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartPos.current.x;
-    const deltaY = e.changedTouches[0].clientY - touchStartPos.current.y;
-
-    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-      if (deltaX < 0) {
-        onNext();
-      } else {
-        onPrev();
-      }
-    }
-  };
-
-  const handleDownload = (url, title) => {
-    if (!isSafeHttpUrl(url)) return;
-    fetch(url)
-      .then((res) => res.blob())
-      .then((blob) => {
-        const blobUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = blobUrl;
-        const ext = url.split(".").pop().split(/[#?]/)[0] || "jpg";
-        a.download = `${title ? title.replace(/[^a-z0-9]/gi, "_").toLowerCase() : "image"}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(blobUrl);
-        document.body.removeChild(a);
-      })
-      .catch(() => {
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = title || "image";
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      });
+    const direction = swipeDirection(touchStartPos.current, e);
+    if (direction > 0) onNext();
+    if (direction < 0) onPrev();
   };
 
   const handleShare = (url, title) => {
@@ -156,6 +118,9 @@ export const Modal = ({
 
   if (!isOpen || !currentImage) return null;
 
+  const imageUrl = typeof currentImage === "string" ? currentImage : currentImage.url;
+  const canSave = isSafeHttpUrl(imageUrl);
+
   return (
     <div
       className={`bigb-fixed bigb-modal-container bigb-inset-0 bigb-z-50 bigb-flex bigb-items-center bigb-justify-center bigb-bg-black bigb-bg-opacity-90 bigb-transition-opacity bigb-duration-300 ${legacy("modal-container")}`}
@@ -193,17 +158,17 @@ export const Modal = ({
           className="bigb-absolute bigb-top-4 bigb-right-4 bigb-z-10 bigb-flex bigb-items-center"
           style={{ display: "flex", alignItems: "center", gap: "8px", top: "1rem", right: "1rem", zIndex: 20 }}
         >
-          {showShare && (
+          {showShare && canSave && (
             <button
-              onClick={() => handleShare(typeof currentImage === "string" ? currentImage : currentImage?.url, currentImage?.title)}
+              onClick={() => handleShare(imageUrl, currentImage?.title)}
               aria-label={__("Share image link", "3d-image-gallery")}
               className="bigb-p-2 bigb-bg-black bigb-bg-opacity-50 bigb-icon-white bigb-rounded-full bigb-hover-bg-opacity-75 bigb-transition-all bigb-duration-200">
               <Share2 size={24} />
             </button>
           )}
-          {showDownload && (
+          {showDownload && canSave && (
             <button
-              onClick={() => handleDownload(typeof currentImage === "string" ? currentImage : currentImage?.url, currentImage?.title)}
+              onClick={() => downloadImage(imageUrl, currentImage?.title)}
               aria-label={__("Download image", "3d-image-gallery")}
               className="bigb-p-2 bigb-bg-black bigb-bg-opacity-50 bigb-icon-white bigb-rounded-full bigb-hover-bg-opacity-75 bigb-transition-all bigb-duration-200">
               <Download size={24} />
@@ -232,6 +197,7 @@ export const Modal = ({
         {toastMessage && (
           <div
             className={`bigb-modal-toast ${legacy("modalToast")}`}
+            role="status"
             style={{
               position: "absolute",
               bottom: "24px",
@@ -253,13 +219,15 @@ export const Modal = ({
           </div>
         )}
 
-        <div className="bigb-flex bigb-items-center bigb-justify-between bigb-w-full bigb-h-full">
-          <button
-            onClick={onPrev}
-            aria-label={__("Previous image", "3d-image-gallery")}
-            className="bigb-p-2 bigb-bg-black bigb-bg-opacity-50 bigb-icon-white bigb-rounded-full bigb-hover-bg-opacity-75 bigb-transition-all bigb-duration-200">
-            <ChevronLeft size={32} />
-          </button>
+        <div className="bigb-flex bigb-items-center bigb-justify-between bigb-w-full bigb-h-full" style={{ direction: "ltr" }}>
+          {totalImages > 1 && (
+            <button
+              onClick={onPrev}
+              aria-label={__("Previous image", "3d-image-gallery")}
+              className="bigb-p-2 bigb-bg-black bigb-bg-opacity-50 bigb-icon-white bigb-rounded-full bigb-hover-bg-opacity-75 bigb-transition-all bigb-duration-200">
+              <ChevronLeft size={32} />
+            </button>
+          )}
 
           <div className="bigb-overflow-hidden bigb-flex-1 bigb-mx-4 bigb-h-full bigb-flex bigb-items-center bigb-justify-center" style={{ position: "relative" }}>
             <img
@@ -271,12 +239,14 @@ export const Modal = ({
             {watermark && <Watermark watermark={watermark} location="popup" />}
           </div>
 
-          <button
-            onClick={onNext}
-            aria-label={__("Next image", "3d-image-gallery")}
-            className="bigb-p-2 bigb-bg-black bigb-bg-opacity-50 bigb-icon-white bigb-rounded-full bigb-hover-bg-opacity-75 bigb-transition-all bigb-duration-200">
-            <ChevronRight size={32} />
-          </button>
+          {totalImages > 1 && (
+            <button
+              onClick={onNext}
+              aria-label={__("Next image", "3d-image-gallery")}
+              className="bigb-p-2 bigb-bg-black bigb-bg-opacity-50 bigb-icon-white bigb-rounded-full bigb-hover-bg-opacity-75 bigb-transition-all bigb-duration-200">
+              <ChevronRight size={32} />
+            </button>
+          )}
         </div>
 
         <div className={`bigb-text-white bigb-text-center bigb-text-content bigb-pt-4 ${legacy("text-content")}`}>

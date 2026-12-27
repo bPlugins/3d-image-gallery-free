@@ -17,6 +17,7 @@ import { metaToItemFields } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
 import { withBundledDemoImages } from "../../../../utils/bundledDemoImages";
 import { format } from "date-fns";
+import parseGalleryDate, { galleryDateFormat } from "../../../../utils/parseGalleryDate";
 
 // Native date input value helpers (yyyy-MM-dd).
 const isoDay = (d) => format(d, "yyyy-MM-dd");
@@ -37,11 +38,13 @@ const GalleryPanel = ({
   const items = attributes[arrKey] || [];
   const item = items[index] || {};
 
-  const [startDate, setStartDate] = useState(() => {
-    const existingDate = new Date(item?.date);
-    return !isNaN(existingDate.getTime()) ? existingDate : new Date();
-  });
-  const [dateFormat, setDateFormat] = useState(attributes?.globalDateFormat || "MM-dd-yyyy");
+  // Read from the item on every render, so sorting or a global date never leaves an old one here.
+  const itemDate = parseGalleryDate(item?.date);
+  const [pickedFormat, setPickedFormat] = useState("");
+  const dateFormat =
+    galleryDateFormat(item?.date) ||
+    pickedFormat ||
+    (attributes?.globalDateFormat || "MM-dd-yyyy").trim();
 
   const attributesRef = useRef(attributes);
   attributesRef.current = attributes;
@@ -93,17 +96,13 @@ const GalleryPanel = ({
     { value: "MM-dd-yyyy", label: "MM-DD-YYYY" },
     { value: "yyyy-MM-dd", label: "YYYY-MM-DD" },
     { value: "dd/MM/yyyy", label: "DD/MM/YYYY" },
-    { value: "MMMM d, yyyy ", label: __("Month D, YYYY", "3d-image-gallery") },
+    { value: "MMMM d, yyyy", label: __("Month D, YYYY", "3d-image-gallery") },
   ];
 
   // Handle format change
   const handleFormatChange = (newFormat) => {
-    setDateFormat(newFormat);
-    try {
-      updateGalleryItems("date", format(startDate, newFormat));
-    } catch (e) {
-      updateGalleryItems("date", startDate.toISOString());
-    }
+    setPickedFormat(newFormat);
+    if (itemDate) updateGalleryItems("date", format(itemDate, newFormat));
   };
 
 
@@ -193,16 +192,11 @@ const GalleryPanel = ({
                   <input
                     type="date"
                     className="bigb-datepicker-input"
-                    value={isoDay(startDate)}
+                    value={itemDate ? isoDay(itemDate) : ""}
                     onChange={(e) => {
                       const date = parseDay(e.target.value);
                       if (!date) return;
-                      setStartDate(date);
-                      try {
-                        updateGalleryItems("date", format(date, dateFormat));
-                      } catch (e) {
-                        updateGalleryItems("date", date.toISOString());
-                      }
+                      updateGalleryItems("date", format(date, dateFormat));
                     }}
                   />
                 </div>

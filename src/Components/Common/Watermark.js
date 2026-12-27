@@ -20,7 +20,7 @@ const Watermark = ({ watermark, location = "gallery" }) => {
   if (applyOn === "gallery" && location === "popup") return null;
   if (applyOn === "popup" && location === "gallery") return null;
 
-  const posClass = `bigbWatermark--${position}`;
+  const posClass = `bigbWatermark--${String(position).replace(/[^a-z-]/g, "")}`;
   const style = {
     opacity: Number(opacity) || 0.7,
   };

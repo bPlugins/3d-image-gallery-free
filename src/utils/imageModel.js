@@ -209,12 +209,15 @@ export const resolveAlt = (item, fallback = "") => {
 /**
  * `sizes` for a CSS-grid layout: each item takes 1/columns of the viewport
  * (per breakpoint). `span` widens it for items covering several columns.
+ * `minPx` is the least width on tablet and desktop. Phones have dense screens, so the
+ * column width already gives them a sharp file.
  * Over-estimating is safe (a slightly larger file); under-estimating blurs.
  */
-export const buildSizes = (columns = {}, span = 1) => {
+export const buildSizes = (columns = {}, span = 1, minPx = 0) => {
   const vw = (cols) =>
     Math.min(100, Math.round((100 / Math.max(1, Number(cols) || 1)) * Math.max(1, Number(span) || 1)));
-  return `(max-width: 767px) ${vw(columns?.mobile || 1)}vw, (max-width: 1024px) ${vw(columns?.tablet || 2)}vw, ${vw(columns?.desktop || 3)}vw`;
+  const wide = (cols) => (minPx > 0 ? `max(${vw(cols)}vw, ${minPx}px)` : `${vw(cols)}vw`);
+  return `(max-width: 767px) ${vw(columns?.mobile || 1)}vw, (max-width: 1024px) ${wide(columns?.tablet || 2)}, ${wide(columns?.desktop || 3)}`;
 };
 
 /** "18rem" / "300px" -> px number, or 0 when it cannot be known (%, calc, auto…). */
@@ -226,6 +229,18 @@ export const cssLengthToPx = (value) => {
 };
 
 /**
+ * `sizes` for a photo that fills a tile. A photo wider than its tile is cut at the
+ * sides, so it needs a larger file than the column width says.
+ * `ratio` is the photo's width / height, 0 when unknown.
+ */
+export const coverSizes = (columns, { itemHeight, aspectRatio } = {}, ratio = 0) => {
+  if (!(ratio > 0)) return buildSizes(columns);
+  const [w, h] = String(aspectRatio ?? "").split("/").map(Number);
+  if (w > 0 && h > 0) return buildSizes(columns, (ratio * h) / w);
+  return buildSizes(columns, 1, Math.round(cssLengthToPx(itemHeight) * ratio));
+};
+
+/**
  * { srcSet, sizes } for an <img>, or {} when the server found no srcset for
  * this url (external image, cropped size, …) — spread it straight into <img>.
  */
@@ -233,4 +248,16 @@ export const responsiveProps = (attributes, url, sizes) => {
   const r = attributes?.responsive?.[url];
   if (!r || typeof r.srcset !== "string" || r.srcset === "") return {};
   return { srcSet: r.srcset, sizes: sizes || "100vw" };
+};
+
+/** One gallery item without its empty image slots, each `imageMeta` kept with its photo. */
+export const dropEmptyImages = (item) => {
+  const { images, imageMeta } = item || {};
+  if (images && !Array.isArray(images)) return { ...item, images: [] };
+  if (!images || images.every(Boolean)) return item;
+  return {
+    ...item,
+    images: images.filter(Boolean),
+    ...(Array.isArray(imageMeta) && { imageMeta: imageMeta.filter((_, i) => images[i]) }),
+  };
 };

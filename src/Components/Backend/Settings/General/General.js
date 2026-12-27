@@ -22,12 +22,13 @@ import { format } from "date-fns";
 import parseGalleryDate from "../../../../utils/parseGalleryDate";
 
 // Settings Components
+import DeviceSwitch from "../DeviceSwitch";
 import {
   Label,
+  ColorControl,
   ColorsControl,
   HelpPanel,
   InlineMediaUpload,
-  Device,
 } from "../../../../../../bpl-tools/Components";
 
 import { closeIcon, gearIcon } from "../../../../../../bpl-tools/utils/icons";
@@ -100,13 +101,19 @@ const General = ({
   const removeAlbum = (indexToRemove) => {
     const albumToRemove = albums[indexToRemove];
     const updatedAlbums = albums.filter((_, i) => i !== indexToRemove);
-    const updatedGallery = gallery.map((item) => ({
+    const withoutAlbum = (item) => ({
       ...item,
       albs: Array.isArray(item?.albs)
         ? item.albs.filter((a) => a !== albumToRemove)
         : [],
-    }));
-    setAttributes({ albums: updatedAlbums, gallery: updatedGallery });
+    });
+    setAttributes({
+      albums: updatedAlbums,
+      gallery: gallery.map(withoutAlbum),
+      ...(Array.isArray(imagesData?.images) && {
+        imagesData: { ...imagesData, images: imagesData.images.map(withoutAlbum) },
+      }),
+    });
   };
 
   // Add new gallery item
@@ -165,24 +172,20 @@ const General = ({
     const template = getNewItemByStyle(styleSl) || {};
     const existingImages = imagesData?.images || [];
 
+    const dateFormat = imagesData?.globalDateFormat || "MM-dd-yyyy";
+
+    // Only what the Media Library knows about the photo, no sample text.
     const newImages = items.map((item) => {
-      let dateStr = template.date || "";
-      if (item?.dateFormatted && typeof item.dateFormatted === "string") {
-        dateStr = item.dateFormatted;
-      } else if (item?.date && typeof item.date === "string") {
-        dateStr = item.date;
-      } else if (item?.date instanceof Date) {
-        dateStr = item.date.toISOString();
-      }
+      const uploaded = new Date(item?.date || NaN);
 
       return {
         ...template,
         id: `${item?.id || Math.random().toString(36).substring(2, 9)}`,
         url: item?.url,
         ...metaToItemFields(metaFromMedia(item)),
-        title: item?.title || template.title || "Title",
-        description: item?.caption || item?.alt || template.description || "",
-        date: dateStr.slice(0, 10),
+        title: item?.title || "",
+        description: item?.caption || item?.alt || "",
+        date: Number.isNaN(uploaded.getTime()) ? "" : format(uploaded, dateFormat),
       };
     });
 
@@ -353,6 +356,14 @@ const General = ({
     if (Object.keys(patch).length) setAttributes(patch);
   };
 
+  // A gallery made with another plugin version can hold a style that is not in the list.
+  const styleOptions = galleryOptions.some(({ value }) => value === styleSl)
+    ? galleryOptions
+    : [
+        { label: __("Select a style", "3d-image-gallery"), value: styleSl, disabled: true },
+        ...galleryOptions,
+      ];
+
   return (
     <>
       <HelpPanel
@@ -368,7 +379,7 @@ const General = ({
           label={__("Choose a Style", "3d-image-gallery")}
           labelPosition="left"
           value={styleSl}
-          options={galleryOptions}
+          options={styleOptions}
           onChange={updateStyle}
         />
       </PanelBody>
@@ -433,12 +444,12 @@ const General = ({
               <>
                 <SelectControl
                   label={__("Global Date Format", "3d-image-gallery")}
-                  value={imagesData?.globalDateFormat || "MM-dd-yyyy"}
+                  value={(imagesData?.globalDateFormat || "MM-dd-yyyy").trim()}
                   options={[
                     { value: "MM-dd-yyyy", label: "MM-DD-YYYY" },
                     { value: "yyyy-MM-dd", label: "YYYY-MM-DD" },
                     { value: "dd/MM/yyyy", label: "DD/MM/YYYY" },
-                    { value: "MMMM d, yyyy ", label: __("Month D, YYYY", "3d-image-gallery") },
+                    { value: "MMMM d, yyyy", label: __("Month D, YYYY", "3d-image-gallery") },
                   ]}
                   onChange={(globalDateFormat) => {
                     const newImages = (imagesData?.images || []).map((img) => {
@@ -791,7 +802,7 @@ const General = ({
                 labelPosition="left"
                 value={itemHeight}
                 onChange={(val) => setAttributes({ itemHeight: val })}
-                units={[pxUnit(), perUnit(), emUnit()]}
+                units={[pxUnit(), emUnit()]}
               />
             )}
           </PanelBody>
@@ -802,7 +813,7 @@ const General = ({
             initialOpen={false}>
             <PanelRow>
               <Label className="bPlMB5">{__("Columns:", "3d-image-gallery")}</Label>
-              <Device />
+              <DeviceSwitch />
             </PanelRow>
             <RangeControl
               value={columns?.[device]}
@@ -815,6 +826,7 @@ const General = ({
               max={6}
               step={1}
               beforeIcon="grid-view"
+              help={__("Tablet is used on screens up to 768px wide, Mobile up to 576px.", "3d-image-gallery")}
             />
 
             <UnitControl
@@ -849,7 +861,7 @@ const General = ({
               checked={disableRightClick}
               onChange={(val) => setAttributes({ disableRightClick: val })}
               help={__(
-                "Prevent visitors from downloading images via right-click.",
+                "Blocks the right-click menu on photos. The lightbox Download button has its own switch below.",
                 "3d-image-gallery",
               )}
             />
@@ -980,7 +992,7 @@ const General = ({
               <>
                 <TextControl
                   label={__('"All" Button Text', "3d-image-gallery")}
-                  value={filter?.allText || "All"}
+                  value={filter?.allText ?? "All"}
                   onChange={(allText) =>
                     setAttributes({ filter: { ...filter, allText } })
                   }
@@ -1016,7 +1028,7 @@ const General = ({
                     }
                   }}
                 />
-                <Button isPrimary onClick={addAlbum}>
+                <Button variant="primary" onClick={addAlbum}>
                   {__("Add", "3d-image-gallery")}
                 </Button>
               </div>
@@ -1097,17 +1109,15 @@ const General = ({
                       max={48}
                     />
 
-                    <ColorsControl
+                    <ColorControl
                       label={__("Text Color", "3d-image-gallery")}
-                      value={cssSafeAttributes({ color: watermark?.color || "#ffffff" })}
-                      onChange={(col) =>
+                      value={cssSafeAttributes(watermark?.color) || "#ffffff"}
+                      onChange={(color) =>
                         setAttributes({
-                          watermark: {
-                            ...watermark,
-                            color: col?.color || "#ffffff",
-                          },
+                          watermark: { ...watermark, color: color || "#ffffff" },
                         })
                       }
+                      defaultColor="#ffffff"
                     />
                   </>
                 )}

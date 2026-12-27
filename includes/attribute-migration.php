@@ -184,6 +184,26 @@ function bigb_free_get_seo_images($attributes) {
 
 
 /**
+ * Turn stored entities such as "&amp;" back into characters, at any depth.
+ *
+ * WordPress stores "&" as "&amp;" when the author has no unfiltered_html right. The
+ * browser used to undo that while it read data-attributes; the JSON is now encoded
+ * so it cannot, and the text would show "&amp;".
+ *
+ * @param mixed $value Block attributes or one value of them.
+ * @return mixed Same shape, with entities decoded once.
+ */
+function bigb_free_decode_entities($value) {
+    if (is_array($value)) {
+        return array_map('bigb_free_decode_entities', $value);
+    }
+    return is_string($value) && false !== strpos($value, '&')
+        ? html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8')
+        : $value;
+}
+
+
+/**
  * Echo a crawlable <noscript> image fallback + schema.org ImageGallery
  * JSON-LD for the given block attributes. Outputs nothing when there are
  * no images (e.g. a freshly inserted, empty block).
@@ -197,6 +217,9 @@ function bigb_free_render_seo_fallback($attributes) {
     if (empty($images)) {
         return;
     }
+
+    // WordPress runs shortcodes over this output too, so brackets in a title are encoded.
+    $brackets = array('[' => '&#91;', ']' => '&#93;');
 
     // Visible-to-crawlers fallback for non-JS agents (social scrapers, Bing, etc.).
     echo '<noscript>';
@@ -212,20 +235,16 @@ function bigb_free_render_seo_fallback($attributes) {
         printf(
             '<figure class="bigb-seo-image"><img src="%s" alt="%s" loading="lazy" />%s</figure>',
             esc_url($image['url']),
-            esc_attr($alt),
+            strtr(esc_attr($alt), $brackets), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by esc_attr(), then brackets become entities.
             '' !== $image['caption']
-                ? '<figcaption>' . esc_html($image['caption']) . '</figcaption>'
+                ? '<figcaption>' . strtr(esc_html($image['caption']), $brackets) . '</figcaption>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by esc_html(), then brackets become entities.
                 : ''
         );
     }
     echo '</noscript>';
 
     // Structured data so search engines understand the gallery images.
-    $ld = array(
-        '@context' => 'https://schema.org',
-        '@type'    => 'ImageGallery',
-        'image'    => array(),
-    );
+    $objects = array();
     foreach ($images as $image) {
         $obj = array(
             '@type'      => 'ImageObject',
@@ -237,11 +256,12 @@ function bigb_free_render_seo_fallback($attributes) {
         if ('' !== $image['caption']) {
             $obj['caption'] = $image['caption'];
         }
-        $ld['image'][] = $obj;
+        // The object has no arrays, so every bracket in its JSON is inside a text.
+        $objects[] = strtr((string) wp_json_encode($obj, JSON_HEX_TAG | JSON_HEX_AMP), array('[' => '\u005B', ']' => '\u005D'));
     }
 
-    echo '<script type="application/ld+json">'
-        . wp_json_encode($ld, JSON_HEX_TAG | JSON_HEX_AMP)
-        . '</script>';
+    echo '<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"ImageGallery","image":['
+        . implode(',', array_filter($objects)) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON from wp_json_encode() with < > & as \u codes.
+        . ']}</script>';
 }
 
