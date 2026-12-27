@@ -107,6 +107,7 @@ export const dashboardInfo = (info) => {
           __("Tweak: The license texts of the bundled libraries and fonts ship with the plugin.", "3d-image-gallery"),
           __("Fix: Disable Right Click also works in the lightbox of the Default style.", "3d-image-gallery"),
           __("Tweak: Style One is now called Style One (Polaroid).", "3d-image-gallery"),
+          __("Tweak: The Default style has a real preview picture in the style picker.", "3d-image-gallery"),
           __("Tweak: The refund texts on the Pricing pages match our refund policy.", "3d-image-gallery"),
           __("Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro.", "3d-image-gallery"),
         ],

@@ -295,6 +295,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Tweak: The license texts of the bundled libraries and fonts ship with the plugin.
 * Fix: Disable Right Click also works in the lightbox of the Default style.
 * Tweak: Style One is now called Style One (Polaroid).
+* Tweak: The Default style has a real preview picture in the style picker.
 * Tweak: The refund texts on the Pricing pages match our refund policy.
 * Tweak: The help links open the FAQ of this plugin, and the demo links say which layouts are Pro.
 
