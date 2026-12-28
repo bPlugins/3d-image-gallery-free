@@ -12,7 +12,8 @@
  *     store ONLY if it has no content yet;
  *   - the outgoing layout's `styles` are stashed in `layoutStash` and restored
  *     when the user returns to that layout;
- *   - demo data is seeded only when the whole block has no content at all.
+ *   - demo data is seeded only when the whole block has no content at all, and
+ *     `hideSamples` then keeps it off the live page.
  *
  * Pure (no WordPress / React imports) so it can be tested with `node --test`.
  * The demo fixtures live in utils/options.js and are injected by the caller.
@@ -52,7 +53,7 @@ export const hasImagesDataContent = (imagesData) =>
   imagesData.images.some((i) => i && typeof i.url === "string" && i.url !== "");
 
 /** Untouched "Title N" shells created by the block default / "New Item". */
-const isEmptyShell = (group) =>
+export const isEmptyShell = (group) =>
   getGroupImages(group).length === 0 &&
   (!group?.title || /^Title \d+$/.test(group.title)) &&
   (!group?.subtitle || /^Subtitle \d+$/.test(group.subtitle));
@@ -267,6 +268,7 @@ export const switchStyle = (attributes = {}, newStyle, deps = {}) => {
 
   if (nothingAnywhere) {
     patch.imagesData = clone(demo.imagesData) || { images: [] };
+    patch.hideSamples = true;
     return patch;
   }
 

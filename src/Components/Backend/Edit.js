@@ -16,6 +16,7 @@ import PolaroidImageGallary from "../Common/PolaroidImageGallery/PolaroidImageGa
 import ImageFilter from "../Common/ImageFilter";
 import FrontShortCode from "./FrontShortCode/FrontShortCode";
 import { withBundledDemoImages } from "../../utils/bundledDemoImages";
+import { hasHiddenSamples } from "../../utils/samples";
 import { metaFromMedia } from "../../utils/imageModel";
 import {
   migrateStyleOneAttributes,
@@ -143,6 +144,12 @@ const Edit = (props) => {
         id={`bigbImageGallery-${clientId}`}>
         {isGalleryPostType && (
           <FrontShortCode shortCode={`[bigb_image_gallery id=${currentPostId}]`} />
+        )}
+
+        {hasHiddenSamples(attributes) && (
+          <p className="bigb-sample-note">
+            {__("Visitors do not see the samples. Add your own photos to replace them.", "3d-image-gallery")}
+          </p>
         )}
 
         <Style

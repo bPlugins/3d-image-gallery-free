@@ -28,6 +28,13 @@ if ( 'styleDefault' === $bigb_style ) {
 	unset( $bigb_attributes['gallery'] );
 }
 
+// Wrong value types would stop the gallery script, and samples are only for the editor.
+$bigb_attributes = bigb_free_clean_items( $bigb_attributes );
+$bigb_attributes = bigb_free_hide_samples( $bigb_attributes );
+if ( ! $bigb_attributes ) {
+	return;
+}
+
 // Drop any non-http(s) "link" value (e.g. a javascript: URI set via the
 // block's Code Editor) before it reaches the front end.
 $bigb_attributes = bigb_free_sanitize_link_attributes( $bigb_attributes );

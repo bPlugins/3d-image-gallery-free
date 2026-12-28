@@ -16,7 +16,22 @@
     "responsive gallery"
   ],
   "textdomain": "3d-image-gallery",
+  "variations": [
+    {
+      "name": "new-gallery",
+      "isDefault": true,
+      "scope": [
+        "inserter"
+      ],
+      "attributes": {
+        "hideSamples": true
+      }
+    }
+  ],
   "attributes": {
+    "hideSamples": {
+      "type": "boolean"
+    },
     "align": {
       "type": "string",
       "default": "wide"

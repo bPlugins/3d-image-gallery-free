@@ -3,7 +3,7 @@
  * Keeping the block editor on for the Image Gallery post type.
  *
  * A gallery post is not a document with a block in it. PostType.php registers
- * it with `template => [['bigb/image-gallery']]`: the editing screen
+ * it with a `template` that holds the gallery block: the editing screen
  * starts with that one block, inserted for you. Other blocks can be added.
  *
  * So when a site has the block editor switched off, this screen does not fall

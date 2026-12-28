@@ -88,6 +88,7 @@ export const dashboardInfo = (info) => {
           __("Fix: Photos no longer stay blank after an album filter is used and \"All\" is clicked again.", "3d-image-gallery"),
           __("Fix: With an aspect ratio set, the lightbox fits the screen again and its close button can be reached.", "3d-image-gallery"),
           __("Fix: One deleted or empty photo no longer hides the other photos of the same item.", "3d-image-gallery"),
+          __("Fix: Sample cards and sample photos of a new gallery stay in the editor. Visitors see only what you add. Galleries you already use do not change.", "3d-image-gallery"),
           __("Fix: Photos added in bulk to the Polaroid style get their real upload date and no sample text.", "3d-image-gallery"),
           __("Fix: The date field of a Polaroid photo reads every date format correctly and follows the photo when you sort.", "3d-image-gallery"),
           __("Fix: Adding, duplicating or removing an item keeps you on that item in the sidebar.", "3d-image-gallery"),
@@ -260,7 +261,7 @@ export const dashboardInfo = (info) => {
     ],
     startButton: {
       label: __("Start Now", "3d-image-gallery"),
-      url: `${adminUrl}post-new.php?post_type=page&title=Image Gallery Block&content=<!-- wp:bigb/image-gallery {"cId":"20fab628-8"} /-->&nonce=${nonce}`,
+      url: `${adminUrl}post-new.php?post_type=page&title=Image Gallery Block&content=<!-- wp:bigb/image-gallery {"cId":"20fab628-8","hideSamples":true} /-->&nonce=${nonce}`,
     },
   };
 };

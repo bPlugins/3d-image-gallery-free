@@ -113,3 +113,10 @@ test("the Custom Link goes along when the style changes, both ways", () => {
   assert.equal(d[0].link, link);
   assert.equal("link" in d[1], false);
 });
+
+test("samples of a new gallery are kept off the live page, own photos are not touched", () => {
+  const fresh = { styleSl: "styleDefault", gallery: opts.galleryAttr, imagesData: { images: [] } };
+  assert.equal(apply(fresh, "styleOne").hideSamples, true);
+  assert.equal("hideSamples" in switchStyle(def(), "styleOne", deps), false);
+  assert.equal("hideSamples" in switchStyle(pol(), "styleDefault", deps), false);
+});

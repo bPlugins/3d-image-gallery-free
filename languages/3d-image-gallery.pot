@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T10:29:20+00:00\n"
+"POT-Creation-Date: 2026-12-28T09:26:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -79,175 +79,175 @@ msgstr ""
 msgid "Image Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
 msgstr ""
 
-#: includes/patterns.php:184
+#: includes/patterns.php:183
 msgid "Image Galleries"
 msgstr ""
 
-#: includes/patterns.php:199
+#: includes/patterns.php:198
 msgid "Photo album grid"
 msgstr ""
 
-#: includes/patterns.php:200
+#: includes/patterns.php:199
 msgid "Three albums in a row, each opening into its own set of photographs. The classic layout for a photography or travel page."
 msgstr ""
 
-#: includes/patterns.php:203
+#: includes/patterns.php:202
 msgid "Recent work"
 msgstr ""
 
-#: includes/patterns.php:204
+#: includes/patterns.php:203
 msgid "Write a short introduction here. Open any album to see the full set."
 msgstr ""
 
-#: includes/patterns.php:210
+#: includes/patterns.php:209
 msgid "Coastline"
 msgstr ""
 
+#: includes/patterns.php:209
 #: includes/patterns.php:210
 #: includes/patterns.php:211
-#: includes/patterns.php:212
 msgid "Add a short line about this album"
 msgstr ""
 
-#: includes/patterns.php:211
+#: includes/patterns.php:210
 msgid "Highlands"
 msgstr ""
 
-#: includes/patterns.php:212
+#: includes/patterns.php:211
 msgid "After dark"
 msgstr ""
 
-#: includes/patterns.php:228
+#: includes/patterns.php:227
 msgid "Polaroid photo wall"
 msgstr ""
 
-#: includes/patterns.php:229
-msgid "Six tilted Polaroid frames on a wall, each with a caption and a date, for a personal, scrapbook or team page."
+#: includes/patterns.php:228
+msgid "Six tilted Polaroid frames on a wall, each with a caption, for a personal, scrapbook or team page."
 msgstr ""
 
-#: includes/patterns.php:232
+#: includes/patterns.php:231
 msgid "Photo wall"
 msgstr ""
 
-#: includes/patterns.php:233
+#: includes/patterns.php:232
 msgid "Write a short introduction here. Click any photo to open it full size."
 msgstr ""
 
-#: includes/patterns.php:242
+#: includes/patterns.php:241
 msgid "Polaroid Style"
 msgstr ""
 
-#: includes/patterns.php:245
+#: includes/patterns.php:244
 msgid "Cold light"
 msgstr ""
 
+#: includes/patterns.php:244
 #: includes/patterns.php:245
 #: includes/patterns.php:246
 #: includes/patterns.php:247
 #: includes/patterns.php:248
 #: includes/patterns.php:249
-#: includes/patterns.php:250
 msgid "Add your own caption"
 msgstr ""
 
-#: includes/patterns.php:246
+#: includes/patterns.php:245
 msgid "First warm week"
 msgstr ""
 
-#: includes/patterns.php:247
+#: includes/patterns.php:246
 msgid "Under the pines"
 msgstr ""
 
-#: includes/patterns.php:248
+#: includes/patterns.php:247
 msgid "Too bright to shoot"
 msgstr ""
 
-#: includes/patterns.php:249
+#: includes/patterns.php:248
 msgid "Everything gold"
 msgstr ""
 
-#: includes/patterns.php:250
+#: includes/patterns.php:249
 msgid "Blue hour"
 msgstr ""
 
-#: includes/patterns.php:295
+#: includes/patterns.php:294
 msgid "Portfolio showcase"
 msgstr ""
 
-#: includes/patterns.php:296
+#: includes/patterns.php:295
 msgid "Two large cards for a studio or agency, where each project gets room to breathe."
 msgstr ""
 
-#: includes/patterns.php:299
+#: includes/patterns.php:298
 msgid "Selected projects"
 msgstr ""
 
-#: includes/patterns.php:305
+#: includes/patterns.php:304
 msgid "Project one"
 msgstr ""
 
+#: includes/patterns.php:304
 #: includes/patterns.php:305
-#: includes/patterns.php:306
 msgid "Type of work · Year"
 msgstr ""
 
-#: includes/patterns.php:306
+#: includes/patterns.php:305
 msgid "Project two"
 msgstr ""
 
-#: includes/patterns.php:324
+#: includes/patterns.php:323
 msgid "Product lookbook"
 msgstr ""
 
-#: includes/patterns.php:325
+#: includes/patterns.php:324
 msgid "A denser four-column set with smaller cards, for a shop lookbook or catalogue page."
 msgstr ""
 
-#: includes/patterns.php:328
+#: includes/patterns.php:327
 msgid "Autumn lookbook"
 msgstr ""
 
-#: includes/patterns.php:329
+#: includes/patterns.php:328
 msgid "Write a short introduction here. Tap a card for the full set."
 msgstr ""
 
-#: includes/patterns.php:335
+#: includes/patterns.php:334
 msgid "Outerwear"
 msgstr ""
 
+#: includes/patterns.php:334
 #: includes/patterns.php:335
 #: includes/patterns.php:336
 #: includes/patterns.php:337
-#: includes/patterns.php:338
 #: build/index.js
 msgid "Add a short line"
 msgstr ""
 
-#: includes/patterns.php:336
+#: includes/patterns.php:335
 msgid "Knitwear"
 msgstr ""
 
-#: includes/patterns.php:337
+#: includes/patterns.php:336
 msgid "Denim"
 msgstr ""
 
-#: includes/patterns.php:338
+#: includes/patterns.php:337
 msgid "Accessories"
 msgstr ""
 
-#: includes/patterns.php:360
+#: includes/patterns.php:359
 msgid "gallery"
 msgstr ""
 
-#: includes/patterns.php:361
+#: includes/patterns.php:360
 msgid "image gallery"
 msgstr ""
 
-#: includes/patterns.php:362
+#: includes/patterns.php:361
 msgid "image galleries"
 msgstr ""
 
-#: includes/patterns.php:363
+#: includes/patterns.php:362
 msgid "photo gallery"
 msgstr ""
 
@@ -583,6 +583,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Fix: One deleted or empty photo no longer hides the other photos of the same item."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Sample cards and sample photos of a new gallery stay in the editor. Visitors see only what you add. Galleries you already use do not change."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1171,6 +1175,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Slider Height (Pro Layouts)"
+msgstr ""
+
+#: build/index.js
+msgid "Visitors do not see the samples. Add your own photos to replace them."
 msgstr ""
 
 #: build/index.js

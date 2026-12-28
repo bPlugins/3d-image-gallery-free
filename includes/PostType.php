@@ -91,7 +91,7 @@ public function registerPostType() {
 			// page with that slug.
 			'rewrite'            => false,
 			'query_var'          => false,
-			'template'           => [ [ self::BLOCK ] ],
+			'template'           => [ [ self::BLOCK, [ 'hideSamples' => true ] ] ],
 		]
 	);
 }

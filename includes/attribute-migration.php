@@ -105,6 +105,44 @@ function bigb_free_migrate_style_one_attributes($attributes) {
 
 
 /**
+ * Drop items and texts of a wrong type, such as a list in place of a title.
+ * The gallery script cannot draw them, and one would leave the whole gallery empty.
+ *
+ * @param array $attributes Block attributes.
+ * @return array
+ */
+function bigb_free_clean_items($attributes) {
+    $clean = static function ($items) {
+        $items = array_values(array_filter(is_array($items) ? $items : [], 'is_array'));
+        foreach ($items as &$item) {
+            foreach (['title', 'subtitle', 'description', 'alt', 'date', 'url', 'link'] as $key) {
+                if (isset($item[$key]) && !is_scalar($item[$key])) {
+                    $item[$key] = '';
+                }
+            }
+        }
+        unset($item);
+        return $items;
+    };
+
+    if (isset($attributes['gallery'])) {
+        $attributes['gallery'] = $clean($attributes['gallery']);
+        foreach ($attributes['gallery'] as &$group) {
+            if (isset($group['images']) && !is_array($group['images'])) {
+                $group['images'] = [];
+            }
+        }
+        unset($group);
+    }
+    if (isset($attributes['imagesData']['images'])) {
+        $attributes['imagesData']['images'] = $clean($attributes['imagesData']['images']);
+    }
+
+    return $attributes;
+}
+
+
+/**
  * Extract a flat, crawlable list of images from block attributes.
  *
  * The gallery is rendered client-side (React), so the server HTML contains

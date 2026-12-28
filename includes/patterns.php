@@ -80,16 +80,15 @@ function bigb_pattern_album( $id, $title, $subtitle, $photos ) {
  * @param string $url   Photo URL.
  * @param string $title Caption written under the frame.
  * @param string $note  Second line under the caption.
- * @param string $date  Date shown under the caption.
  * @return array
  */
-function bigb_pattern_polaroid( $id, $url, $title, $note, $date ) {
+function bigb_pattern_polaroid( $id, $url, $title, $note ) {
 	return array(
 		'id'          => $id,
 		'url'         => $url,
 		'title'       => $title,
 		'description' => $note,
-		'date'        => $date,
+		'date'        => '',
 		'category'    => '',
 		// Not read by the Polaroid wall itself — the frame is sized by
 		// styles.card — but the item settings panel expects the keys.
@@ -226,7 +225,7 @@ function bigb_register_patterns() {
 	/* Polaroid wall -------------------------------------------------------- */
 	$patterns['polaroid-wall'] = array(
 		'title'       => __( 'Polaroid photo wall', '3d-image-gallery' ),
-		'description' => __( 'Six tilted Polaroid frames on a wall, each with a caption and a date, for a personal, scrapbook or team page.', '3d-image-gallery' ),
+		'description' => __( 'Six tilted Polaroid frames on a wall, each with a caption, for a personal, scrapbook or team page.', '3d-image-gallery' ),
 		'keywords'    => array( 'polaroid', 'wall', 'scrapbook', 'team', 'personal' ),
 		'content'     => bigb_pattern_group(
 			bigb_pattern_heading( __( 'Photo wall', '3d-image-gallery' ) )
@@ -242,12 +241,12 @@ function bigb_register_patterns() {
 						'name'     => __( 'Polaroid Style', '3d-image-gallery' ),
 						'showDate' => true,
 						'images'   => array(
-							bigb_pattern_polaroid( 'p1', $night, __( 'Cold light', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ), '2026-01-14' ),
-							bigb_pattern_polaroid( 'p2', $dawn, __( 'First warm week', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ), '2026-04-02' ),
-							bigb_pattern_polaroid( 'p3', $forest, __( 'Under the pines', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ), '2026-05-23' ),
-							bigb_pattern_polaroid( 'p4', $noon, __( 'Too bright to shoot', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ), '2026-07-08' ),
-							bigb_pattern_polaroid( 'p5', $sand, __( 'Everything gold', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ), '2026-10-19' ),
-							bigb_pattern_polaroid( 'p6', $dusk, __( 'Blue hour', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ), '2026-11-30' ),
+							bigb_pattern_polaroid( 'p1', $night, __( 'Cold light', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ) ),
+							bigb_pattern_polaroid( 'p2', $dawn, __( 'First warm week', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ) ),
+							bigb_pattern_polaroid( 'p3', $forest, __( 'Under the pines', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ) ),
+							bigb_pattern_polaroid( 'p4', $noon, __( 'Too bright to shoot', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ) ),
+							bigb_pattern_polaroid( 'p5', $sand, __( 'Everything gold', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ) ),
+							bigb_pattern_polaroid( 'p6', $dusk, __( 'Blue hour', '3d-image-gallery' ), __( 'Add your own caption', '3d-image-gallery' ) ),
 						),
 					),
 					/*

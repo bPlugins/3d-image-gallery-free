@@ -10,10 +10,10 @@ add_filter( 'block_categories_all', function ( $categories ) {
 			return $categories;
 		}
 	}
-	array_unshift( $categories, [
+	$categories[] = [
 		'slug'  => 'bigb-image-gallery',
 		'title' => __( 'Image Gallery', '3d-image-gallery' ),
 		'icon'  => 'format-gallery',
-	] );
+	];
 	return $categories;
 } );

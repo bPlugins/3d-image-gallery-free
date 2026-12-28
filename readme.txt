@@ -225,7 +225,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
 * [Lucide](https://lucide.dev) icons via lucide-react 1.95.0 - ISC License (bundled in the block scripts, used in the lightbox).
 * [date-fns](https://github.com/date-fns/date-fns) 4.4.0 - MIT License (bundled in the block editor script, used to show image dates).
-* Sample photos - WordPress Photo Directory, CC0: [city](https://wordpress.org/photos/photo/5586a9e729/), [coffee](https://wordpress.org/photos/photo/3996acf821/), [autumn](https://wordpress.org/photos/photo/1506b11743/), [bicycle](https://wordpress.org/photos/photo/9446786923/), [colorful](https://wordpress.org/photos/photo/9446af3b5c/), [beach](https://wordpress.org/photos/photo/6866b0fad1/) (ship with the plugin, source in `src/assets/demo`; used as the starting photos of a new gallery).
+* Sample photos - WordPress Photo Directory, CC0: [city](https://wordpress.org/photos/photo/5586a9e729/), [coffee](https://wordpress.org/photos/photo/3996acf821/), [autumn](https://wordpress.org/photos/photo/1506b11743/), [bicycle](https://wordpress.org/photos/photo/9446786923/), [colorful](https://wordpress.org/photos/photo/9446af3b5c/), [beach](https://wordpress.org/photos/photo/6866b0fad1/) (ship with the plugin, source in `src/assets/demo`; shown in the editor as the samples of a new Polaroid gallery).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script).
@@ -276,6 +276,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: Photos no longer stay blank after an album filter is used and "All" is clicked again.
 * Fix: With an aspect ratio set, the lightbox fits the screen again and its close button can be reached.
 * Fix: One deleted or empty photo no longer hides the other photos of the same item.
+* Fix: Sample cards and sample photos of a new gallery stay in the editor. Visitors see only what you add. Galleries you already use do not change.
 * Fix: Photos added in bulk to the Polaroid style get their real upload date and no sample text.
 * Fix: The date field of a Polaroid photo reads every date format correctly and follows the photo when you sort.
 * Fix: Adding, duplicating or removing an item keeps you on that item in the sidebar.
