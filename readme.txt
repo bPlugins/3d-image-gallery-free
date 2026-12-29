@@ -198,7 +198,7 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag named `v` plus your installed version, for example `git checkout v2.4.4`. Exceptions: 2.1.5 and older, 2.2.x and 2.4.2 have no matching commit, 2.4.5 is commit 67f85cf, 2.4.4 and 2.4.1 match their tags, 2.4.3 is commit 708f10e, and 2.4.0 and 2.3.0 differ from commits 604201f and 6699b25 only in the header of index.php
+1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`. Some versions before 2.4.6 have no exact tag
 2. Clone bpl-tools next to it, check out its tag with `git checkout v3.2.1`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
@@ -214,8 +214,9 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
-They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+The dashboard pages make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only when you click a demo link in the dashboard. The page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Facebook group** (`https://facebook.com`): only when you click the community link in the dashboard. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
