@@ -1,6 +1,7 @@
 import { legacy } from "../../utils/legacyClass";
 import React from "react";
 import { __ } from "@wordpress/i18n";
+import translateDefault from "../../utils/translateDefault";
 
 const ImageFilter = ({
   albums = [],
@@ -29,7 +30,7 @@ const ImageFilter = ({
         onClick={() => setActiveAlbum("*")}
         aria-pressed={activeAlbum === "*"}
       >
-        {allText || __("All", "3d-image-gallery")}
+        {translateDefault(allText, "All", __("All", "3d-image-gallery"))}
       </button>
       {albums.map((album, index) => {
         if (typeof album !== "string" || !album.trim()) return null;

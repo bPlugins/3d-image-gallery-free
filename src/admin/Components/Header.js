@@ -11,7 +11,7 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
   const navChildren = Children.map(children, (child) => {
     if (!isValidElement(child)) return child;
     const cls = child.props.className || "";
-    if (!cls.includes("bPlDashboardNav")) return child;
+    if (!cls.includes("bigb-bPlDashboardNav")) return child;
     return cloneElement(child, {
       className: `${cls}${isNavOpen ? " open" : ""}`,
       onClick: (e) => {
@@ -22,7 +22,7 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
   });
 
   return (
-    <div className="bPlDashboardHeader">
+    <div className="bigb-bPlDashboardHeader">
       <div className="pluginInfo">
         {logo && <img src={logo} alt={name || ""} />}
         {name && <h1>{name}</h1>}
@@ -30,7 +30,7 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
       </div>
 
       <button
-        className={`bplHamburger${isNavOpen ? " open" : ""}`}
+        className={`bigb-bplHamburger${isNavOpen ? " open" : ""}`}
         onClick={() => setIsNavOpen((v) => !v)}
         aria-label={__("Toggle navigation", "3d-image-gallery")}
         aria-expanded={isNavOpen}>

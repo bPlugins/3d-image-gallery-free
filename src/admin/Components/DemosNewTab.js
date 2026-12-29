@@ -10,7 +10,7 @@ const DemosNewTab = (props) => {
   );
 
   const onClickCapture = (e) => {
-    const card = e.target.closest(".bPlDashboardDemos .card");
+    const card = e.target.closest(".bigb-bPlDashboardDemos .card");
     const key = card && `${card.querySelector(".cardCat")?.textContent}|${card.querySelector(".cardTitle")?.textContent}`;
     if (!key || !urls[key]) return;
 

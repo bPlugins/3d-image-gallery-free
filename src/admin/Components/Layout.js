@@ -14,9 +14,9 @@ const navigation = [
 const Layout = (props) => {
 	const location = useLocation();
 
-	return <div className='bPlDashboard'>
+	return <div className='bigb-bPlDashboard'>
 		<Header {...props}>
-			<nav className='bPlDashboardNav'>
+			<nav className='bigb-bPlDashboardNav'>
 				{navigation
 					.map((item, index) => <Link
 						key={index}
@@ -28,7 +28,7 @@ const Layout = (props) => {
 			</nav>
 		</Header>
 
-		<main className='bPlDashboardMain'>
+		<main className='bigb-bPlDashboardMain'>
 			<Outlet />
 		</main>
 	</div>

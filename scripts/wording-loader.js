@@ -29,16 +29,47 @@ const REPLACEMENTS = {
 	"Spreed:": "Spread:",
 	// No crown beside the upgrade link; a crown reads as a locked feature.
 	"{crownIcon}": "",
+	// No padlock beside "Secure checkout"; a padlock reads as a locked feature.
+	"moneyBackIcon, refreshIcon, chatIcon, lockIcon }": "moneyBackIcon, refreshIcon, chatIcon }",
+	"icon: lockIcon": "icon: checkCircleIcon",
+	// These texts can come from a translation file, so they are shown without innerHTML.
+	"<p dangerouslySetInnerHTML={{ __html: step.body }} />": "<SafeHTML as='p' tags={['strong', 'code', 'pre', 'br']} html={step.body} />",
+	"<li key={token} dangerouslySetInnerHTML={{ __html: processItem(item) }} />": "<SafeHTML key={token} as='li' tags={['strong', 'code']} html={processItem(item)} />",
+	// The device names can be translated; the editor still gets the English one it expects.
+	"label: 'Desktop'": "label: __('Desktop')",
+	"label: 'Tablet'": "label: __('Tablet')",
+	"label: 'Mobile'": "label: __('Mobile')",
+	"setDevice(targetDevice.label)": "setDevice({ desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' }[targetDevice.name])",
 	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
 };
+
+// Class names of bpl-tools get this plugin's prefix, so the styles here never reach another
+// plugin that uses the same library. webpack.config.js renames them in the CSS.
+const prefixClasses = (source) =>
+	source
+		.replace(/(?<![\w-])(bPl|bpl)(?=[A-Z])/g, 'bigb-$1')
+		.replace(/(className=(['"]))([^'"]*)\2/g, (all, start, quote, names) =>
+			start + names.replace(/(?<![\w-])(itemAction|removeItem|duplicateItem|addItem)(?![\w-])/g, 'bigb-$1') + quote)
+		.replace("'--accent'", "'--bigb-accent'");
+
+const addImport = (source, line) => source.replace(/^import /m, line + '\nimport ');
 
 module.exports = function wordingLoader(source) {
 	let out = source;
 	for (const [from, to] of Object.entries(REPLACEMENTS)) {
 		out = out.split(from).join(to);
 	}
-	// Never shown here, and a crown reads as a locked feature.
-	out = out.replace( /export const (crownIcon|upgradeProIcon) = <svg[\s\S]*?<\/svg>;/g, 'export const $1 = null;' );
+	if (out.includes("tags={['strong'")) {
+		out = addImport(out, "import SafeHTML from '../../../Components/SafeHTML/SafeHTML';");
+	}
+	if (out.includes("label: __('Desktop')")) {
+		out = addImport(out, "import { __ } from '@wordpress/i18n';");
+	}
+	// Nothing here cleans an SVG from an address, so the function with the request is left out.
+	out = out.replace(/\t\/\/ Sanitize from a File object \/ URL\r?\n\tasync sanitizeFile\(file\) \{[\s\S]*?\r?\n\t\}\r?\n/, '');
+	out = prefixClasses(out);
+	// Never shown here, and a crown, a padlock or a key reads as a locked feature.
+	out = out.replace( /export const (crownIcon|upgradeProIcon|lockIcon|keyIcon) = <svg[\s\S]*?<\/svg>;/g, 'export const $1 = null;' );
 	return out;
 };

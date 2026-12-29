@@ -77,7 +77,9 @@ public function registerPostType() {
 				'item_updated'       => __( 'Image Gallery Updated', '3d-image-gallery' ),
 			],
 			'show_in_rest'       => true,
-			'public'             => true,
+			// Not public, so menus and the link search do not offer an address that does not exist.
+			'public'             => false,
+			'show_ui'            => true,
 			'menu_icon'          => 'dashicons-format-gallery',
 			// A gallery post is a container to be placed by shortcode, not a
 			// page to be visited. Without this it would answer on its own URL

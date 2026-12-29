@@ -52,7 +52,7 @@ const Style = ({ setAttributes, attributes, device }) => {
       {styleSl === "styleDefault" && (
         <>
           <PanelBody
-            className="bPlPanelBody"
+            className="bigb-bPlPanelBody"
             title={__("Gallery", "3d-image-gallery")}
             initialOpen={true}>
               <Background
@@ -91,7 +91,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             </PanelBody>
 
             <PanelBody
-              className="bPlPanelBody"
+              className="bigb-bPlPanelBody"
               title={__("Title & Subtitle", "3d-image-gallery")}
               initialOpen={false}>
               <Typography
@@ -119,7 +119,7 @@ const Style = ({ setAttributes, attributes, device }) => {
         <>
           {/* 1. Cards & Grid Layout */}
           <PanelBody
-            className="bPlPanelBody"
+            className="bigb-bPlPanelBody"
             title={__("Cards & Grid Layout", "3d-image-gallery")}
             initialOpen={true}
           >
@@ -204,7 +204,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
           {/* 2. Card Content & Typography */}
           <PanelBody
-            className="bPlPanelBody"
+            className="bigb-bPlPanelBody"
             title={__("Card Content & Typography", "3d-image-gallery")}
             initialOpen={false}
           >
@@ -349,7 +349,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
           {/* 3. Card Shadows & Elevation */}
           <PanelBody
-            className="bPlPanelBody"
+            className="bigb-bPlPanelBody"
             title={__("Card Shadows & Elevation", "3d-image-gallery")}
             initialOpen={false}
           >
@@ -382,7 +382,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
           {/* 4. Lightbox Modal Style */}
           <PanelBody
-            className="bPlPanelBody"
+            className="bigb-bPlPanelBody"
             title={__("Lightbox Modal Style", "3d-image-gallery")}
             initialOpen={false}
           >
@@ -467,7 +467,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
           {/* 5. Container */}
           <PanelBody
-            className="bPlPanelBody"
+            className="bigb-bPlPanelBody"
             title={__("Container", "3d-image-gallery")}
             initialOpen={false}
           >
@@ -543,7 +543,7 @@ const Style = ({ setAttributes, attributes, device }) => {
 
       {(styleSl === "styleDefault" || styleSl === "styleOne") && filter?.display && albums?.length > 0 && (
         <PanelBody
-          className="bPlPanelBody"
+          className="bigb-bPlPanelBody"
           title={__("Filter Buttons Style", "3d-image-gallery")}
           initialOpen={false}>
           <ColorsControl
@@ -558,7 +558,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           />
 
           <ColorsControl
-            className="bPlMT20"
+            className="bigb-bPlMT20"
             label={__("Active Button Colors", "3d-image-gallery")}
             value={cssSafeAttributes(filterBtnActiveColors)}
             onChange={(val) =>
@@ -572,7 +572,7 @@ const Style = ({ setAttributes, attributes, device }) => {
           />
 
           <Typography
-            className="bPlMT20"
+            className="bigb-bPlMT20"
             label={__("Button Typography", "3d-image-gallery")}
             value={filterBtnTypo}
             onChange={(val) => setAttributes({ filterBtnTypo: val })}

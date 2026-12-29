@@ -106,7 +106,7 @@ function bigb_pattern_polaroid( $id, $url, $title, $note ) {
  * @return string
  */
 function bigb_pattern_block( $attrs ) {
-	return '<!-- wp:bigb/image-gallery ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' /-->';
+	return '<!-- wp:bigb/image-gallery ' . serialize_block_attributes( $attrs ) . ' /-->';
 }
 
 /**

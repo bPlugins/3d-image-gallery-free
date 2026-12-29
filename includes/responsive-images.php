@@ -96,7 +96,8 @@ function bigb_free_responsive_source_for( $url, $attachment_id = 0 ) {
 
 
 /**
- * Fill in missing attachment ids with one query for the whole gallery.
+ * Fill in missing attachment ids with one query for the whole gallery. The answer is
+ * kept per post, in one row, so a visitor does not cause the query again.
  *
  * @param array $candidates Image URL => attachment id, 0 if unknown.
  * @return array Same map with the ids found.
@@ -114,6 +115,18 @@ function bigb_free_find_attachment_ids( $candidates ) {
 	}
 	if ( ! $files ) {
 		return $candidates;
+	}
+
+	$post      = get_post();
+	$cache_key = $post ? 'bigb_ids_' . $post->ID : '';
+	$version   = $post ? bigb_free_responsive_cache_version() . '|' . $post->post_modified_gmt : '';
+	$cache     = $post ? get_transient( $cache_key ) : false;
+	$list      = md5( implode( '|', $files ) );
+	if ( ! is_array( $cache ) || ! isset( $cache['version'], $cache['found'] ) || $cache['version'] !== $version || count( $cache['found'] ) > 20 ) {
+		$cache = array( 'version' => $version, 'found' => array() );
+	}
+	if ( isset( $cache['found'][ $list ] ) && is_array( $cache['found'][ $list ] ) ) {
+		return array_merge( $candidates, $cache['found'][ $list ] );
 	}
 
 	$ids = get_posts(
@@ -137,10 +150,15 @@ function bigb_free_find_attachment_ids( $candidates ) {
 	foreach ( $ids as $id ) {
 		$found[ get_post_meta( $id, '_wp_attached_file', true ) ] = $id;
 	}
+	$result = array();
 	foreach ( $files as $url => $file ) {
-		$candidates[ $url ] = isset( $found[ $file ] ) ? $found[ $file ] : 0;
+		$result[ $url ] = isset( $found[ $file ] ) ? $found[ $file ] : 0;
 	}
-	return $candidates;
+	if ( $post ) {
+		$cache['found'][ $list ] = $result;
+		set_transient( $cache_key, $cache, 12 * HOUR_IN_SECONDS );
+	}
+	return array_merge( $candidates, $result );
 }
 
 

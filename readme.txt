@@ -198,7 +198,7 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`. Some versions before 2.4.6 have no exact tag
+1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`. The code of older releases is in these commits: 2.4.5 `67f85cf`, 2.4.4 tag `v2.4.4`, 2.4.3 `708f10e`, 2.4.1 tag `v2.4.1`, 2.4.0 `604201f`, 2.3.0 `6699b25` (2.4.0 and 2.3.0 differ only in the header of `index.php` and in `readme.txt`). The wordpress.org SVN tags 1.0.7, 2.0.0, 2.0.1, 2.0.2, 2.2.10, 2.2.11, 2.3.0, 2.4.0 and 2.4.5 were changed after they were first added; the commits named here match their final state
 2. Clone bpl-tools next to it, check out its tag with `git checkout v3.2.1`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
@@ -224,11 +224,11 @@ The dashboard pages make no requests on their own: the plans and features on the
 This plugin uses the following third-party libraries. Their license texts are in `assets/licenses.txt` and `assets/fonts/OFL.txt`.
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
-* [Lucide](https://lucide.dev) icons via lucide-react 1.95.0 - ISC License (bundled in the block scripts, used in the lightbox).
+* [Lucide](https://lucide.dev) icons via lucide-react 1.96.0 - ISC License (bundled in the block scripts, used in the lightbox).
 * [date-fns](https://github.com/date-fns/date-fns) 4.4.0 - MIT License (bundled in the block editor script, used to show image dates).
 * Sample photos - WordPress Photo Directory, CC0: [city](https://wordpress.org/photos/photo/5586a9e729/), [coffee](https://wordpress.org/photos/photo/3996acf821/), [autumn](https://wordpress.org/photos/photo/1506b11743/), [bicycle](https://wordpress.org/photos/photo/9446786923/), [colorful](https://wordpress.org/photos/photo/9446af3b5c/), [beach](https://wordpress.org/photos/photo/6866b0fad1/) (ship with the plugin, source in `src/assets/demo`; shown in the editor as the samples of a new Polaroid gallery).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
-* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
+* [dnd kit](https://github.com/clauderic/dnd-kit): core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
@@ -330,6 +330,19 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: Left and Right of the filter buttons are correct on right-to-left sites.
 * Fix: Screen readers read only the photo that is shown in the lightbox, and hear when a link was copied.
 * Fix: Changing the date format no longer turns a text such as "December 2" into a wrong date.
+* Fix: A gallery with broken data no longer stops the other galleries on the same page.
+* Fix: Two galleries with the same id on one page each keep their own colors and columns.
+* Security: A style value with an open quote or bracket is ignored, so it cannot break the styles after it.
+* Security: Alignment and column values typed into block markup can no longer add their own class names.
+* Security: Translated texts on the Welcome tab and in the changelog can hold only simple text formatting.
+* Fix: Undo in the editor takes back one step at a time when you add, copy, remove or sort photos.
+* Fix: Special characters like & and quotes look right in the editor fields for users who cannot post plain HTML.
+* Fix: The editor preview shows all photos again after the album you filtered by is deleted.
+* Fix: The old demo background of the Polaroid style no longer points to a photo on another site.
+* Fix: Load More, All and the photo dates show in the language of your site.
+* Fix: Galleries no longer show in the link search and in the menu editor, they have no page of their own.
+* Tweak: Photos saved without a Media Library id are looked up once and remembered, so a large Media Library no longer slows the page.
+* Tweak: Editor styles from the shared library use bigb- names, so they no longer clash with other plugins.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

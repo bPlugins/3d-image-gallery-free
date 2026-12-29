@@ -2,8 +2,8 @@
 /**
  * Demo photos used by older saved galleries.
  *
- * Version 2.4.5 saved links to templates.bplugins.com when a demo gallery was
- * inserted. The photos now ship with the plugin, so those links are swapped for
+ * Version 2.4.5 saved links to templates.bplugins.com, and one background from
+ * Unsplash, when a demo gallery was inserted. The photos now ship with the plugin, so those links are swapped for
  * the bundled files when the block is shown. Saved posts are not changed.
  */
 
@@ -40,13 +40,20 @@ function bigb_free_use_bundled_demo_images( $value ) {
 		}
 		return $value;
 	}
-	$prefix = 'https://templates.bplugins.com/wp-content/uploads/2025/07/';
-	if ( ! is_string( $value ) || 0 !== strpos( $value, $prefix ) ) {
+	if ( ! is_string( $value ) ) {
 		return $value;
 	}
-	$files = bigb_free_old_demo_files();
-	$name  = substr( $value, strlen( $prefix ) );
-	return isset( $files[ $name ] ) ? plugins_url( 'build/images/' . $files[ $name ], BIGB_DIR_PATH . 'index.php' ) : $value;
+	$prefix = 'https://templates.bplugins.com/wp-content/uploads/2025/07/';
+	$file   = '';
+	if ( 0 === strpos( $value, $prefix ) ) {
+		$files = bigb_free_old_demo_files();
+		$name  = substr( $value, strlen( $prefix ) );
+		$file  = isset( $files[ $name ] ) ? $files[ $name ] : '';
+	} elseif ( 0 === strpos( $value, 'https://plus.unsplash.com/premium_photo-1672116453118-5971acb7b93b?' ) ) {
+		// Background of the old Polaroid sample.
+		$file = 'beach.jpg';
+	}
+	return $file ? plugins_url( 'build/images/' . $file, BIGB_DIR_PATH . 'index.php' ) : $value;
 }
 
 /**

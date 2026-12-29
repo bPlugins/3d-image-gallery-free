@@ -80,31 +80,31 @@ $primaryColor: #146ef5;
       will-change: box-shadow, height, transform;
 
       &:hover,
-      &.bPlNowEditing {
+      &.bigb-now-editing {
         transform: scale(1.05);
       }
 
       &:hover .bigb-gallery-images img,
-      &.bPlNowEditing .bigb-gallery-images img {
+      &.bigb-now-editing .bigb-gallery-images img {
         // transform: translateX(-12.5%) translateY(-7.5%) scale(1.1);
         transform: scale(1.1);
       }
 
       &:hover .bigb-gallery-header,
-      &.bPlNowEditing .bigb-gallery-header,
+      &.bigb-now-editing .bigb-gallery-header,
       &:hover .bigb-gallery-header::before,
-      &.bPlNowEditing .bigb-gallery-header::before,
+      &.bigb-now-editing .bigb-gallery-header::before,
       &:focus-visible .bigb-gallery-header,
       &:focus-visible .bigb-gallery-header::before {
         opacity: 1;
       }
 
       &:hover .bigb-gallery-header,
-      &.bPlNowEditing .bigb-gallery-header,
+      &.bigb-now-editing .bigb-gallery-header,
       &:hover .bigb-gallery-header h3,
-      &.bPlNowEditing .bigb-gallery-header h3,
+      &.bigb-now-editing .bigb-gallery-header h3,
       &:hover .bigb-gallery-header h5,
-      &.bPlNowEditing .bigb-gallery-header h5,
+      &.bigb-now-editing .bigb-gallery-header h5,
       &:focus-visible .bigb-gallery-header,
       &:focus-visible .bigb-gallery-header h3,
       &:focus-visible .bigb-gallery-header h5 {
@@ -112,7 +112,7 @@ $primaryColor: #146ef5;
       }
 
       &:hover .bigb-gallery-header::before,
-      &.bPlNowEditing .bigb-gallery-header::before,
+      &.bigb-now-editing .bigb-gallery-header::before,
       &:focus-visible .bigb-gallery-header::before {
         transform: skew(-15deg) translateX(0);
       }
@@ -386,7 +386,7 @@ $primaryColor: #146ef5;
           margin: 0;
 
           &:hover,
-          &.bPlNowEditing {
+          &.bigb-now-editing {
             transform: scale(1);
           }
 

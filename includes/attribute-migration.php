@@ -138,7 +138,44 @@ function bigb_free_clean_items($attributes) {
         $attributes['imagesData']['images'] = $clean($attributes['imagesData']['images']);
     }
 
+    foreach ([['watermark', 'text'], ['watermark', 'image'], ['filter', 'allText']] as list($key, $text)) {
+        if (isset($attributes[$key][$text]) && is_array($attributes[$key]) && !is_scalar($attributes[$key][$text])) {
+            $attributes[$key][$text] = '';
+        }
+    }
+    foreach (['titleTypo', 'subtitleTypo', 'filterBtnTypo', 'styles'] as $key) {
+        if (isset($attributes[$key])) {
+            $attributes[$key] = bigb_free_clean_fonts($attributes[$key]);
+        }
+    }
+
     return $attributes;
+}
+
+
+/**
+ * The gallery script reads the font family and variant as text. A number becomes text and
+ * anything else is dropped. The variant 400 is the script's own default and stays a number.
+ *
+ * @param mixed $value Typography settings, at any depth.
+ * @return mixed
+ */
+function bigb_free_clean_fonts($value) {
+    if (!is_array($value)) {
+        return $value;
+    }
+    foreach ($value as $key => $item) {
+        if ('fontFamily' === $key || ('fontVariant' === $key && 400 !== $item)) {
+            if (is_int($item) || is_float($item)) {
+                $value[$key] = (string) $item;
+            } elseif (!is_string($item)) {
+                unset($value[$key]);
+            }
+        } else {
+            $value[$key] = bigb_free_clean_fonts($item);
+        }
+    }
+    return $value;
 }
 
 

@@ -18,6 +18,8 @@ import FrontShortCode from "./FrontShortCode/FrontShortCode";
 import { withBundledDemoImages } from "../../utils/bundledDemoImages";
 import { hasHiddenSamples } from "../../utils/samples";
 import { metaFromMedia } from "../../utils/imageModel";
+import cleanAttributes from "../../utils/cleanAttributes";
+import { decodeDeep } from "../../utils/decodeText";
 import {
   migrateStyleOneAttributes,
   needsMigration,
@@ -25,7 +27,7 @@ import {
 
 const Edit = (props) => {
   const {
-    attributes,
+    attributes: savedAttributes,
     setAttributes,
     clientId,
     isSelected,
@@ -33,15 +35,24 @@ const Edit = (props) => {
     currentPostId,
     currentPostType,
   } = props;
-  const { gallery = [], slideSpeed, columns, styleSl } = attributes || {};
-  const shownGallery = useMemo(() => withBundledDemoImages(gallery), [gallery]);
-  const shownImagesData = useMemo(
-    () => withBundledDemoImages(attributes?.imagesData),
-    [attributes?.imagesData],
-  );
+  const attributes = useMemo(() => cleanAttributes(savedAttributes), [savedAttributes]);
+  const { gallery = [], styleSl } = attributes;
+  // What the preview shows. Never saved.
+  const shown = useMemo(() => {
+    const decoded = decodeDeep(attributes);
+    return {
+      ...decoded,
+      gallery: withBundledDemoImages(decoded.gallery || []),
+      imagesData: withBundledDemoImages(decoded.imagesData),
+      styles: withBundledDemoImages(decoded.styles),
+    };
+  }, [attributes]);
+  const { slideSpeed, columns, albums, filter } = shown;
   const isGalleryPostType = currentPostType === "image-gallery";
   const [activeIndex, setActiveIndex] = useState(null);
-  const [activeAlbum, setActiveAlbum] = useState("*");
+  const [pickedAlbum, setActiveAlbum] = useState("*");
+  // A deleted album, or a hidden filter bar, shows all photos again.
+  const activeAlbum = filter?.display && Array.isArray(albums) && albums.includes(pickedAlbum) ? pickedAlbum : "*";
   const bigbImageGallery = useRef(null);
 
   // Keep the saved cId. Only make a new one for a new block or a copied block,
@@ -79,9 +90,9 @@ const Edit = (props) => {
 
   // Migrate old blocks to the new structure.
   useEffect(() => {
-    if (needsMigration(attributes)) {
+    if (needsMigration(savedAttributes)) {
       markNotPersistent?.();
-      const migratedAttributes = migrateStyleOneAttributes(attributes);
+      const migratedAttributes = migrateStyleOneAttributes(savedAttributes);
       setAttributes(migratedAttributes);
     }
   }, []); // Run only once on mount
@@ -93,11 +104,19 @@ const Edit = (props) => {
   }, [isSelected]);
 
   // Adding or removing an item keeps the one the button chose, as long as it exists.
+  // When undo takes back a copy, the item it was made from is active again.
+  const lastGallery = useRef(gallery);
   useEffect(() => {
-    setActiveIndex((index) =>
-      isSelected && gallery.length ? Math.min(index ?? 0, gallery.length - 1) : null,
-    );
+    const before = lastGallery.current;
+    setActiveIndex((index) => {
+      if (!isSelected || !gallery.length) return null;
+      const isGone = gallery.length < before.length && index > 0 && before[index] && !gallery.includes(before[index]);
+      return Math.min(isGone ? index - 1 : index ?? 0, gallery.length - 1);
+    });
   }, [gallery.length]);
+  useEffect(() => {
+    lastGallery.current = gallery;
+  }, [gallery]);
 
   const bulkAddFromPlaceholder = (media) => {
     const items = Array.isArray(media) ? media : [media];
@@ -153,7 +172,7 @@ const Edit = (props) => {
         )}
 
         <Style
-          attributes={attributes}
+          attributes={shown}
           // id={`bigbImageGallery-${clientId}`}
           clientId={clientId}
         />
@@ -172,14 +191,14 @@ const Edit = (props) => {
         {styleSl === "styleDefault" && gallery.length > 0 && (
           <div className={`bigbImageGallery ${styleClass(styleSl)} ${legacy(styleSl)}`} ref={bigbImageGallery}>
             <ImageFilter
-              albums={attributes?.albums}
-              filter={attributes?.filter}
+              albums={albums}
+              filter={filter}
               activeAlbum={activeAlbum}
               setActiveAlbum={setActiveAlbum}
             />
             <Gallery
               clientId={clientId}
-              gallery={shownGallery}
+              gallery={shown.gallery}
               slideSpeed={slideSpeed}
               // The tablet preview is a bit wider than 768px, so it needs the tablet count here.
               columns={device === "tablet" && columns?.tablet ? { ...columns, desktop: columns.tablet } : columns}
@@ -187,18 +206,18 @@ const Edit = (props) => {
               editActiveIndex={activeIndex}
               setEditActiveIndex={setActiveIndex}
               activeAlbum={activeAlbum}
-              watermark={attributes?.watermark}
-              disableRightClick={attributes?.disableRightClick}
-              enableLightbox={attributes?.enableLightbox}
-              showLightboxCounter={attributes?.showLightboxCounter}
-              showLightboxFullscreen={attributes?.showLightboxFullscreen}
-              showLightboxDownload={attributes?.showLightboxDownload}
-              showLightboxShare={attributes?.showLightboxShare}
-              enableLoadMore={attributes?.enableLoadMore}
-              imagesPerLoad={attributes?.imagesPerLoad}
-              loadMoreBtnText={attributes?.loadMoreBtnText}
-              loadMoreBtnColors={attributes?.loadMoreBtnColors}
-              loadMoreBtnTypo={attributes?.loadMoreBtnTypo}
+              watermark={shown.watermark}
+              disableRightClick={shown.disableRightClick}
+              enableLightbox={shown.enableLightbox}
+              showLightboxCounter={shown.showLightboxCounter}
+              showLightboxFullscreen={shown.showLightboxFullscreen}
+              showLightboxDownload={shown.showLightboxDownload}
+              showLightboxShare={shown.showLightboxShare}
+              enableLoadMore={shown.enableLoadMore}
+              imagesPerLoad={shown.imagesPerLoad}
+              loadMoreBtnText={shown.loadMoreBtnText}
+              loadMoreBtnColors={shown.loadMoreBtnColors}
+              loadMoreBtnTypo={shown.loadMoreBtnTypo}
             />
           </div>
         )}
@@ -234,17 +253,13 @@ const Edit = (props) => {
         {styleSl === "styleOne" && (
           <>
             <ImageFilter
-              albums={attributes?.albums}
-              filter={attributes?.filter}
+              albums={albums}
+              filter={filter}
               activeAlbum={activeAlbum}
               setActiveAlbum={setActiveAlbum}
             />
             <PolaroidImageGallary
-              attributes={{
-                ...attributes,
-                gallery: shownGallery,
-                imagesData: shownImagesData,
-              }}
+              attributes={shown}
               activeAlbum={activeAlbum}
               isEditor
             />

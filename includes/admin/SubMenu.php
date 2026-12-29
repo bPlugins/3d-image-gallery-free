@@ -70,11 +70,11 @@ class bigbSubMenu {
 	function handleUninstallOption() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : null;
 		if ( ! wp_verify_nonce( $nonce, 'bigb_uninstall_nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid security token.', '3d-image-gallery' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Invalid security token.', '3d-image-gallery' ) ], 403 );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', '3d-image-gallery' ) ] );
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', '3d-image-gallery' ) ], 403 );
 		}
 
 		$enabled = isset( $_POST['enabled'] ) && in_array( sanitize_text_field( wp_unslash( $_POST['enabled'] ) ), [ 'true', '1' ], true );

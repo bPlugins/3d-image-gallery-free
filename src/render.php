@@ -54,14 +54,15 @@ if (false === $bigb_json) {
 }
 
 // WordPress also runs shortcodes inside attributes, so a "[caption]" in a title would break the JSON.
-$bigb_data = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( $bigb_json ) );
+// esc_attr() below keeps these two entities.
+$bigb_data = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $bigb_json );
 
 // Enqueue frontend assets
 wp_enqueue_script('bigb-image-gallery-view');
 ?>
 
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped by get_block_wrapper_attributes(). ?> id="<?php echo esc_attr($bigb_id); ?>"
-    data-attributes="<?php echo $bigb_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by esc_attr() above. ?>">
+    data-attributes="<?php echo esc_attr( $bigb_data ); ?>">
 </div>
 <?php
 // Crawlable image fallback + structured data for SEO (the gallery itself is

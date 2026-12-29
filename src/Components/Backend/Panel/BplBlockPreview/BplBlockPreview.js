@@ -29,7 +29,7 @@ const BPlBlockPreview = ({ options, value, onChange }) => {
                 onClick={() => handleButtonClick(theme.value, idx)}
                 onMouseEnter={() => handleMouseInteraction(idx, true)}
                 onMouseLeave={() => handleMouseInteraction(idx, false)}>
-                <span className="bplOpacity75">{theme.label}</span>
+                {theme.label}
               </ToolbarButton>
             </div>
 

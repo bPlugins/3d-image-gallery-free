@@ -16,6 +16,8 @@ import downloadImage from "../../utils/downloadImage";
 import focusWhenVisible from "../../utils/focusWhenVisible";
 import trapFocus from "../../utils/trapFocus";
 import focusFirstNew from "../../utils/focusFirstNew";
+import columnCount from "../../utils/columnCount";
+import translateDefault from "../../utils/translateDefault";
 import { swipeStart, swipeDirection } from "../../utils/swipe";
 import {
   resolveAlt,
@@ -283,6 +285,9 @@ const Gallery = ({
 }) => {
   const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
   const gallery = useMemo(() => savedGallery.map(dropEmptyImages), [savedGallery]);
+  const columnsDesktop = columnCount(columns?.desktop, 3);
+  const columnsTablet = columnCount(columns?.tablet, 2);
+  const columnsMobile = columnCount(columns?.mobile, 1);
   const galleryGridRef = useRef(null);
   const prevRectsRef = useRef(new Map());
   const isFirstRenderRef = useRef(true);
@@ -627,11 +632,11 @@ const Gallery = ({
         ref={galleryGridRef}
         className={[
           "bigb-gallery-items",
-          `bigb-columns-${columns?.desktop || 3}`,
-          `bigb-columns-tablet-${columns?.tablet || 2}`,
-          `bigb-columns-mobile-${columns?.mobile || 1}`,
+          `bigb-columns-${columnsDesktop}`,
+          `bigb-columns-tablet-${columnsTablet}`,
+          `bigb-columns-mobile-${columnsMobile}`,
           legacy(
-            `galleryItems columns-${columns?.desktop || 3} columns-tablet-${columns?.tablet || 2} columns-mobile-${columns?.mobile || 1}`,
+            `galleryItems columns-${columnsDesktop} columns-tablet-${columnsTablet} columns-mobile-${columnsMobile}`,
           ),
         ].join(" ")}
         onContextMenu={(e) => disableRightClick && e.preventDefault()}>
@@ -646,7 +651,7 @@ const Gallery = ({
               data-item-key={`item-${originalIndex}`}
               className={`bigb-gallery-item ${legacy("galleryItem")} ${
  editActiveIndex !== null && originalIndex === editActiveIndex
- ? "bPlNowEditing"
+ ? "bigb-now-editing"
  : ""
  }`}
               id={`bigb-gallery-item-${clientId}-${originalIndex}`}
@@ -723,7 +728,7 @@ const Gallery = ({
               focusFirstNew(e, displayedItems.length);
               setVisibleCount((prev) => prev + imagesPerLoad);
             }}>
-            {loadMoreBtnText || __("Load More", "3d-image-gallery")}
+            {translateDefault(loadMoreBtnText, "Load More", __("Load More", "3d-image-gallery"))}
           </button>
         </div>
       )}

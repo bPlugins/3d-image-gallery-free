@@ -41,12 +41,12 @@ const dropProOnlyStyles = {
   },
 };
 
-// bpl-tools styles for components this plugin does not use (media picker, custom popover,
+// bpl-tools styles for components this plugin does not use (date, radio, token and notice fields, media picker, custom popover,
 // url input, rate box, tutorial button, block icon colours, demos gallery, unused spacing, tab and
 // button variants, billing cycle tabs). Their markup is never rendered here. The cycle tabs show
 // only if the first price in src/admin/utils/product.js gets more than a lifetime price.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|bPlGap\d+|bPlM[LR]\d+|bPlMT(?:0|3|30|35)|bPlMB(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve)(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|bPlGap\d+|bPlM[LR]\d+|bPlMT(?:0|3|30|35)|bPlMB(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve|components-(?:datetime|radio-control|form-token-field|notice)\w*|css-\w+-(?:Wrapper|BeforeIconWrapper|ThumbWrapper)|bPlDashboard(?:Pricing|FeatureCompare)Loading|pricingLoadingSpinner|fcSpinner)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   AtRule: {
@@ -79,6 +79,41 @@ const keepUpgradeArrowOutlined = {
   },
 };
 
+// Shared bpl-tools names get this plugin's prefix, or the rules would also style other
+// plugins that use the library. scripts/wording-loader.js renames them in the scripts.
+const prefixSharedNames = {
+  postcssPlugin: "prefix-shared-names",
+  OnceExit(root) {
+    const keyframes = new Set();
+    root.walkRules((rule) => {
+      rule.selector = rule.selector
+        .replace(/\.(bPl|bpl)(?=[A-Z])/g, ".bigb-$1")
+        .replace(/\.(activeTab|itemAction|removeItem|duplicateItem|addItem)(?![\w-])/g, ".bigb-$1");
+    });
+    root.walkAtRules("keyframes", (atRule) => {
+      keyframes.add(atRule.params);
+    });
+    root.walkDecls((decl) => {
+      decl.prop = decl.prop.replace(/^--(?:bpl-|(?=accent$))/, "--bigb-");
+      decl.value = decl.value.replace(/--(?:bpl-|(?=accent\b))/g, "--bigb-");
+      if (/^animation(-name)?$/.test(decl.prop)) {
+        decl.value = decl.value.replace(/(?<![\w-])[\w-]+/g, (name) =>
+          /^bpl/i.test(name) && keyframes.has(name) ? `bigb-${name}` : name,
+        );
+      }
+    });
+    root.walkAtRules("keyframes", (atRule) => {
+      atRule.params = atRule.params.replace(/^(?=bpl)/i, "bigb-");
+      // Left over when the rules that used it were dropped above.
+      let used = false;
+      root.walkDecls(/^animation(-name)?$/, (decl) => {
+        used = used || decl.value.includes(atRule.params);
+      });
+      if (!used) atRule.remove();
+    });
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -90,7 +125,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, keepUpgradeArrowOutlined],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, keepUpgradeArrowOutlined, prefixSharedNames],
       },
     },
   };

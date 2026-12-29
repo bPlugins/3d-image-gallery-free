@@ -76,13 +76,26 @@ const FrontendGallery = ({ attributes }) => {
   );
 };
 
+const isPlainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
 const mountGalleries = () => {
   syncGoogleFonts();
   const allImageGallery = document.querySelectorAll(
     ".wp-block-bigb-image-gallery",
   );
 
+  // The styles follow the id of the element, never one from the data: typed HTML could name
+  // the id of another gallery there. The same gallery placed twice gets its own id.
   const usedIds = new Set();
+  const ownId = (element) => {
+    const base = /^bigbImageGallery-([\w-]+)$/.exec(element.id)?.[1] || "gallery";
+    let id = base;
+    for (let n = 2; usedIds.has(id) || (id !== base && document.getElementById(`bigbImageGallery-${id}`)); n++) {
+      id = `${base}-${n}`;
+    }
+    usedIds.add(id);
+    return id;
+  };
 
   allImageGallery.forEach((imageGallery) => {
     const raw = imageGallery?.dataset?.attributes;
@@ -93,19 +106,20 @@ const mountGalleries = () => {
     try {
       attributes = JSON.parse(raw);
     } catch (e) {
-      return e;
+      return;
     }
+    if (!isPlainObject(attributes)) return;
 
-    // The same gallery placed twice: the second one gets its own id, which its styles use too.
-    if (usedIds.has(imageGallery.id)) {
-      attributes.cId = `${attributes.cId || ""}-${usedIds.size + 1}`;
-      imageGallery.id = `bigbImageGallery-${attributes.cId}`;
+    // One gallery that cannot be drawn must not stop the ones after it.
+    try {
+      const cId = ownId(imageGallery);
+      imageGallery.id = `bigbImageGallery-${cId}`;
+      createRoot(imageGallery).render(<FrontendGallery attributes={{ ...attributes, cId }} />);
+      imageGallery.removeAttribute("data-attributes");
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.warn("Image Gallery Block: a gallery could not be shown", e);
     }
-    usedIds.add(imageGallery.id);
-
-    createRoot(imageGallery).render(<FrontendGallery attributes={attributes} />);
-
-    imageGallery?.removeAttribute("data-attributes");
   });
 };
 

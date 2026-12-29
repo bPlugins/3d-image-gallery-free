@@ -34,7 +34,7 @@ const CustomShadowControl = (props) => {
   const resetValue = (property) => (
     <Button
       icon="image-rotate"
-      className="bPlResetVal"
+      className="bigb-bPlResetVal"
       onClick={() => updateShadow(property, getDefault(property))}
     />
   );
@@ -52,12 +52,12 @@ const CustomShadowControl = (props) => {
   } = value || defaultVal;
 
   return (
-    <PanelRow className={`bPlDropdown ${className}`}>
-      <Label className="bPlMT5">{label}</Label>
+    <PanelRow className={`bigb-bPlDropdown ${className}`}>
+      <Label className="bigb-bPlMT5">{label}</Label>
 
       <Dropdown
-        className="bPlDropdownContainer"
-        contentClassName="bPlDropdownPopover"
+        className="bigb-bPlDropdownContainer"
+        contentClassName="bigb-bPlDropdownPopover"
         popoverProps={{ placement: "bottom-end" }}
         renderToggle={({ isOpen, onToggle }) => (
           <Button

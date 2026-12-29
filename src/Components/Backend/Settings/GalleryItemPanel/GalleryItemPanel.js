@@ -16,6 +16,7 @@ import { useState, useRef } from "react";
 import { metaToItemFields } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
 import { withBundledDemoImages } from "../../../../utils/bundledDemoImages";
+import decodeText from "../../../../utils/decodeText";
 import { format } from "date-fns";
 import parseGalleryDate, { galleryDateFormat } from "../../../../utils/parseGalleryDate";
 
@@ -111,7 +112,7 @@ const GalleryPanel = ({
     <div>
       <InlineMediaUpload
         label={__("Image", "3d-image-gallery")}
-        value={withBundledDemoImages(items[index]?.url)}
+        value={withBundledDemoImages(decodeText(items[index]?.url))}
         onChange={changeImageUrl}
         type="image"
         size="full"
@@ -124,7 +125,7 @@ const GalleryPanel = ({
           <InputControl
             type="text"
             label={__("Title", "3d-image-gallery")}
-            value={items[index]?.title}
+            value={decodeText(items[index]?.title)}
             onChange={(title) => updateGalleryItems("title", title)}
           />
         </>
@@ -134,7 +135,7 @@ const GalleryPanel = ({
 
       <TextControl
         label={__("Alt Text", "3d-image-gallery")}
-        value={items[index]?.alt || ""}
+        value={decodeText(items[index]?.alt) || ""}
         disabled={Boolean(items[index]?.decorative)}
         onChange={(val) => updateGalleryItems("alt", val)}
         help={__(
@@ -154,7 +155,7 @@ const GalleryPanel = ({
           <TextareaControl
             type="text"
             label={__("Subtitle", "3d-image-gallery")}
-            value={items[index]?.description}
+            value={decodeText(items[index]?.description)}
             onChange={(description) =>
               updateGalleryItems("description", description)
             }
@@ -164,7 +165,7 @@ const GalleryPanel = ({
           <div style={{ marginTop: "20px" }}></div>
           <TextControl
             label={__("Custom Link", "3d-image-gallery")}
-            value={items[index]?.link || ""}
+            value={decodeText(items[index]?.link) || ""}
             onChange={(link) => updateGalleryItems("link", link)}
             help={__("If provided, clicking this item will open the link.", "3d-image-gallery")}
           />
@@ -187,7 +188,7 @@ const GalleryPanel = ({
               />
               
               <div style={{ marginTop: "10px" }}>
-                <Label className="bPlMB5">{__("Item Date:", "3d-image-gallery")}</Label>
+                <Label className="bigb-bPlMB5">{__("Item Date:", "3d-image-gallery")}</Label>
                 <div style={{ width: "100%", marginTop: "4px" }}>
                   <input
                     type="date"
@@ -208,7 +209,7 @@ const GalleryPanel = ({
 
           {premiumProps?.rootAttributes?.albums?.length > 0 && (
             <div className="bigb-item-albums">
-              <Label className="bPlMB5">
+              <Label className="bigb-bPlMB5">
                 {__("Assign to Albums:", "3d-image-gallery")}
               </Label>
               <div className="bigb-item-album-list">
@@ -218,7 +219,7 @@ const GalleryPanel = ({
                   return (
                     <CheckboxControl
                       key={albumName}
-                      label={albumName}
+                      label={decodeText(albumName)}
                       checked={isChecked}
                       onChange={(checked) => {
                         const nextAlbs = checked

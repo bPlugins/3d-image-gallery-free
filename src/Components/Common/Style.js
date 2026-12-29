@@ -2,6 +2,7 @@ import { styleClass } from "../../utils/legacyClass";
 import { safeStyleHtml } from "../../utils/sanitizeStyleTag";
 import { cssSafeAttributes } from "../../utils/cssSafeAttributes";
 import { cssSafeId } from "../../utils/cssSafeId";
+import columnCount from "../../utils/columnCount";
 import {
   getBackgroundCSS,
   getShadowCSS,
@@ -108,7 +109,7 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
     ["mobile", "-mobile", "(max-width: 576px)"],
   ]
     .map(([device, suffix, media]) => {
-      const count = Number(galleryColumns?.[device]);
+      const count = columnCount(galleryColumns?.[device], 0);
       return count > 6
         ? `@media ${media} { ${gallerySl} .bigb-gallery-items.bigb-columns${suffix}-${count} { grid-template-columns: repeat(${count}, minmax(0, 1fr)); } }`
         : "";

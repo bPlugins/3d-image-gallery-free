@@ -52,8 +52,8 @@ function bigb_free_uninstall_site() {
 		delete_option( $option );
 	}
 
-	// Cached srcset values (old per-URL keys and the current per-attachment keys).
-	foreach ( array( 'igb_rs_', 'bigb_rs_' ) as $prefix ) {
+	// Cached srcset values (old per-URL keys and the current per-attachment keys) and photo ids per post.
+	foreach ( array( 'igb_rs_', 'bigb_rs_', 'bigb_ids_' ) as $prefix ) {
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",

@@ -6,6 +6,8 @@ import Watermark from "../Watermark";
 import cssSafeAttributes from "../../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../../utils/safeNav";
 import focusFirstNew from "../../../utils/focusFirstNew";
+import localDate from "../../../utils/localDate";
+import translateDefault from "../../../utils/translateDefault";
 import { responsiveProps, cssLengthToPx } from "../../../utils/imageModel";
 import { resolveAlt } from "../../../utils/imageModel";
 
@@ -147,7 +149,7 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false 
                   )}
                   {imagesData?.showDate && (
                     <p className={`bigb-date bigb-font-mono ${legacy("date")}`}>
-                      {image.date}
+                      {localDate(image.date)}
                     </p>
                   )}
                 </div>
@@ -173,7 +175,7 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false 
                 setVisibleCount((prev) => prev + imagesPerLoad);
               }}
             >
-              {loadMoreBtnText || __("Load More", "3d-image-gallery")}
+              {translateDefault(loadMoreBtnText, "Load More", __("Load More", "3d-image-gallery"))}
             </button>
           </div>
         )}

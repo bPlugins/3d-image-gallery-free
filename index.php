@@ -40,6 +40,10 @@ if ( $bigb_pro_active ) {
 
 	$bigb_just_activated = false;
 	add_action( 'admin_init', static function () use ( &$bigb_just_activated ) {
+		// Wait for a real admin page, so the notice below is seen.
+		if ( wp_doing_ajax() ) {
+			return;
+		}
 		// Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
 		if ( get_transient( 'bigb_just_activated' ) ) {
 			delete_transient( 'bigb_just_activated' );
@@ -181,7 +185,7 @@ if ( $bigb_pro_active ) {
 		}
 
 		function defaultContent( $content, $post ) {
-			if ( 'page' === $post->post_type && isset( $_GET['content'] ) && $this->isStartLink() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
+			if ( 'page' === $post->post_type && isset( $_GET['content'] ) && is_string( $_GET['content'] ) && $this->isStartLink() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
 				return wp_kses_post( wp_unslash( $_GET['content'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in isStartLink().
 			}
 			return $content;

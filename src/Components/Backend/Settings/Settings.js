@@ -14,6 +14,7 @@ import {
   toolTipPresets,
 } from "../../../utils/options";
 import { switchStyle } from "../../../utils/styleSwitch";
+import useUndoStep from "../../../utils/useUndoStep";
 import General from "./General/General";
 import Style from "./Style/Style";
 import BPlBlockPreview from "../Panel/BplBlockPreview/BplBlockPreview";
@@ -27,6 +28,7 @@ const Settings = ({
   clientId,
 }) => {
   const { gallery = [], styleSl } = attributes;
+  const undoStep = useUndoStep();
 
   const props = {
     attributes,
@@ -56,7 +58,7 @@ const Settings = ({
         },
       },
     ];
-    setAttributes({ gallery: newGallery });
+    undoStep(() => setAttributes({ gallery: newGallery }));
     setActiveIndex(newGallery.length - 1);
   };
 
@@ -74,8 +76,8 @@ const Settings = ({
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel bigbInspector"
-          activeClass="activeTab"
+          className="bigb-bPlTabPanel bigbInspector"
+          activeClass="bigb-activeTab"
           tabs={generalStyleTabs}>
           {(tab) => (
             <>
@@ -88,7 +90,7 @@ const Settings = ({
 
       <BlockControls>
         {styleSl === "styleDefault" && (
-          <ToolbarGroup className="bPlToolbar">
+          <ToolbarGroup className="bigb-bPlToolbar">
             <ToolbarButton
               label={__("Add New Gallery Item", "3d-image-gallery")}
               onClick={addGalleryItem}>
@@ -97,7 +99,7 @@ const Settings = ({
           </ToolbarGroup>
         )}
 
-        <ToolbarGroup className="bPlToolbar">
+        <ToolbarGroup className="bigb-bPlToolbar">
           <BPlBlockPreview
             value={styleSl}
             options={toolTipPresets}

@@ -12,7 +12,7 @@ const save = (href, name, newTab = false) => {
 
 /** File name for a download: letters and digits of any language, ending taken from the address. */
 export const downloadName = (url, title) => {
-  const name = title ? title.replace(/[^\p{L}\p{M}\p{N}]/gu, "_").toLowerCase() : "image";
+  const name = title ? String(title).replace(/[^\p{L}\p{M}\p{N}]/gu, "_").toLowerCase() : "image";
   const ext = /\.([a-z0-9]{2,5})$/i.exec(url.split(/[?#]/)[0])?.[1] || "jpg";
   return `${name}.${ext}`;
 };

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T09:26:26+00:00\n"
+"POT-Creation-Date: 2026-12-29T08:11:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -314,21 +314,21 @@ msgstr ""
 msgid "Image Gallery Updated"
 msgstr ""
 
-#: includes/PostType.php:202
+#: includes/PostType.php:204
 #: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
-#: includes/PostType.php:203
+#: includes/PostType.php:205
 msgid "Date"
 msgstr ""
 
-#: includes/PostType.php:226
+#: includes/PostType.php:228
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/PostType.php:227
+#: includes/PostType.php:229
 msgid "Gallery shortcode, press Enter to copy"
 msgstr ""
 
@@ -349,11 +349,11 @@ msgstr ""
 msgid "I already did / don't show again"
 msgstr ""
 
-#: index.php:58
+#: index.php:62
 msgid "Image Gallery Block was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: index.php:59
+#: index.php:63
 msgid "Image Gallery Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -798,6 +798,58 @@ msgid "Fix: Changing the date format no longer turns a text such as \"December 2
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Fix: A gallery with broken data no longer stops the other galleries on the same page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Two galleries with the same id on one page each keep their own colors and columns."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: A style value with an open quote or bracket is ignored, so it cannot break the styles after it."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Alignment and column values typed into block markup can no longer add their own class names."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: Translated texts on the Welcome tab and in the changelog can hold only simple text formatting."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Undo in the editor takes back one step at a time when you add, copy, remove or sort photos."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Special characters like & and quotes look right in the editor fields for users who cannot post plain HTML."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The editor preview shows all photos again after the album you filtered by is deleted."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The old demo background of the Polaroid style no longer points to a photo on another site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Load More, All and the photo dates show in the language of your site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Galleries no longer show in the link search and in the menu editor, they have no page of their own."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Photos saved without a Media Library id are looked up once and remembered, so a large Media Library no longer slows the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Editor styles from the shared library use bigb- names, so they no longer clash with other plugins."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Tweak: Added an offers page to the plugin menu."
 msgstr ""
 
@@ -919,6 +971,46 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Add: New Admin Dashboard UI with improved layout and user experience."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Dashboard Default Color Scheme"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Overlay issue"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Product landing page link not working"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add: New Dashboard"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Added New Screenshots"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed Frontend View Issue"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Added New Features"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fixed Theme Change Tooltip Issue"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Added Inline Script"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "SDK updated"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1122,6 +1214,10 @@ msgid "Recommended"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Edit Gallery Items & Images"
 msgstr ""
 
@@ -1147,6 +1243,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Card Shadow Styling"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1881,6 +1981,30 @@ msgid "Style"
 msgstr ""
 
 #: build/index.js
+msgid "Vintage City"
+msgstr ""
+
+#: build/index.js
+msgid "Coffee Moment"
+msgstr ""
+
+#: build/index.js
+msgid "Autumn Leaves"
+msgstr ""
+
+#: build/index.js
+msgid "Retro Bicycle"
+msgstr ""
+
+#: build/index.js
+msgid "Hillside Homes"
+msgstr ""
+
+#: build/index.js
+msgid "Summer Beach"
+msgstr ""
+
+#: build/index.js
 msgid "Photo title"
 msgstr ""
 
@@ -2085,14 +2209,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Feature"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Free"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Pro"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2967,4 +3083,16 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Read the FAQ →"
+msgstr ""
+
+#: build/index.js
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js
+msgid "Mobile"
 msgstr ""

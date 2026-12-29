@@ -7,7 +7,7 @@ export default () => ({
     {
       "id": "32909",
       "name": "free",
-      "title": "Free",
+      "title": __("Free", "3d-image-gallery"),
       "features": [
         {
           "title": __("Edit Gallery Items & Images", "3d-image-gallery")
@@ -35,7 +35,7 @@ export default () => ({
     {
       "id": "32910",
       "name": "pro",
-      "title": "Pro",
+      "title": __("Pro", "3d-image-gallery"),
       "pricing": [
         {
           "licenses": 1,

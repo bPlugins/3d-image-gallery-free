@@ -19,6 +19,9 @@ const FILES = {
   "vestrahorn-mountains-stokksnes-iceland_335224-667-min.jpg": beachImg,
 };
 
+// The old Polaroid sample could also load this background from Unsplash.
+const OLD_BACKGROUND = "https://plus.unsplash.com/premium_photo-1672116453118-5971acb7b93b?";
+
 export const withBundledDemoImages = (value) => {
   if (Array.isArray(value)) {
     return value.map(withBundledDemoImages);
@@ -31,5 +34,6 @@ export const withBundledDemoImages = (value) => {
   if (typeof value === "string" && value.startsWith(PREFIX)) {
     return FILES[value.slice(PREFIX.length)] || value;
   }
+  if (typeof value === "string" && value.startsWith(OLD_BACKGROUND)) return beachImg;
   return value;
 };
