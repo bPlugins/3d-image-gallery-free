@@ -50,6 +50,14 @@ const Edit = (props) => {
   const { slideSpeed, columns, albums, filter } = shown;
   const isGalleryPostType = currentPostType === "image-gallery";
   const [activeIndex, setActiveIndex] = useState(null);
+  // Polaroid: the open photo, and how many times one was clicked in the preview.
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [photoClicks, setPhotoClicks] = useState(0);
+  const activePhoto = Math.max(0, Math.min(photoIndex, (attributes.imagesData?.images?.length || 0) - 1));
+  const selectPhoto = (index) => {
+    setPhotoIndex(index);
+    setPhotoClicks((count) => count + 1);
+  };
   const [pickedAlbum, setActiveAlbum] = useState("*");
   // A deleted album, or a hidden filter bar, shows all photos again.
   const activeAlbum = filter?.display && Array.isArray(albums) && albums.includes(pickedAlbum) ? pickedAlbum : "*";
@@ -154,6 +162,9 @@ const Edit = (props) => {
         setAttributes={setAttributes}
         activeIndex={activeIndex}
         setActiveIndex={setActiveIndex}
+        activePhoto={activePhoto}
+        setActivePhoto={setPhotoIndex}
+        photoClicks={photoClicks}
         device={device}
       />
 
@@ -261,6 +272,8 @@ const Edit = (props) => {
               attributes={shown}
               activeAlbum={activeAlbum}
               isEditor
+              editActiveIndex={isSelected ? activePhoto : null}
+              onSelectPhoto={selectPhoto}
             />
           </>
         )}

@@ -94,6 +94,7 @@ export const dashboardInfo = (info) => {
           __("Fix: Photos added in bulk to the Polaroid style get their real upload date and no sample text.", "3d-image-gallery"),
           __("Fix: The date field of a Polaroid photo reads every date format correctly and follows the photo when you sort.", "3d-image-gallery"),
           __("Fix: Adding, duplicating or removing an item keeps you on that item in the sidebar.", "3d-image-gallery"),
+          __("Fix: Clicking a Polaroid photo in the editor opens the settings of that photo in the sidebar.", "3d-image-gallery"),
           __("Fix: Clicking an item with a custom link in the editor selects it and no longer leaves the editor.", "3d-image-gallery"),
           __("Fix: Closing the lightbox and quickly opening another photo no longer closes the new one.", "3d-image-gallery"),
           __("Fix: Deleting an album also removes it from Polaroid photos.", "3d-image-gallery"),

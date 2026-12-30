@@ -1,4 +1,4 @@
-import { useState, useRef } from "@wordpress/element";
+import { useState, useEffect, useRef } from "@wordpress/element";
 import { __, sprintf } from "@wordpress/i18n";
 import { ItemsPanel } from "../../../../../../bpl-tools/Components";
 import GalleryPanel from "../GalleryItemPanel/GalleryItemPanel";
@@ -61,6 +61,9 @@ const General = ({
   device,
   activeIndex,
   setActiveIndex,
+  activePhoto,
+  setActivePhoto,
+  photoClicks,
 }) => {
   const {
     gallery = [],
@@ -92,6 +95,15 @@ const General = ({
   const undoStep = useUndoStep();
   const [newAlbumName, setNewAlbumName] = useState("");
   const [globalDate, setGlobalDate] = useState(new Date());
+
+  // A photo clicked in the preview comes into view in the sidebar.
+  const photosPanel = useRef(null);
+  useEffect(() => {
+    if (!photoClicks) return;
+    photosPanel.current
+      ?.querySelector(".bigb-bPlItemsPanel")
+      ?.children[activePhoto]?.scrollIntoView({ block: "start" });
+  }, [photoClicks]);
 
   const addAlbum = () => {
     const trimmed = (newAlbumName || "").trim();
@@ -392,6 +404,9 @@ const General = ({
       {styleSl === "styleOne" && (
         <>
           <PanelBody
+            // A click in the preview opens the panel again, on the clicked photo.
+            key={photoClicks}
+            ref={photosPanel}
             className="bigb-bPlPanelBody"
             title={`${__("Gallery Images", "3d-image-gallery")} (${(imagesData?.images || []).length})`}
             initialOpen={true}>
@@ -424,6 +439,8 @@ const General = ({
               }}
               device={device}
               arrKey="images"
+              activeIndex={activePhoto}
+              setActiveIndex={setActivePhoto}
               newItem={getNewItemByStyle(styleSl)}
               ItemSettings={GalleryPanel}
               itemLabel={__("Image", "3d-image-gallery")}

@@ -24,6 +24,9 @@ const Settings = ({
   setAttributes,
   activeIndex,
   setActiveIndex,
+  activePhoto,
+  setActivePhoto,
+  photoClicks,
   device,
 }) => {
   const { gallery = [], styleSl } = attributes;
@@ -35,6 +38,9 @@ const Settings = ({
     device,
     activeIndex,
     setActiveIndex,
+    activePhoto,
+    setActivePhoto,
+    photoClicks,
   };
 
   // Add new gallery item

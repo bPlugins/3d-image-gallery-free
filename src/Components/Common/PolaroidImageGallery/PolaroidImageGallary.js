@@ -12,7 +12,13 @@ import translateDefault from "../../../utils/translateDefault";
 import { responsiveProps, cssLengthToPx } from "../../../utils/imageModel";
 import { resolveAlt } from "../../../utils/imageModel";
 
-const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false }) => {
+const PolaroidImageGallary = ({
+  attributes,
+  activeAlbum = "*",
+  isEditor = false,
+  editActiveIndex = null,
+  onSelectPhoto,
+}) => {
   // Card width is fixed by the card style, so size hints come from it; if it
   // cannot be read (%, calc...) fall back to 100vw, which can never blur.
   const cardW = attributes?.styles?.card?.width || {};
@@ -62,10 +68,12 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false 
 
   const openModal = (index) => {
     const item = displayedImages[index];
-    // In the editor a click selects the block, it does not follow the link.
-    if (item?.link && (isEditor || safeNavigate(item.link))) {
+    // In the editor a click opens the settings of the photo.
+    if (isEditor) {
+      onSelectPhoto?.(rawImages.indexOf(item));
       return;
     }
+    if (item?.link && safeNavigate(item.link)) return;
     if (!enableLightbox) return;
     setCurrentImageIndex(index);
     setIsModalOpen(true);
@@ -102,11 +110,12 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false 
             const rotation = getRotation(index);
             // Without a link or a lightbox the frame is a plain photo, not a button.
             const isLink = isSafeHttpUrl(image?.link);
-            const isActive = isLink || enableLightbox;
+            const isActive = isEditor || isLink || enableLightbox;
+            const originalIndex = rawImages.indexOf(image);
             return (
               <div
-                key={rawImages.indexOf(image)}
-                className={`bigb-polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 ${isActive ? "bigb-cursor-pointer" : ""} ${legacy("polaroid-container")}`}
+                key={originalIndex}
+                className={`bigb-polaroid-container bigb-bg-white bigb-border-8 bigb-border-white bigb-transition-all bigb-duration-300 ${isActive ? "bigb-cursor-pointer" : ""} ${originalIndex === editActiveIndex ? "bigb-now-editing" : ""} ${legacy("polaroid-container")}`}
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: "transform 0.3s ease",

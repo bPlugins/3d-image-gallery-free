@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T05:03:23+00:00\n"
+"POT-Creation-Date: 2026-12-30T05:33:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -610,6 +610,10 @@ msgid "Fix: Adding, duplicating or removing an item keeps you on that item in th
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Fix: Clicking a Polaroid photo in the editor opens the settings of that photo in the sidebar."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Fix: Clicking an item with a custom link in the editor selects it and no longer leaves the editor."
 msgstr ""
 
@@ -887,6 +891,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The block sidebar has even spacing, clear groups, and Previous and Next buttons to move between gallery items."
 msgstr ""
 
 #: build/admin/dashboard.js

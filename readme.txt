@@ -281,6 +281,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: Photos added in bulk to the Polaroid style get their real upload date and no sample text.
 * Fix: The date field of a Polaroid photo reads every date format correctly and follows the photo when you sort.
 * Fix: Adding, duplicating or removing an item keeps you on that item in the sidebar.
+* Fix: Clicking a Polaroid photo in the editor opens the settings of that photo in the sidebar.
 * Fix: Clicking an item with a custom link in the editor selects it and no longer leaves the editor.
 * Fix: Closing the lightbox and quickly opening another photo no longer closes the new one.
 * Fix: Deleting an album also removes it from Polaroid photos.
