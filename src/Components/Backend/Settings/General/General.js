@@ -605,7 +605,7 @@ const General = ({
                     {img && (
                       <>
                         <TextControl
-                          label={__("Alt text", "3d-image-gallery")}
+                          label={__("Alt Text", "3d-image-gallery")}
                           value={decodeText(activeItem?.imageMeta?.[i]?.alt) || ""}
                           disabled={Boolean(activeItem?.imageMeta?.[i]?.decorative)}
                           onChange={(val) =>
@@ -677,7 +677,7 @@ const General = ({
                   />
 
                   <TextControl
-                    label={__("Custom link", "3d-image-gallery")}
+                    label={__("Custom Link", "3d-image-gallery")}
                     value={decodeText(activeItem?.link) || ""}
                     onChange={(val) => updateGallery("link", val)}
                     help={__(
