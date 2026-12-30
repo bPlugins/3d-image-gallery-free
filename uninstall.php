@@ -14,12 +14,15 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 // Pro uses the same posts and options, and so does a second copy of this plugin.
-// Keep everything while another plugin with this text domain is installed, whatever its folder is called.
+// Keep everything while one of them is installed, whatever its folder is called.
+// Pro has the text domain "image-gallery", which plugins of others can use too, so its author counts as well.
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 foreach ( get_plugins() as $bigb_file => $bigb_data ) {
-	if ( WP_UNINSTALL_PLUGIN !== $bigb_file && in_array( $bigb_data['TextDomain'] ?? '', array( '3d-image-gallery', 'image-gallery' ), true ) ) {
+	$bigb_domain = $bigb_data['TextDomain'] ?? '';
+	$bigb_is_ours = '3d-image-gallery' === $bigb_domain || ( 'image-gallery' === $bigb_domain && false !== stripos( $bigb_data['Author'] ?? '', 'bplugins' ) );
+	if ( WP_UNINSTALL_PLUGIN !== $bigb_file && $bigb_is_ours ) {
 		return;
 	}
 }

@@ -591,6 +591,7 @@ const General = ({
                         placement="top"
                         position="top">
                         <Button
+                          aria-label={__("Remove this Image", "3d-image-gallery")}
                           onClick={(e) => {
                             e.preventDefault();
                             updateGallery("images", [

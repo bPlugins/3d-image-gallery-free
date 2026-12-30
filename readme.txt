@@ -353,6 +353,11 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Tweak: The dashboard uses bigb- class names, so styles of other plugins no longer change it.
 * Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5.
 * Tweak: The block sidebar has even spacing, clear groups, and Previous and Next buttons to move between gallery items.
+* Fix: In a gallery with more than 15 photos the Previous button of the lightbox stays on the screen of a phone.
+* Fix: On right-to-left sites the lightbox counter shows the numbers in the right order.
+* Fix: The free plugin no longer turns itself off when the Pro folder was deleted by hand.
+* Fix: With data removal on, uninstall also cleans up while a plugin of another author has the text domain image-gallery.
+* Tweak: Every box and button of the block sidebar has a name for screen readers, and the dashboard texts are easier to read.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

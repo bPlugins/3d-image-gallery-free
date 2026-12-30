@@ -28,7 +28,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 class bigbFreePostType {
 
 /**
- * The post type, and the id half of the shortcode.
+ * The post type, and the id half of the shortcode. It has no prefix because galleries of
+ * existing sites are saved under this name, so it must stay as it is.
  */
 const POST_TYPE = 'image-gallery';
 

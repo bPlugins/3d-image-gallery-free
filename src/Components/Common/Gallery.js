@@ -93,6 +93,24 @@ const GalleryLoader = () => (
   </span>
 );
 
+// More dots than this push the Previous button off a phone screen. The counter shows the place then.
+const MAX_DOTS = 15;
+
+const LightboxDots = ({ count, current, label, onSelect }) =>
+  count <= MAX_DOTS &&
+  [...Array(count)].map((_, i) => (
+    <button
+      key={i}
+      className={`bigb-control bigb-control-dot ${legacy("control controlDot")} ${
+        i === current
+          ? `bigb-control-dot-active ${legacy("controlDotActive")}`
+          : ""
+      }`}
+      aria-label={sprintf(label, i + 1)}
+      aria-current={i === current ? "true" : undefined}
+      onClick={() => onSelect(i)}></button>
+  ));
+
 const GalleryHeader = ({
   title,
 
@@ -111,6 +129,7 @@ const GalleryHeader = ({
     </div>
     {counter && (
       <span
+        dir="ltr"
         className={`bigb-lightbox-counter ${legacy("galleryLightboxCounter")}`}
         style={{
           margin: "0 12px 0 auto",
@@ -823,26 +842,13 @@ const Gallery = ({
                             }>
                             &#8592;
                           </button>
-                          {popupItem.images.map((_, i) => (
-                            <button
-                              key={i}
-                              className={`bigb-control bigb-control-dot ${legacy("control controlDot")} ${
-                                i === popupImgIndex
-                                  ? `bigb-control-dot-active ${legacy("controlDotActive")}`
-                                  : ""
-                              }`}
-                              aria-label={sprintf(
-                                /* translators: %d: image number */
-                                __("Go to image %d", "3d-image-gallery"),
-                                i + 1,
-                              )}
-                              aria-current={
-                                i === popupImgIndex ? "true" : undefined
-                              }
-                              onClick={() =>
-                                selectImgIndex(i)
-                              }></button>
-                          ))}
+                          <LightboxDots
+                            count={popupItem.images.length}
+                            current={popupImgIndex}
+                            /* translators: %d: image number */
+                            label={__("Go to image %d", "3d-image-gallery")}
+                            onSelect={selectImgIndex}
+                          />
                           <button
                             className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__("Next image", "3d-image-gallery")}
@@ -865,30 +871,16 @@ const Gallery = ({
                             onClick={() => navigateItem(-1)}>
                             &#8592;
                           </button>
-                          {lightboxItems.map((item, i) => (
-                            <button
-                              key={i}
-                              className={`bigb-control bigb-control-dot ${legacy("control controlDot")} ${
-                                i === currentDisplayIndex
-                                  ? `bigb-control-dot-active ${legacy("controlDotActive")}`
-                                  : ""
-                              }`}
-                              aria-label={sprintf(
-                                /* translators: %d: item number */
-                                __("Go to item %d", "3d-image-gallery"),
-                                i + 1,
-                              )}
-                              aria-current={
-                                i === currentDisplayIndex ? "true" : undefined
-                              }
-                              onClick={() => {
-                                const target = lightboxItems[i];
-                                if (target) {
-                                  setActiveIndex(target.originalIndex);
-                                  setPopupImgIndex(0);
-                                }
-                              }}></button>
-                          ))}
+                          <LightboxDots
+                            count={lightboxItems.length}
+                            current={currentDisplayIndex}
+                            /* translators: %d: item number */
+                            label={__("Go to item %d", "3d-image-gallery")}
+                            onSelect={(i) => {
+                              setActiveIndex(lightboxItems[i].originalIndex);
+                              setPopupImgIndex(0);
+                            }}
+                          />
                           <button
                             className={`bigb-control bigb-control-arrow ${legacy("control controlArrow")}`}
                             aria-label={__(

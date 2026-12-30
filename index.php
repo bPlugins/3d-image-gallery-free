@@ -20,6 +20,10 @@ if (! defined('ABSPATH')) {
 
 // Do nothing while the Pro plugin or the main copy of this one is active, and switch this one off.
 $bigb_pro_files    = array_diff( array( '3d-image-gallery-pro/index.php', '3d-image-gallery/index.php' ), array( plugin_basename( __FILE__ ) ) );
+// The name of a plugin whose folder was deleted by hand can still be in the list of active plugins.
+$bigb_pro_files    = array_filter( $bigb_pro_files, static function ( $file ) {
+	return file_exists( WP_PLUGIN_DIR . '/' . $file );
+} );
 $bigb_network      = is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) : array();
 $bigb_pro_network  = (bool) array_intersect( $bigb_pro_files, $bigb_network );
 // BIGB_HAS_PRO: Pro has already loaded, whatever its folder is called.

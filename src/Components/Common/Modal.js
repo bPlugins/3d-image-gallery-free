@@ -135,6 +135,7 @@ export const Modal = ({
         className="bigb-relative bigb-max-w-5xl bigb-w-full bigb-max-h-screen bigb-overflow-hidden bigb-p-4 bigb-flex bigb-flex-col bigb-modal">
         {showCounter && totalImages > 0 && (
           <div
+            dir="ltr"
             className={`bigb-polaroid-modal-counter ${legacy("polaroid-modal-counter")}`}
             style={{
               position: "absolute",

@@ -37,8 +37,23 @@ const REPLACEMENTS = {
 	"moneyBackIcon, refreshIcon, chatIcon, lockIcon }": "moneyBackIcon, refreshIcon, chatIcon }",
 	"icon: lockIcon": "icon: checkCircleIcon",
 	// These texts can come from a translation file, so they are shown without innerHTML.
-	"<p dangerouslySetInnerHTML={{ __html: step.body }} />": "<SafeHTML as='p' tags={['strong', 'code', 'pre', 'br']} html={step.body} />",
+	"<p dangerouslySetInnerHTML={{ __html: step.body }} />": "<SafeHTML as='div' className='stepText' tags={['strong', 'code', 'pre', 'br']} html={step.body} />",
 	"<li key={token} dangerouslySetInnerHTML={{ __html: processItem(item) }} />": "<SafeHTML key={token} as='li' tags={['strong', 'code']} html={processItem(item)} />",
+	// Names for screen readers, these boxes and buttons have no text.
+	"<TextControl value={value || ''} onChange={val => onChange(val)}": "<TextControl aria-label={label || placeholder} value={value || ''} onChange={val => onChange(val)}",
+	"<Button className='button button-primary' onClick={open}>": "<Button className='button button-primary' aria-label={__('Upload')} onClick={open}>",
+	"<Button icon='edit' onClick=": "<Button icon='edit' aria-label={__('Edit')} onClick=",
+	"<Button icon='admin-customizer'": "<Button icon='admin-customizer' aria-label={label || __('Typography')}",
+	"className='bPlColorButton' onClick={onToggle}": "className='bPlColorButton' aria-label={label || __('Color')} onClick={onToggle}",
+	"themeColors.map(({ color }) =>": "themeColors.map(({ color, name }) =>",
+	"className='bPlColorButton' aria-expanded={isOpen} style={{ backgroundColor: color ||": "className='bPlColorButton' aria-label={name || color} aria-expanded={isOpen} style={{ backgroundColor: color ||",
+	"onChange={(v) => handleChange(v, val)}": "aria-label={val} onChange={(v) => handleChange(v, val)}",
+	"onClick={() => setLink(!link)}": "aria-label={__('Link sides')} aria-pressed={link} onClick={() => setLink(!link)}",
+	"className='bplBoxControlLinkButton' onClick": "className='bplBoxControlLinkButton' aria-label={__('Reset')} onClick",
+	"<Button onClick={onToggle} aria-expanded={isOpen} icon='edit' />": "<Button onClick={onToggle} aria-label={__('Edit')} aria-expanded={isOpen} icon='edit' />",
+	"className={`fcCell ${has ? 'isCheck' : 'isCross'}`} aria-label": "role='img' className={`fcCell ${has ? 'isCheck' : 'isCross'}`} aria-label",
+	// The keyboard can scroll the list.
+	"<div className='allChangelogs'>": "<div className='allChangelogs' tabIndex={0} role='region' aria-label={__('Changelog')}>",
 	// The device names can be translated; the editor still gets the English one it expects.
 	"label: 'Desktop'": "label: __('Desktop')",
 	"label: 'Tablet'": "label: __('Tablet')",
@@ -103,7 +118,7 @@ module.exports = function wordingLoader(source) {
 	if (out.includes("tags={['strong'")) {
 		out = addImport(out, "import SafeHTML from '../../../Components/SafeHTML/SafeHTML';");
 	}
-	if (out.includes("label: __('Desktop')")) {
+	if (/label: __\('Desktop'\)|__\('Link sides'\)/.test(out)) {
 		out = addImport(out, "import { __ } from '@wordpress/i18n';");
 	}
 	// Nothing here cleans an SVG from an address, so the function with the request is left out.

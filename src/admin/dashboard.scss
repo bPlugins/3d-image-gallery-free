@@ -1,6 +1,6 @@
 :root {
-	--bigb-dashboard-primary-color: #0B81EE;
-	--bigb-dashboard-primary-color-rgb: 11, 129, 238;
+	--bigb-dashboard-primary-color: #0A67C2;
+	--bigb-dashboard-primary-color-rgb: 10, 103, 194;
 	--bigb-dashboard-secondary-color: #8C74FD;
 	--bigb-dashboard-secondary-color-rgb: 140, 116, 253;
 	--bigb-dashboard-title-color: #070127;
@@ -43,11 +43,38 @@
 
 // Google Fonts card: an "on" switch here is a normal choice, so blue, not the Danger Zone red.
 .bigb-bPlDashboardSettings .bigb-fontsCard .bigb-settingsToggle input:checked + .bigb-toggleSlider {
-	background: var(--bigb-dashboard-primary-color, #0b81ee);
+	background: var(--bigb-dashboard-primary-color, #0a67c2);
 }
 
 // A longer text must not push the button out of the card.
 .bigb-bPlDashboard .bigb-bPlDashboardWelcome .bigb-contentRow .bigb-bPlDashboardWelcomeInfo .bigb-infoCard {
 	height: auto;
 	min-height: 180px;
+}
+
+// The text of a Getting Started step. A div, because a step can hold a code block.
+.bigb-bPlDashboardGettingStarted .bigb-stepText {
+	color: var(--bigb-dashboard-content-color, #1b2e4b);
+	font-size: 14px;
+	line-height: 1.5;
+	margin: 0 0 10px;
+}
+
+// Links of a closed tab must not get the keyboard focus. Hidden after the slide has ended.
+.bigb-bPlDashboardGettingStarted .bigb-tabPanel {
+	transition: visibility 0s;
+
+	&[aria-hidden="true"] {
+		visibility: hidden;
+		transition-delay: 0.4s;
+	}
+}
+
+// Small labels that were hard to read on their background.
+.bigb-bPlDashboard .bigb-bPlDashboardPricing .bigb-pricingBadge {
+	color: var(--bigb-dashboard-title-color, #070127);
+}
+
+.bigb-bPlDashboard .bigb-bPlDashboardSettings .bigb-cleanupLabel {
+	opacity: 0.8;
 }

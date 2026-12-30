@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T05:45:57+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:56:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -64,9 +64,9 @@ msgid "Setting saved successfully."
 msgstr ""
 
 #: includes/block-category.php:15
-#: includes/PostType.php:61
-#: includes/PostType.php:63
+#: includes/PostType.php:62
 #: includes/PostType.php:64
+#: includes/PostType.php:65
 #: build/index.js
 msgid "Image Gallery"
 msgstr ""
@@ -268,71 +268,71 @@ msgstr ""
 msgid "Leave a review"
 msgstr ""
 
-#: includes/PostType.php:65
+#: includes/PostType.php:66
 msgid "Add New"
 msgstr ""
 
-#: includes/PostType.php:66
+#: includes/PostType.php:67
 msgid "Add New Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:67
+#: includes/PostType.php:68
 msgid "Edit Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:68
+#: includes/PostType.php:69
 msgid "New Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:69
 #: includes/PostType.php:70
+#: includes/PostType.php:71
 msgid "View Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:71
+#: includes/PostType.php:72
 msgid "Search Image Gallery"
 msgstr ""
 
-#: includes/PostType.php:72
+#: includes/PostType.php:73
 msgid "No Image Gallery found."
 msgstr ""
 
-#: includes/PostType.php:73
+#: includes/PostType.php:74
 msgid "No Image Gallery found in Trash."
 msgstr ""
 
-#: includes/PostType.php:74
+#: includes/PostType.php:75
 #: build/admin/dashboard.js
 msgid "All Galleries"
 msgstr ""
 
-#: includes/PostType.php:75
+#: includes/PostType.php:76
 msgid "Image Gallery Archives"
 msgstr ""
 
-#: includes/PostType.php:76
+#: includes/PostType.php:77
 msgid "Image Gallery Published"
 msgstr ""
 
-#: includes/PostType.php:77
+#: includes/PostType.php:78
 msgid "Image Gallery Updated"
 msgstr ""
 
-#: includes/PostType.php:205
+#: includes/PostType.php:206
 #: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
-#: includes/PostType.php:206
+#: includes/PostType.php:207
 msgid "Date"
 msgstr ""
 
-#: includes/PostType.php:229
+#: includes/PostType.php:230
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/PostType.php:230
+#: includes/PostType.php:231
 msgid "Gallery shortcode, press Enter to copy"
 msgstr ""
 
@@ -353,15 +353,15 @@ msgstr ""
 msgid "I already did / don't show again"
 msgstr ""
 
-#: index.php:62
+#: index.php:66
 msgid "Image Gallery Block was not activated because another version of it is already active."
 msgstr ""
 
-#: index.php:63
+#: index.php:67
 msgid "Image Gallery Block was turned off because another version of it is already active."
 msgstr ""
 
-#: index.php:73
+#: index.php:77
 msgid "Two copies of Image Gallery Block are active, so only one of them runs. Please deactivate the copy you do not need."
 msgstr ""
 
@@ -895,6 +895,26 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Tweak: The block sidebar has even spacing, clear groups, and Previous and Next buttons to move between gallery items."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: In a gallery with more than 15 photos the Previous button of the lightbox stays on the screen of a phone."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: On right-to-left sites the lightbox counter shows the numbers in the right order."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The free plugin no longer turns itself off when the Pro folder was deleted by hand."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: With data removal on, uninstall also cleans up while a plugin of another author has the text domain image-gallery."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: Every box and button of the block sidebar has a name for screen readers, and the dashboard texts are easier to read."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1993,6 +2013,10 @@ msgid "All"
 msgstr ""
 
 #: build/index.js
+msgid "Edit"
+msgstr ""
+
+#: build/index.js
 msgid "Horizontal Offset:"
 msgstr ""
 
@@ -2650,6 +2674,10 @@ msgid "Contain"
 msgstr ""
 
 #: build/index.js
+msgid "Color"
+msgstr ""
+
+#: build/index.js
 msgid "Gradient"
 msgstr ""
 
@@ -2744,6 +2772,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Background Color:"
+msgstr ""
+
+#: build/index.js
+msgid "Upload"
 msgstr ""
 
 #: build/index.js
@@ -3133,6 +3165,14 @@ msgstr ""
 msgid "Read the FAQ →"
 msgstr ""
 
+#: build/admin/dashboard.js
+msgid "Changelog"
+msgstr ""
+
+#: build/index.js
+msgid "Link sides"
+msgstr ""
+
 #: build/index.js
 msgid "Desktop"
 msgstr ""
@@ -3143,4 +3183,8 @@ msgstr ""
 
 #: build/index.js
 msgid "Mobile"
+msgstr ""
+
+#: build/index.js
+msgid "Typography"
 msgstr ""

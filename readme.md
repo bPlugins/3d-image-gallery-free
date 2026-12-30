@@ -13,7 +13,7 @@ Image Gallery Block helps you create responsive photo galleries with grid and Po
 - **Built-in Lightbox Popup**: Allow visitors to open images in a clean popup lightbox for a better viewing experience.
 - **Flexible Grid Controls**: Adjust gallery columns (1–6) and spacing to create responsive image gallery layouts.
 - **Custom Styling Controls**: Design gallery cards using gradients, shadows, and hover effects.
-- **Drag-and-Drop Sorting**: Put gallery images in the order you want.
+- **Drag-and-Drop Sorting**: Put the photos of a Polaroid gallery in the order you want.
 - **Optimized Performance**: Scripts only load on pages where the block is used.
 
 ## Pro Version

@@ -62,6 +62,7 @@ const CustomShadowControl = (props) => {
         renderToggle={({ isOpen, onToggle }) => (
           <Button
             icon="edit"
+            aria-label={__("Edit", "3d-image-gallery")}
             onClick={onToggle}
             aria-expanded={isOpen}
           />
