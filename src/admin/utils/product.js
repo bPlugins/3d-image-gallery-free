@@ -29,6 +29,9 @@ export default () => ({
         },
         {
           "title": __("Card Shadow Styling", "3d-image-gallery")
+        },
+        {
+          "title": __("Drag and Drop Sorting (Polaroid)", "3d-image-gallery")
         }
       ]
     },
@@ -75,13 +78,13 @@ export default () => ({
           "title": __("Card Shadow Styling", "3d-image-gallery")
         },
         {
+          "title": __("Drag and Drop Sorting (Polaroid)", "3d-image-gallery")
+        },
+        {
           "title": __("6 Pro Gallery Layout Styles", "3d-image-gallery")
         },
         {
-          "title": __("Drag and Drop Sorting for Pro Layouts", "3d-image-gallery")
-        },
-        {
-          "title": __("Overlay & Padding Control (Premium Styles)", "3d-image-gallery")
+          "title": __("Settings of the Six Pro Layouts", "3d-image-gallery")
         },
         {
           "title": __("Image Radius & Overlay (Premium Styles)", "3d-image-gallery")

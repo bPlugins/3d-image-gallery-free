@@ -3,6 +3,7 @@ import { safeStyleHtml } from "../../utils/sanitizeStyleTag";
 import { cssSafeAttributes } from "../../utils/cssSafeAttributes";
 import { cssSafeId } from "../../utils/cssSafeId";
 import columnCount from "../../utils/columnCount";
+import tileHeight from "../../utils/tileHeight";
 import {
   getBackgroundCSS,
   getShadowCSS,
@@ -160,7 +161,7 @@ ${gallerySl} .bigb-gallery-items {
             }
 
             ${gallerySl} :where(.bigb-gallery-items) .bigb-gallery-item {
-              ${aspectRatio && aspectRatio !== "original" ? `aspect-ratio: ${aspectRatio}; height: auto !important;` : `height: ${itemHeight};`}
+              ${aspectRatio && aspectRatio !== "original" ? `aspect-ratio: ${aspectRatio}; height: auto !important;` : `height: ${tileHeight(itemHeight)};`}
             }
 
             ${gallerySl} .bigb-gallery-item {

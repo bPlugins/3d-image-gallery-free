@@ -6,6 +6,7 @@ import Watermark from "../Watermark";
 import cssSafeAttributes from "../../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../../utils/safeNav";
 import focusFirstNew from "../../../utils/focusFirstNew";
+import photosPerLoad from "../../../utils/photosPerLoad";
 import localDate from "../../../utils/localDate";
 import translateDefault from "../../../utils/translateDefault";
 import { responsiveProps, cssLengthToPx } from "../../../utils/imageModel";
@@ -32,11 +33,12 @@ const PolaroidImageGallary = ({ attributes, activeAlbum = "*", isEditor = false 
     showLightboxDownload = true,
     showLightboxShare = true,
     enableLoadMore = false,
-    imagesPerLoad = 10,
+    imagesPerLoad: savedPerLoad,
     loadMoreBtnText = "Load More",
     loadMoreBtnColors: savedLoadMoreBtnColors,
     loadMoreBtnTypo,
   } = attributes;
+  const imagesPerLoad = photosPerLoad(savedPerLoad);
   const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
   const rawImages = Array.isArray(imagesData?.images) ? imagesData.images : [];
   // An item without a photo shows only in the editor.

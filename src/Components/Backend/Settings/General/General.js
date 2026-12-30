@@ -20,6 +20,7 @@ import {
 import { produce } from "immer";
 import { format } from "date-fns";
 import parseGalleryDate from "../../../../utils/parseGalleryDate";
+import dateFormatOf from "../../../../utils/dateFormatOf";
 
 // Settings Components
 import DeviceSwitch from "../DeviceSwitch";
@@ -177,7 +178,7 @@ const General = ({
     const template = getNewItemByStyle(styleSl) || {};
     const existingImages = imagesData?.images || [];
 
-    const dateFormat = imagesData?.globalDateFormat || "MM-dd-yyyy";
+    const dateFormat = dateFormatOf(imagesData?.globalDateFormat);
 
     // Only what the Media Library knows about the photo, no sample text.
     const newImages = items.map((item) => {
@@ -454,7 +455,7 @@ const General = ({
               <>
                 <SelectControl
                   label={__("Global Date Format", "3d-image-gallery")}
-                  value={(imagesData?.globalDateFormat || "MM-dd-yyyy").trim()}
+                  value={dateFormatOf(imagesData?.globalDateFormat)}
                   options={[
                     { value: "MM-dd-yyyy", label: "MM-DD-YYYY" },
                     { value: "yyyy-MM-dd", label: "YYYY-MM-DD" },
@@ -502,7 +503,7 @@ const General = ({
                         try {
                           const formattedDate = format(
                             date,
-                            imagesData?.globalDateFormat || "MM-dd-yyyy",
+                            dateFormatOf(imagesData?.globalDateFormat),
                           );
                           const newImages = (imagesData?.images || []).map(
                             (img) => ({

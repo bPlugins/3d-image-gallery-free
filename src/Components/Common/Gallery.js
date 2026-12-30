@@ -17,6 +17,8 @@ import focusWhenVisible from "../../utils/focusWhenVisible";
 import trapFocus from "../../utils/trapFocus";
 import focusFirstNew from "../../utils/focusFirstNew";
 import columnCount from "../../utils/columnCount";
+import tileHeight from "../../utils/tileHeight";
+import photosPerLoad from "../../utils/photosPerLoad";
 import translateDefault from "../../utils/translateDefault";
 import { swipeStart, swipeDirection } from "../../utils/swipe";
 import {
@@ -278,13 +280,14 @@ const Gallery = ({
   showLightboxDownload = true,
   showLightboxShare = true,
   enableLoadMore = false,
-  imagesPerLoad = 10,
+  imagesPerLoad: savedPerLoad,
   loadMoreBtnText = "Load More",
   loadMoreBtnColors: savedLoadMoreBtnColors,
   loadMoreBtnTypo,
 }) => {
   const loadMoreBtnColors = cssSafeAttributes(savedLoadMoreBtnColors || {});
   const gallery = useMemo(() => savedGallery.map(dropEmptyImages), [savedGallery]);
+  const imagesPerLoad = photosPerLoad(savedPerLoad);
   const columnsDesktop = columnCount(columns?.desktop, 3);
   const columnsTablet = columnCount(columns?.tablet, 2);
   const columnsMobile = columnCount(columns?.mobile, 1);
@@ -470,21 +473,27 @@ const Gallery = ({
     setPopupImgIndex(((newIndex % total) + total) % total);
   }, []);
 
+  // An item without a photo has nothing to show in the lightbox.
+  const lightboxItems = useMemo(
+    () => displayedItems.filter((item) => item?.images?.length > 0),
+    [displayedItems],
+  );
+
   const navigateItem = useCallback(
     (direction) => {
-      if (!displayedItems.length) return;
-      const currentIdx = displayedItems.findIndex(
+      if (!lightboxItems.length) return;
+      const currentIdx = lightboxItems.findIndex(
         (item) => item.originalIndex === activeIndex,
       );
       if (currentIdx === -1) return;
       const nextIdx =
-        (currentIdx + direction + displayedItems.length) %
-        displayedItems.length;
-      const nextOriginalIndex = displayedItems[nextIdx].originalIndex;
+        (currentIdx + direction + lightboxItems.length) %
+        lightboxItems.length;
+      const nextOriginalIndex = lightboxItems[nextIdx].originalIndex;
       setActiveIndex(nextOriginalIndex);
       setPopupImgIndex(0);
     },
-    [displayedItems, activeIndex],
+    [lightboxItems, activeIndex],
   );
 
   const lastTriggerRef = useRef(null);
@@ -497,7 +506,8 @@ const Gallery = ({
       if (isPopup && item?.link && safeNavigate(item.link)) {
         return;
       }
-      if (!enableLightbox && isPopup) {
+      // Without a photo there is nothing to open.
+      if (isPopup && !(enableLightbox && item?.images?.length)) {
         // In editor (when isPopup is false but it acts as editor), or if lightbox disabled, we still might want to set active index for editing
         if (setEditActiveIndex) setEditActiveIndex(index);
         return;
@@ -602,13 +612,13 @@ const Gallery = ({
       } else if (e.key === "ArrowLeft") {
         if (activeItemImgLength.current > 1) {
           selectImgIndex(popupImgIndex - 1);
-        } else if (displayedItems.length > 1) {
+        } else if (lightboxItems.length > 1) {
           navigateItem(-1);
         }
       } else if (e.key === "ArrowRight") {
         if (activeItemImgLength.current > 1) {
           selectImgIndex(popupImgIndex + 1);
-        } else if (displayedItems.length > 1) {
+        } else if (lightboxItems.length > 1) {
           navigateItem(1);
         }
       }
@@ -622,7 +632,7 @@ const Gallery = ({
     popupImgIndex,
     onClickClose,
     selectImgIndex,
-    displayedItems.length,
+    lightboxItems.length,
     navigateItem,
   ]);
 
@@ -644,7 +654,7 @@ const Gallery = ({
           const originalIndex = item.originalIndex;
           // Without a link or a lightbox the tile is a plain photo, not a button.
           const isLink = isPopup && isSafeHttpUrl(item?.link);
-          const isActive = isPopup && (isLink || enableLightbox);
+          const isActive = isPopup && (isLink || (enableLightbox && item?.images?.length > 0));
           return (
             <div
               key={originalIndex}
@@ -679,7 +689,7 @@ const Gallery = ({
                 images={item?.images || []}
                 imageMeta={item?.imageMeta}
                 responsive={responsive}
-                sizes={(ratio) => coverSizes(columns, { itemHeight, aspectRatio }, ratio)}
+                sizes={(ratio) => coverSizes(columns, { itemHeight: tileHeight(itemHeight), aspectRatio }, ratio)}
                 wrapper={galleryItemRefs.current[originalIndex]}
                 container={galleryImgContainerRefs.current[originalIndex]}
                 altText={item?.title || __("Gallery image", "3d-image-gallery")}
@@ -762,7 +772,7 @@ const Gallery = ({
               />
               {popupItem?.images?.length > 0 && <GalleryLoader />}
               {(() => {
-                const currentDisplayIndex = displayedItems.findIndex(
+                const currentDisplayIndex = lightboxItems.findIndex(
                   (item) => item.originalIndex === activeIndex,
                 );
                 const isMultiImg = (popupItem?.images?.length || 0) > 1;
@@ -775,8 +785,8 @@ const Gallery = ({
                 const counterText = showLightboxCounter
                   ? isMultiImg
                     ? `${popupImgIndex + 1} / ${popupItem.images.length}`
-                    : displayedItems.length > 0 && currentDisplayIndex !== -1
-                    ? `${currentDisplayIndex + 1} / ${displayedItems.length}`
+                    : lightboxItems.length > 0 && currentDisplayIndex !== -1
+                    ? `${currentDisplayIndex + 1} / ${lightboxItems.length}`
                     : null
                   : null;
 
@@ -843,7 +853,7 @@ const Gallery = ({
                           </button>
                         </nav>
                       </footer>
-                    ) : displayedItems.length > 1 ? (
+                    ) : lightboxItems.length > 1 ? (
                       <footer className={`bigb-gallery-footer ${legacy("galleryFooter")}`}>
                         <nav className={`bigb-controls ${legacy("controls")}`}>
                           <button
@@ -855,7 +865,7 @@ const Gallery = ({
                             onClick={() => navigateItem(-1)}>
                             &#8592;
                           </button>
-                          {displayedItems.map((item, i) => (
+                          {lightboxItems.map((item, i) => (
                             <button
                               key={i}
                               className={`bigb-control bigb-control-dot ${legacy("control controlDot")} ${
@@ -872,7 +882,7 @@ const Gallery = ({
                                 i === currentDisplayIndex ? "true" : undefined
                               }
                               onClick={() => {
-                                const target = displayedItems[i];
+                                const target = lightboxItems[i];
                                 if (target) {
                                   setActiveIndex(target.originalIndex);
                                   setPopupImgIndex(0);

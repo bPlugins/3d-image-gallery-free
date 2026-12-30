@@ -77,6 +77,7 @@ public function registerPostType() {
 				'item_updated'       => __( 'Image Gallery Updated', '3d-image-gallery' ),
 			],
 			'show_in_rest'       => true,
+			'rest_controller_class' => 'bigbFreeGalleryRestController',
 			// Not public, so menus and the link search do not offer an address that does not exist.
 			'public'             => false,
 			'show_ui'            => true,

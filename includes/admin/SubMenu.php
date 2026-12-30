@@ -27,6 +27,7 @@ class bigbSubMenu {
 				data-info='<?php echo esc_attr( wp_json_encode( [
 					'version' => BIGB_PLUGIN_VERSION,
 					'adminUrl' => admin_url(),
+					'currentUser' => [ 'name' => wp_get_current_user()->display_name ],
 					'logo' => BIGB_DIR_URL . 'assets/icon.svg',
 					'nonce' => wp_create_nonce('bigb_activation_nonce'),
 					'uninstallNonce' => wp_create_nonce( 'bigb_uninstall_nonce' ),

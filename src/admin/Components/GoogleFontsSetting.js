@@ -29,28 +29,28 @@ const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction 
   };
 
   return (
-    <section className="settingsCard fontsCard">
-      <header className="settingsCardHead">
+    <section className="bigb-settingsCard bigb-fontsCard">
+      <header className="bigb-settingsCardHead">
         <div>
           <h2>{__("Google Fonts", "3d-image-gallery")}</h2>
           <p>{__("Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts.", "3d-image-gallery")}</p>
         </div>
       </header>
 
-      <footer className="settingsCardFoot">
-        <div className="toggleRow">
-          <label className="settingsToggle">
+      <footer className="bigb-settingsCardFoot">
+        <div className="bigb-toggleRow">
+          <label className="bigb-settingsToggle">
             <input type="checkbox" checked={enabled} onChange={onChange} disabled={busy} aria-label={__("Load Google Fonts", "3d-image-gallery")} />
-            <span className="toggleSlider" />
+            <span className="bigb-toggleSlider" />
           </label>
 
-          <div className="toggleLabel">
+          <div className="bigb-toggleLabel">
             <strong>{enabled ? __("Google Fonts are ON", "3d-image-gallery") : __("Google Fonts are OFF", "3d-image-gallery")}</strong>
             <span>{enabled ? __("Fonts load from Google", "3d-image-gallery") : __("System fonts are used", "3d-image-gallery")}</span>
           </div>
         </div>
 
-        {busy ? <span className="settingsSaving">{__("Saving...", "3d-image-gallery")}</span> : notice && <span className="settingsSaving" role="status">{notice}</span>}
+        {busy ? <span className="bigb-settingsSaving">{__("Saving...", "3d-image-gallery")}</span> : notice && <span className="bigb-settingsSaving" role="status">{notice}</span>}
       </footer>
     </section>
   );

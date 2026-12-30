@@ -21,7 +21,7 @@ const Layout = (props) => {
 					.map((item, index) => <Link
 						key={index}
 						to={item.href}
-						className={`navLink ${location.pathname === item.href ? 'active' : ''}`}
+						className={`bigb-navLink ${location.pathname === item.href ? 'bigb-active' : ''}`}
 					>
 						{item.name}
 					</Link>)}

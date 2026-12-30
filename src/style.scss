@@ -834,12 +834,6 @@ $primaryColor: #146ef5;
     transition: all 0.2s ease-in-out;
     line-height: 1.4;
 
-    &:hover,
-    &:focus {
-      background: #e2e8f0;
-      color: #1a202c;
-    }
-
     &.bigb-active {
       background: #146ef5;
       color: #ffffff;

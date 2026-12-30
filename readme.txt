@@ -198,7 +198,7 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`. The code of older releases is in these commits: 2.4.5 `67f85cf`, 2.4.4 tag `v2.4.4`, 2.4.3 `708f10e`, 2.4.1 tag `v2.4.1`, 2.4.0 `604201f`, 2.3.0 `6699b25` (2.4.0 and 2.3.0 differ only in the header of `index.php` and in `readme.txt`). The wordpress.org SVN tags 1.0.7, 2.0.0, 2.0.1, 2.0.2, 2.2.10, 2.2.11, 2.3.0, 2.4.0 and 2.4.5 were changed after they were first added; the commits named here match their final state
+1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`. The code of older releases is in these commits: 2.4.5 `67f85cf`, 2.4.4 tag `v2.4.4`, 2.4.3 `708f10e`, 2.4.1 tag `v2.4.1`, 2.4.0 `604201f`, 2.3.0 `6699b25` (2.4.0 and 2.3.0 differ only in the header of `index.php` and in `readme.txt`). The wordpress.org SVN tags 1.0.7, 2.0.0, 2.0.1, 2.0.2, 2.2.10, 2.2.11, 2.3.0, 2.4.0 and 2.4.5 were changed after they were first added; the commits named here match their final state. Version 2.4.2 and the versions before 2.3.0 have no exact commit in the repository; the tag `v2.2.11` differs from the released 2.2.11
 2. Clone bpl-tools next to it, check out its tag with `git checkout v3.2.1`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
@@ -343,6 +343,14 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: Galleries no longer show in the link search and in the menu editor, they have no page of their own.
 * Tweak: Photos saved without a Media Library id are looked up once and remembered, so a large Media Library no longer slows the page.
 * Tweak: Editor styles from the shared library use bigb- names, so they no longer clash with other plugins.
+* Fix: A second copy of the plugin in another folder no longer stops the site.
+* Security: The REST list of galleries (/wp-json/wp/v2/image-gallery) is only for logged-in users who can edit posts. Galleries on your pages show as before.
+* Fix: An empty or zero Item Height no longer hides the gallery.
+* Fix: An item without a photo no longer opens an empty lightbox.
+* Fix: Dates in the editor show in the language of your site, like on the page.
+* Fix: A wrong date format or Load More number in a gallery no longer breaks it.
+* Tweak: The dashboard uses bigb- class names, so styles of other plugins no longer change it.
+* Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

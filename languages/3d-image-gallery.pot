@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T08:11:54+00:00\n"
+"POT-Creation-Date: 2026-12-30T04:01:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -49,17 +49,17 @@ msgstr ""
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/admin/SubMenu.php:44
-#: includes/admin/SubMenu.php:73
+#: includes/admin/SubMenu.php:45
+#: includes/admin/SubMenu.php:74
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/admin/SubMenu.php:48
-#: includes/admin/SubMenu.php:77
+#: includes/admin/SubMenu.php:49
+#: includes/admin/SubMenu.php:78
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin/SubMenu.php:85
+#: includes/admin/SubMenu.php:86
 msgid "Setting saved successfully."
 msgstr ""
 
@@ -77,6 +77,10 @@ msgstr ""
 
 #: includes/BlockEditor.php:153
 msgid "Image Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
+msgstr ""
+
+#: includes/GalleryRestController.php:20
+msgid "You are not allowed to view galleries."
 msgstr ""
 
 #: includes/patterns.php:183
@@ -314,21 +318,21 @@ msgstr ""
 msgid "Image Gallery Updated"
 msgstr ""
 
-#: includes/PostType.php:204
+#: includes/PostType.php:205
 #: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
-#: includes/PostType.php:205
+#: includes/PostType.php:206
 msgid "Date"
 msgstr ""
 
-#: includes/PostType.php:228
+#: includes/PostType.php:229
 #: build/admin/post.js build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/PostType.php:229
+#: includes/PostType.php:230
 msgid "Gallery shortcode, press Enter to copy"
 msgstr ""
 
@@ -350,11 +354,15 @@ msgid "I already did / don't show again"
 msgstr ""
 
 #: index.php:62
-msgid "Image Gallery Block was not activated because its Pro version is active and already includes all of its features."
+msgid "Image Gallery Block was not activated because another version of it is already active."
 msgstr ""
 
 #: index.php:63
-msgid "Image Gallery Block was turned off because its Pro version is active and already includes all of its features."
+msgid "Image Gallery Block was turned off because another version of it is already active."
+msgstr ""
+
+#: index.php:73
+msgid "Two copies of Image Gallery Block are active, so only one of them runs. Please deactivate the copy you do not need."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -850,6 +858,38 @@ msgid "Tweak: Editor styles from the shared library use bigb- names, so they no 
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Fix: A second copy of the plugin in another folder no longer stops the site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Security: The REST list of galleries (/wp-json/wp/v2/image-gallery) is only for logged-in users who can edit posts. Galleries on your pages show as before."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: An empty or zero Item Height no longer hides the gallery."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: An item without a photo no longer opens an empty lightbox."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Dates in the editor show in the language of your site, like on the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A wrong date format or Load More number in a gallery no longer breaks it."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: The dashboard uses bigb- class names, so styles of other plugins no longer change it."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Tweak: Added an offers page to the plugin menu."
 msgstr ""
 
@@ -1246,6 +1286,10 @@ msgid "Card Shadow Styling"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Drag and Drop Sorting (Polaroid)"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Pro"
 msgstr ""
 
@@ -1254,11 +1298,7 @@ msgid "6 Pro Gallery Layout Styles"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Drag and Drop Sorting for Pro Layouts"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Overlay & Padding Control (Premium Styles)"
+msgid "Settings of the Six Pro Layouts"
 msgstr ""
 
 #: build/admin/dashboard.js

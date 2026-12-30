@@ -1,6 +1,7 @@
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const path = require("path");
+const prefixClass = require("./scripts/prefix-class");
 
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
@@ -46,7 +47,7 @@ const dropProOnlyStyles = {
 // button variants, billing cycle tabs). Their markup is never rendered here. The cycle tabs show
 // only if the first price in src/admin/utils/product.js gets more than a lifetime price.
 const UNUSED_BPL =
-  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|bPlGap\d+|bPlM[LR]\d+|bPlMT(?:0|3|30|35)|bPlMB(?:0|3|20|30|35)|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve|components-(?:datetime|radio-control|form-token-field|notice)\w*|css-\w+-(?:Wrapper|BeforeIconWrapper|ThumbWrapper)|bPlDashboard(?:Pricing|FeatureCompare)Loading|pricingLoadingSpinner|fcSpinner)(?![\w-])/;
+  /\.(bPlInspectorInfo|bPlAutoTab|rateUs|bPlCustomPopover\w*|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bPlMediaArea|mediaAreaContainer|mediaPlusBtn\w+|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|flex[1-6]|bPlBlockIcon|bPlDashboardDemosGallery|help(?:Item)?|helpTooltip|pricingLicense\w*|pricingFeatureCheck|pricingMultiPlanFeatures|pricingCycle(?:Wrap)?|pricingSave|fcCycle(?:Wrap)?|fcSave|videoBtn|bPlButton\.(?:variant-(?:secondary|danger)|size-(?:small|medium)|variant-primary\.(?:outline|white))|bPlDashboardButtons|bPlDashboardContainer|fcPlanPro|CalendarDay\w*|DayPickerNavigation\w*|bPlGap\d+|bPlM[LR]\d+|bPlMT(?:0|3|30|35)|bPlMB(?:0|3|20|30|35)|bPlNowEditing|bPlTabPanel\.(?:mini|small)|toolbar \.actions|fixing|improve|components-(?:datetime|radio-control|form-token-field|notice)\w*|css-\w+-(?:Wrapper|BeforeIconWrapper|ThumbWrapper)|bPlDashboard(?:Pricing|FeatureCompare)Loading|pricingLoadingSpinner|fcSpinner)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   AtRule: {
@@ -86,9 +87,8 @@ const prefixSharedNames = {
   OnceExit(root) {
     const keyframes = new Set();
     root.walkRules((rule) => {
-      rule.selector = rule.selector
-        .replace(/\.(bPl|bpl)(?=[A-Z])/g, ".bigb-$1")
-        .replace(/\.(activeTab|itemAction|removeItem|duplicateItem|addItem)(?![\w-])/g, ".bigb-$1");
+      if (rule.parent.type === "atrule" && /keyframes$/.test(rule.parent.name)) return;
+      rule.selector = rule.selector.replace(/\.([A-Za-z][\w-]*)/g, (all, name) => `.${prefixClass(name)}`);
     });
     root.walkAtRules("keyframes", (atRule) => {
       keyframes.add(atRule.params);

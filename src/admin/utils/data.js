@@ -14,9 +14,11 @@ export const dashboardInfo = (info) => {
     deleteDataOnUninstall,
     googleFonts,
     googleFontsNonce,
+    currentUser,
   } = info;
 
   return {
+    currentUser,
     name: "Image Gallery Block",
     displayName: "Image Gallery Block - Create and display photo gallery/photo album",
     description:
@@ -154,6 +156,14 @@ export const dashboardInfo = (info) => {
           __("Fix: Galleries no longer show in the link search and in the menu editor, they have no page of their own.", "3d-image-gallery"),
           __("Tweak: Photos saved without a Media Library id are looked up once and remembered, so a large Media Library no longer slows the page.", "3d-image-gallery"),
           __("Tweak: Editor styles from the shared library use bigb- names, so they no longer clash with other plugins.", "3d-image-gallery"),
+          __("Fix: A second copy of the plugin in another folder no longer stops the site.", "3d-image-gallery"),
+          __("Security: The REST list of galleries (/wp-json/wp/v2/image-gallery) is only for logged-in users who can edit posts. Galleries on your pages show as before.", "3d-image-gallery"),
+          __("Fix: An empty or zero Item Height no longer hides the gallery.", "3d-image-gallery"),
+          __("Fix: An item without a photo no longer opens an empty lightbox.", "3d-image-gallery"),
+          __("Fix: Dates in the editor show in the language of your site, like on the page.", "3d-image-gallery"),
+          __("Fix: A wrong date format or Load More number in a gallery no longer breaks it.", "3d-image-gallery"),
+          __("Tweak: The dashboard uses bigb- class names, so styles of other plugins no longer change it.", "3d-image-gallery"),
+          __("Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5.", "3d-image-gallery"),
         ],
       },
       {
@@ -240,7 +250,7 @@ export const dashboardInfo = (info) => {
         type: "fix",
       },
       {
-        version: "2.2.8 - 05 Feb 26",
+        version: "2.2.8 - 05 Mar 26",
         list: [__("Fix: Product landing page link not working", "3d-image-gallery")],
         type: "fix",
       },
@@ -261,7 +271,7 @@ export const dashboardInfo = (info) => {
       },
 
       {
-        version: "2.0.2 - 18 Nov 25",
+        version: "2.0.3 - 18 Nov 25",
         list: [__("Added Inline Script", "3d-image-gallery")],
         type: "new",
       },

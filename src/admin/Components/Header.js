@@ -13,7 +13,7 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
     const cls = child.props.className || "";
     if (!cls.includes("bigb-bPlDashboardNav")) return child;
     return cloneElement(child, {
-      className: `${cls}${isNavOpen ? " open" : ""}`,
+      className: `${cls}${isNavOpen ? " bigb-open" : ""}`,
       onClick: (e) => {
         child.props.onClick?.(e);
         setIsNavOpen(false);
@@ -23,14 +23,14 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
 
   return (
     <div className="bigb-bPlDashboardHeader">
-      <div className="pluginInfo">
+      <div className="bigb-pluginInfo">
         {logo && <img src={logo} alt={name || ""} />}
         {name && <h1>{name}</h1>}
-        {version && <div className="pluginVersion">v{version}</div>}
+        {version && <div className="bigb-pluginVersion">v{version}</div>}
       </div>
 
       <button
-        className={`bigb-bplHamburger${isNavOpen ? " open" : ""}`}
+        className={`bigb-bplHamburger${isNavOpen ? " bigb-open" : ""}`}
         onClick={() => setIsNavOpen((v) => !v)}
         aria-label={__("Toggle navigation", "3d-image-gallery")}
         aria-expanded={isNavOpen}>
@@ -41,9 +41,9 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
 
       {navChildren}
 
-      <div className="navButtons">
+      <div className="bigb-navButtons">
         {displayOurPlugins && (
-          <a className="linkButton" href="#our-plugins">
+          <a className="bigb-linkButton" href="#our-plugins">
             {__("Our Plugins", "3d-image-gallery")}
           </a>
         )}

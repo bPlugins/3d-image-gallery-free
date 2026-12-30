@@ -5,7 +5,7 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
  * same day shows in that language. Every other text stays as it was typed.
  */
 const localDate = (text) => {
-  const lang = document.documentElement.lang || "en";
+  const lang = window.bigbSiteLanguage || document.documentElement.lang || "en";
   const [, month, day, year] = /^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/.exec(text) || [];
   if (!MONTHS.includes(month) || /^en\b/i.test(lang)) return text;
   try {

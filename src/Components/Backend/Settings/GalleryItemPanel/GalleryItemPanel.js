@@ -19,6 +19,7 @@ import { withBundledDemoImages } from "../../../../utils/bundledDemoImages";
 import decodeText from "../../../../utils/decodeText";
 import { format } from "date-fns";
 import parseGalleryDate, { galleryDateFormat } from "../../../../utils/parseGalleryDate";
+import dateFormatOf from "../../../../utils/dateFormatOf";
 
 // Native date input value helpers (yyyy-MM-dd).
 const isoDay = (d) => format(d, "yyyy-MM-dd");
@@ -45,7 +46,7 @@ const GalleryPanel = ({
   const dateFormat =
     galleryDateFormat(item?.date) ||
     pickedFormat ||
-    (attributes?.globalDateFormat || "MM-dd-yyyy").trim();
+    dateFormatOf(attributes?.globalDateFormat);
 
   const attributesRef = useRef(attributes);
   attributesRef.current = attributes;

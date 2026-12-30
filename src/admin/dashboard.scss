@@ -19,7 +19,7 @@
  * plugins want it; selector is three classes deep to outrank the shared
  * component's own two-class `.bigb-bPlDashboardDemos .card` without !important.
  */
-.bigb-bPlDashboard .bigb-bPlDashboardDemos .card {
+.bigb-bPlDashboard .bigb-bPlDashboardDemos .bigb-card {
 	background: #ffffff;
 	background:
 		linear-gradient(
@@ -31,8 +31,8 @@
 		#ffffff;
 	border-color: color-mix(in srgb, var(--bigb-accent) 24%, transparent);
 
-	.cardIcon,
-	.cardCat {
+	.bigb-cardIcon,
+	.bigb-cardCat {
 		background: color-mix(in srgb, var(--bigb-accent) 20%, #ffffff);
 	}
 
@@ -42,6 +42,12 @@
 }
 
 // Google Fonts card: an "on" switch here is a normal choice, so blue, not the Danger Zone red.
-.bigb-bPlDashboardSettings .fontsCard .settingsToggle input:checked + .toggleSlider {
+.bigb-bPlDashboardSettings .bigb-fontsCard .bigb-settingsToggle input:checked + .bigb-toggleSlider {
 	background: var(--bigb-dashboard-primary-color, #0b81ee);
+}
+
+// A longer text must not push the button out of the card.
+.bigb-bPlDashboard .bigb-bPlDashboardWelcome .bigb-contentRow .bigb-bPlDashboardWelcomeInfo .bigb-infoCard {
+	height: auto;
+	min-height: 180px;
 }

@@ -1,3 +1,7 @@
+const { parse } = require('@babel/parser');
+const { default: traverse } = require('@babel/traverse');
+const prefixClass = require('./prefix-class');
+
 /**
  * Build-time wording for the shared bpl-tools sources.
  *
@@ -40,18 +44,54 @@ const REPLACEMENTS = {
 	"label: 'Tablet'": "label: __('Tablet')",
 	"label: 'Mobile'": "label: __('Mobile')",
 	"setDevice(targetDevice.label)": "setDevice({ desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' }[targetDevice.name])",
+	// The change type is a class name too.
+	'changelog ${type}': 'changelog bigb-${type}',
+	'changelogBadge ${cls}': 'bigb-changelogBadge bigb-${cls}',
 	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
 };
 
 // Class names of bpl-tools get this plugin's prefix, so the styles here never reach another
 // plugin that uses the same library. webpack.config.js renames them in the CSS.
-const prefixClasses = (source) =>
-	source
+const prefixClasses = (source) => {
+	const out = source
 		.replace(/(?<![\w-])(bPl|bpl)(?=[A-Z])/g, 'bigb-$1')
-		.replace(/(className=(['"]))([^'"]*)\2/g, (all, start, quote, names) =>
-			start + names.replace(/(?<![\w-])(itemAction|removeItem|duplicateItem|addItem)(?![\w-])/g, 'bigb-$1') + quote)
+		.replace(/\.(?=itemPanelBody|bpl-button-group-|bpl-buttonGroupHover-)/g, '.bigb-')
 		.replace("'--accent'", "'--bigb-accent'");
+
+	const edits = [];
+	// "open" marks a text that continues a name started before it, like the end of `a${b}-c`.
+	const addText = (start, end, open) => {
+		const text = out.slice(start, end);
+		edits.push([start, end, text.replace(/(^|\s)([A-Za-z][\w-]*)/g, (all, space, name, at) =>
+			open && at === 0 && !space ? all : space + prefixClass(name))]);
+	};
+	const visit = (node) => {
+		switch (node?.type) {
+			case 'StringLiteral':
+				return addText(node.start + 1, node.end - 1, false);
+			case 'JSXExpressionContainer':
+				return visit(node.expression);
+			case 'TemplateLiteral':
+				node.quasis.forEach((quasi, i) => addText(quasi.start, quasi.end, i > 0));
+				// "dashicons-${ ... }" is one name and has its prefix already.
+				return node.expressions.forEach((part, i) => /(^|\s)$/.test(node.quasis[i].value.raw) && visit(part));
+			case 'ConditionalExpression':
+				visit(node.consequent);
+				return visit(node.alternate);
+			case 'LogicalExpression':
+				if (node.operator !== '&&') visit(node.left);
+				return visit(node.right);
+		}
+	};
+	traverse(parse(out, { sourceType: 'module', plugins: ['jsx'] }), {
+		JSXAttribute: ({ node }) => /classname$/i.test(node.name.name) && visit(node.value),
+		VariableDeclarator: ({ node }) => node.id.name === 'cls' && node.init?.type === 'TemplateLiteral' && visit(node.init),
+	});
+	return edits
+		.sort((a, b) => b[0] - a[0])
+		.reduce((text, [start, end, names]) => text.slice(0, start) + names + text.slice(end), out);
+};
 
 const addImport = (source, line) => source.replace(/^import /m, line + '\nimport ');
 

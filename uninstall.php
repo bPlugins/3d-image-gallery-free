@@ -52,6 +52,9 @@ function bigb_free_uninstall_site() {
 		delete_option( $option );
 	}
 
+	// The closed sale notice of 2.4.5, one entry per user.
+	delete_metadata( 'user', 0, 'bpl_bfcm2026_3d_image_gallery_dismissed', '', true );
+
 	// Cached srcset values (old per-URL keys and the current per-attachment keys) and photo ids per post.
 	foreach ( array( 'igb_rs_', 'bigb_rs_', 'bigb_ids_' ) as $prefix ) {
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
