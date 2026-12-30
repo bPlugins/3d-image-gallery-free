@@ -19,18 +19,23 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
+// WP_UNINSTALL_PLUGIN names only the first plugin of a bulk delete, so this copy is known by its folder.
+// A copy deleted a moment ago can still be in the list, so its file is checked too.
 foreach ( get_plugins() as $bigb_file => $bigb_data ) {
+	if ( basename( __DIR__ ) === dirname( $bigb_file ) || ! file_exists( WP_PLUGIN_DIR . '/' . $bigb_file ) ) {
+		continue;
+	}
 	$bigb_domain = $bigb_data['TextDomain'] ?? '';
-	$bigb_is_ours = '3d-image-gallery' === $bigb_domain || ( 'image-gallery' === $bigb_domain && false !== stripos( $bigb_data['Author'] ?? '', 'bplugins' ) );
-	if ( WP_UNINSTALL_PLUGIN !== $bigb_file && $bigb_is_ours ) {
+	if ( '3d-image-gallery' === $bigb_domain || ( 'image-gallery' === $bigb_domain && false !== stripos( $bigb_data['Author'] ?? '', 'bplugins' ) ) ) {
 		return;
 	}
 }
 
 /**
  * Clean the current site, if its own "Delete data on uninstall" setting is on.
+ * Not a named function: two copies deleted in one request would declare it twice.
  */
-function bigb_free_uninstall_site() {
+$bigb_uninstall_site = static function () {
 	global $wpdb;
 
 	// The old igb_ name is read too, for a site that has not opened the admin since 2.4.6.
@@ -68,14 +73,14 @@ function bigb_free_uninstall_site() {
 			)
 		);
 	}
-}
+};
 
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $bigb_site_id ) {
 		switch_to_blog( $bigb_site_id );
-		bigb_free_uninstall_site();
+		$bigb_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	bigb_free_uninstall_site();
+	$bigb_uninstall_site();
 }

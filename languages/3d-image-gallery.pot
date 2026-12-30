@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T10:56:32+00:00\n"
+"POT-Creation-Date: 2026-12-30T11:02:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -910,7 +910,7 @@ msgid "Fix: The free plugin no longer turns itself off when the Pro folder was d
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Fix: With data removal on, uninstall also cleans up while a plugin of another author has the text domain image-gallery."
+msgid "Fix: With data removal on, uninstall also cleans up when several plugins are deleted at once, or while a plugin of another author has the text domain image-gallery."
 msgstr ""
 
 #: build/admin/dashboard.js

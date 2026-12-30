@@ -169,7 +169,7 @@ export const dashboardInfo = (info) => {
           __("Fix: In a gallery with more than 15 photos the Previous button of the lightbox stays on the screen of a phone.", "3d-image-gallery"),
           __("Fix: On right-to-left sites the lightbox counter shows the numbers in the right order.", "3d-image-gallery"),
           __("Fix: The free plugin no longer turns itself off when the Pro folder was deleted by hand.", "3d-image-gallery"),
-          __("Fix: With data removal on, uninstall also cleans up while a plugin of another author has the text domain image-gallery.", "3d-image-gallery"),
+          __("Fix: With data removal on, uninstall also cleans up when several plugins are deleted at once, or while a plugin of another author has the text domain image-gallery.", "3d-image-gallery"),
           __("Tweak: Every box and button of the block sidebar has a name for screen readers, and the dashboard texts are easier to read.", "3d-image-gallery"),
         ],
       },
