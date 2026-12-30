@@ -1,5 +1,4 @@
 import {
-  __experimentalInputControl as InputControl,
   TextareaControl,
   TextControl,
   ToggleControl,
@@ -50,7 +49,6 @@ const GalleryPanel = ({
 
   const attributesRef = useRef(attributes);
   attributesRef.current = attributes;
-
 
   const changeImageUrl = (url) => {
     const items = attributes[arrKey];
@@ -107,10 +105,8 @@ const GalleryPanel = ({
     if (itemDate) updateGalleryItems("date", format(itemDate, newFormat));
   };
 
-
-
   return (
-    <div>
+    <div className="bigb-stack">
       <InlineMediaUpload
         label={__("Image", "3d-image-gallery")}
         value={withBundledDemoImages(decodeText(items[index]?.url))}
@@ -118,21 +114,6 @@ const GalleryPanel = ({
         type="image"
         size="full"
       />
-
-      <div style={{ marginTop: "20px" }}></div>
-
-      {styleSl === "styleOne" && (
-        <>
-          <InputControl
-            type="text"
-            label={__("Title", "3d-image-gallery")}
-            value={decodeText(items[index]?.title)}
-            onChange={(title) => updateGalleryItems("title", title)}
-          />
-        </>
-      )}
-
-      <div style={{ marginTop: "20px" }}></div>
 
       <TextControl
         label={__("Alt Text", "3d-image-gallery")}
@@ -149,37 +130,31 @@ const GalleryPanel = ({
         checked={Boolean(items[index]?.decorative)}
         onChange={(val) => updateGalleryItems("decorative", val)}
       />
-      <div style={{ marginTop: "20px" }}></div>
 
       {styleSl === "styleOne" && (
         <>
+          <TextControl
+            label={__("Title", "3d-image-gallery")}
+            value={decodeText(items[index]?.title) || ""}
+            onChange={(title) => updateGalleryItems("title", title)}
+          />
           <TextareaControl
-            type="text"
             label={__("Subtitle", "3d-image-gallery")}
             value={decodeText(items[index]?.description)}
             onChange={(description) =>
               updateGalleryItems("description", description)
             }
-            cols={10}
             rows={2}
           />
-          <div style={{ marginTop: "20px" }}></div>
           <TextControl
             label={__("Custom Link", "3d-image-gallery")}
             value={decodeText(items[index]?.link) || ""}
             onChange={(link) => updateGalleryItems("link", link)}
             help={__("If provided, clicking this item will open the link.", "3d-image-gallery")}
           />
-        </>
-      )}
 
-      <div style={{ marginTop: "20px" }}></div>
-
-      {/* Dropdown to select date format */}
-      {styleSl === "styleOne" && (
-        <>
           {(attributes?.showDate ?? premiumProps?.rootAttributes?.imagesData?.showDate) && (
-            <div className="bigb-item-date-section">
+            <>
               <SelectControl
                 label={__("Date Format", "3d-image-gallery")}
                 id={`bigb-format-select-${index}`}
@@ -187,32 +162,28 @@ const GalleryPanel = ({
                 options={formatOptions}
                 onChange={handleFormatChange}
               />
-              
-              <div style={{ marginTop: "10px" }}>
-                <Label className="bigb-bPlMB5">{__("Item Date:", "3d-image-gallery")}</Label>
-                <div style={{ width: "100%", marginTop: "4px" }}>
-                  <input
-                    type="date"
-                    className="bigb-datepicker-input"
-                    value={itemDate ? isoDay(itemDate) : ""}
-                    onChange={(e) => {
-                      const date = parseDay(e.target.value);
-                      if (!date) return;
-                      updateGalleryItems("date", format(date, dateFormat));
-                    }}
-                  />
-                </div>
+              <div className="bigb-field">
+                <Label className="" htmlFor={`bigb-item-date-${index}`}>
+                  {__("Item Date", "3d-image-gallery")}
+                </Label>
+                <input
+                  id={`bigb-item-date-${index}`}
+                  type="date"
+                  className="bigb-datepicker-input"
+                  value={itemDate ? isoDay(itemDate) : ""}
+                  onChange={(e) => {
+                    const date = parseDay(e.target.value);
+                    if (!date) return;
+                    updateGalleryItems("date", format(date, dateFormat));
+                  }}
+                />
               </div>
-            </div>
+            </>
           )}
 
-          <div style={{ marginTop: "20px" }}></div>
-
           {premiumProps?.rootAttributes?.albums?.length > 0 && (
-            <div className="bigb-item-albums">
-              <Label className="bigb-bPlMB5">
-                {__("Assign to Albums:", "3d-image-gallery")}
-              </Label>
+            <div className="bigb-field">
+              <Label className="">{__("Assign to albums", "3d-image-gallery")}</Label>
               <div className="bigb-item-album-list">
                 {premiumProps.rootAttributes.albums.map((albumName) => {
                   const currentAlbs = Array.isArray(item?.albs) ? item.albs : [];
@@ -236,8 +207,6 @@ const GalleryPanel = ({
           )}
         </>
       )}
-
-      <div style={{ marginTop: "20px" }}></div>
     </div>
   );
 };

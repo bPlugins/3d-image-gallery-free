@@ -25,7 +25,6 @@ const Settings = ({
   activeIndex,
   setActiveIndex,
   device,
-  clientId,
 }) => {
   const { gallery = [], styleSl } = attributes;
   const undoStep = useUndoStep();

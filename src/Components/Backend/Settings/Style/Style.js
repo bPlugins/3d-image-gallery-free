@@ -1,7 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import {
   PanelBody,
-  PanelRow,
   __experimentalNumberControl as NumberControl,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
@@ -15,6 +14,7 @@ import {
   Typography,
 } from "../../../../../../bpl-tools/Components";
 
+import DeviceField from "../DeviceField";
 import DeviceSwitch from "../DeviceSwitch";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import CustomShadowControl from "../../../../utils/functions";
@@ -123,83 +123,76 @@ const Style = ({ setAttributes, attributes, device }) => {
             title={__("Cards & Grid Layout", "3d-image-gallery")}
             initialOpen={true}
           >
-            <PanelRow>
-              <Label>{__("Columns", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <NumberControl
-              style={{ width: "100%" }}
-              id="bigb-columns-select"
-              value={styles?.columns?.[device]}
-              onChange={(cols) => {
-                setAttributes({
-                  styles: updateData(styles, cols, "columns", device),
-                });
-              }}
-              min={1}
-              max={12}
-              step={1}
-            />
+            <DeviceField label={__("Columns", "3d-image-gallery")}>
+              <NumberControl
+                label={__("Columns", "3d-image-gallery")}
+                hideLabelFromVision
+                id="bigb-columns-select"
+                value={styles?.columns?.[device]}
+                onChange={(cols) => {
+                  setAttributes({
+                    styles: updateData(styles, cols, "columns", device),
+                  });
+                }}
+                min={1}
+                max={12}
+                step={1}
+              />
+            </DeviceField>
 
-            <div style={{ marginTop: "16px" }}></div>
+            <DeviceField label={__("Cards Width", "3d-image-gallery")}>
+              <UnitControl
+                label={__("Cards Width", "3d-image-gallery")}
+                hideLabelFromVision
+                value={card?.width?.[device]}
+                onChange={(value) => {
+                  setAttributes({
+                    styles: updateData(styles, value, "card", "width", device),
+                  });
+                }}
+                min={0}
+                max={1000}
+                step={1}
+                allowReset
+                resetFallbackValue={100}
+              />
+            </DeviceField>
 
-            <PanelRow>
-              <Label>{__("Cards Width", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <UnitControl
-              value={card?.width?.[device]}
-              onChange={(value) => {
-                setAttributes({
-                  styles: updateData(styles, value, "card", "width", device),
-                });
-              }}
-              min={0}
-              max={1000}
-              step={1}
-              allowReset
-              resetFallbackValue={100}
-            />
+            <DeviceField label={__("Images Height", "3d-image-gallery")}>
+              <UnitControl
+                label={__("Images Height", "3d-image-gallery")}
+                hideLabelFromVision
+                value={card?.height?.[device]}
+                onChange={(value) => {
+                  setAttributes({
+                    styles: updateData(styles, value, "card", "height", device),
+                  });
+                }}
+                min={0}
+                max={1000}
+                step={1}
+                allowReset
+                resetFallbackValue={100}
+              />
+            </DeviceField>
 
-            <div style={{ marginTop: "16px" }}></div>
-
-            <PanelRow>
-              <Label>{__("Images Height", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <UnitControl
-              value={card?.height?.[device]}
-              onChange={(value) => {
-                setAttributes({
-                  styles: updateData(styles, value, "card", "height", device),
-                });
-              }}
-              min={0}
-              max={1000}
-              step={1}
-              allowReset
-              resetFallbackValue={100}
-            />
-
-            <div style={{ marginTop: "16px" }}></div>
-
-            <PanelRow>
-              <Label>{__("Cards Gap", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <UnitControl
-              value={card?.gap?.[device]}
-              onChange={(value) => {
-                setAttributes({
-                  styles: updateData(styles, value, "card", "gap", device),
-                });
-              }}
-              min={0}
-              max={1000}
-              step={1}
-              allowReset
-              resetFallbackValue={10}
-            />
+            <DeviceField label={__("Cards Gap", "3d-image-gallery")}>
+              <UnitControl
+                label={__("Cards Gap", "3d-image-gallery")}
+                hideLabelFromVision
+                value={card?.gap?.[device]}
+                onChange={(value) => {
+                  setAttributes({
+                    styles: updateData(styles, value, "card", "gap", device),
+                  });
+                }}
+                min={0}
+                max={1000}
+                step={1}
+                allowReset
+                resetFallbackValue={10}
+              />
+            </DeviceField>
           </PanelBody>
 
           {/* 2. Card Content & Typography */}
@@ -208,9 +201,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             title={__("Card Content & Typography", "3d-image-gallery")}
             initialOpen={false}
           >
-            <div className="bigb-panel-section-header">
-              <span className="bigb-panel-section-badge">{__("Title", "3d-image-gallery")}</span>
-            </div>
+            <h3 className="bigb-section-title">{__("Title", "3d-image-gallery")}</h3>
             <Typography
               label={__("Title Typography", "3d-image-gallery")}
               value={title?.typography}
@@ -222,8 +213,6 @@ const Style = ({ setAttributes, attributes, device }) => {
               defaultTypo={title?.typography}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
-
             <ColorControl
               label={__("Title Color", "3d-image-gallery")}
               value={title?.color}
@@ -234,26 +223,18 @@ const Style = ({ setAttributes, attributes, device }) => {
               }}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
+            <DeviceField label={__("Title Margin", "3d-image-gallery")}>
+              <BoxControl
+                values={title?.margin?.[device]}
+                onChange={(values) =>
+                  setAttributes({
+                    styles: updateData(styles, values, "title", "margin", device),
+                  })
+                }
+              />
+            </DeviceField>
 
-            <PanelRow>
-              <Label>{__("Title Margin", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <BoxControl
-              values={title?.margin?.[device]}
-              onChange={(values) =>
-                setAttributes({
-                  styles: updateData(styles, values, "title", "margin", device),
-                })
-              }
-            />
-
-            <div className="bigb-panel-section-divider"></div>
-
-            <div className="bigb-panel-section-header">
-              <span className="bigb-panel-section-badge">{__("Subtitle / Description", "3d-image-gallery")}</span>
-            </div>
+            <h3 className="bigb-section-title">{__("Subtitle / Description", "3d-image-gallery")}</h3>
             <Typography
               label={__("Description Typography", "3d-image-gallery")}
               value={description?.typography}
@@ -270,8 +251,6 @@ const Style = ({ setAttributes, attributes, device }) => {
               defaultTypo={description?.typography}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
-
             <ColorControl
               label={__("Description Color", "3d-image-gallery")}
               value={description?.color}
@@ -282,32 +261,24 @@ const Style = ({ setAttributes, attributes, device }) => {
               }}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
+            <DeviceField label={__("Description Margin", "3d-image-gallery")}>
+              <BoxControl
+                values={description?.margin?.[device]}
+                onChange={(values) =>
+                  setAttributes({
+                    styles: updateData(
+                      styles,
+                      values,
+                      "description",
+                      "margin",
+                      device
+                    ),
+                  })
+                }
+              />
+            </DeviceField>
 
-            <PanelRow>
-              <Label>{__("Description Margin", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <BoxControl
-              values={description?.margin?.[device]}
-              onChange={(values) =>
-                setAttributes({
-                  styles: updateData(
-                    styles,
-                    values,
-                    "description",
-                    "margin",
-                    device
-                  ),
-                })
-              }
-            />
-
-            <div className="bigb-panel-section-divider"></div>
-
-            <div className="bigb-panel-section-header">
-              <span className="bigb-panel-section-badge">{__("Date Badge", "3d-image-gallery")}</span>
-            </div>
+            <h3 className="bigb-section-title">{__("Date Badge", "3d-image-gallery")}</h3>
             <Typography
               label={__("Date Typography", "3d-image-gallery")}
               value={date?.typography}
@@ -319,8 +290,6 @@ const Style = ({ setAttributes, attributes, device }) => {
               defaultTypo={date?.typography}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
-
             <ColorControl
               label={__("Date Color", "3d-image-gallery")}
               value={date?.color}
@@ -331,20 +300,16 @@ const Style = ({ setAttributes, attributes, device }) => {
               }}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
-
-            <PanelRow>
-              <Label>{__("Date Margin", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <BoxControl
-              values={date?.margin?.[device]}
-              onChange={(values) =>
-                setAttributes({
-                  styles: updateData(styles, values, "date", "margin", device),
-                })
-              }
-            />
+            <DeviceField label={__("Date Margin", "3d-image-gallery")}>
+              <BoxControl
+                values={date?.margin?.[device]}
+                onChange={(values) =>
+                  setAttributes({
+                    styles: updateData(styles, values, "date", "margin", device),
+                  })
+                }
+              />
+            </DeviceField>
           </PanelBody>
 
           {/* 3. Card Shadows & Elevation */}
@@ -365,8 +330,6 @@ const Style = ({ setAttributes, attributes, device }) => {
               defaultValue={shadow}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
-
             <ShadowControl
               label={__("Card Hover Shadow", "3d-image-gallery")}
               value={hoverShadow}
@@ -386,9 +349,7 @@ const Style = ({ setAttributes, attributes, device }) => {
             title={__("Lightbox Modal Style", "3d-image-gallery")}
             initialOpen={false}
           >
-            <div className="bigb-panel-section-header">
-              <span className="bigb-panel-section-badge">{__("Modal Title", "3d-image-gallery")}</span>
-            </div>
+            <h3 className="bigb-section-title">{__("Modal Title", "3d-image-gallery")}</h3>
             <Typography
               label={__("Modal Title Typography", "3d-image-gallery")}
               value={modal?.title?.typography}
@@ -406,8 +367,6 @@ const Style = ({ setAttributes, attributes, device }) => {
               defaultTypo={modal?.title?.typography}
             />
 
-            <div style={{ marginTop: "16px" }}></div>
-
             <ColorControl
               label={__("Modal Title Color", "3d-image-gallery")}
               value={modal?.title?.color}
@@ -424,11 +383,7 @@ const Style = ({ setAttributes, attributes, device }) => {
               }}
             />
 
-            <div className="bigb-panel-section-divider"></div>
-
-            <div className="bigb-panel-section-header">
-              <span className="bigb-panel-section-badge">{__("Modal Description", "3d-image-gallery")}</span>
-            </div>
+            <h3 className="bigb-section-title">{__("Modal Description", "3d-image-gallery")}</h3>
             <Typography
               label={__("Modal Description Typography", "3d-image-gallery")}
               value={modal?.description?.typography}
@@ -445,8 +400,6 @@ const Style = ({ setAttributes, attributes, device }) => {
               }}
               defaultTypo={modal?.description?.typography}
             />
-
-            <div style={{ marginTop: "16px" }}></div>
 
             <ColorControl
               label={__("Modal Description Color", "3d-image-gallery")}
@@ -471,20 +424,19 @@ const Style = ({ setAttributes, attributes, device }) => {
             title={__("Container", "3d-image-gallery")}
             initialOpen={false}
           >
-            <PanelRow>
-              <Label>{__("Background", "3d-image-gallery")}</Label>
+            <div className="bigb-field-head">
+              <Label className="">{__("Background", "3d-image-gallery")}</Label>
               <DeviceSwitch />
-            </PanelRow>
-            <Background
-              value={container?.bg?.[device]}
-              onChange={(value) => {
-                setAttributes({
-                  styles: updateData(styles, value, "container", "bg", device),
-                });
-              }}
-            />
-
-            <div style={{ marginTop: "16px" }}></div>
+              <Background
+                label=""
+                value={container?.bg?.[device]}
+                onChange={(value) => {
+                  setAttributes({
+                    styles: updateData(styles, value, "container", "bg", device),
+                  });
+                }}
+              />
+            </div>
 
             <BoxControl
               label={__("Border Radius", "3d-image-gallery")}
@@ -496,47 +448,39 @@ const Style = ({ setAttributes, attributes, device }) => {
               }
             />
 
-            <div style={{ marginTop: "16px" }}></div>
+            <DeviceField label={__("Margin", "3d-image-gallery")}>
+              <BoxControl
+                values={container?.margin?.[device]}
+                onChange={(values) => {
+                  setAttributes({
+                    styles: updateData(
+                      styles,
+                      values,
+                      "container",
+                      "margin",
+                      device
+                    ),
+                  });
+                }}
+              />
+            </DeviceField>
 
-            <PanelRow>
-              <Label>{__("Margin", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <BoxControl
-              values={container?.margin?.[device]}
-              onChange={(values) => {
-                setAttributes({
-                  styles: updateData(
-                    styles,
-                    values,
-                    "container",
-                    "margin",
-                    device
-                  ),
-                });
-              }}
-            />
-
-            <div style={{ marginTop: "16px" }}></div>
-
-            <PanelRow>
-              <Label>{__("Padding", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <BoxControl
-              values={container?.padding?.[device]}
-              onChange={(values) => {
-                setAttributes({
-                  styles: updateData(
-                    styles,
-                    values,
-                    "container",
-                    "padding",
-                    device
-                  ),
-                });
-              }}
-            />
+            <DeviceField label={__("Padding", "3d-image-gallery")}>
+              <BoxControl
+                values={container?.padding?.[device]}
+                onChange={(values) => {
+                  setAttributes({
+                    styles: updateData(
+                      styles,
+                      values,
+                      "container",
+                      "padding",
+                      device
+                    ),
+                  });
+                }}
+              />
+            </DeviceField>
           </PanelBody>
         </>
       )}
@@ -558,7 +502,6 @@ const Style = ({ setAttributes, attributes, device }) => {
           />
 
           <ColorsControl
-            className="bigb-bPlMT20"
             label={__("Active Button Colors", "3d-image-gallery")}
             value={cssSafeAttributes(filterBtnActiveColors)}
             onChange={(val) =>
@@ -572,7 +515,6 @@ const Style = ({ setAttributes, attributes, device }) => {
           />
 
           <Typography
-            className="bigb-bPlMT20"
             label={__("Button Typography", "3d-image-gallery")}
             value={filterBtnTypo}
             onChange={(val) => setAttributes({ filterBtnTypo: val })}

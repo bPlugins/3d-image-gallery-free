@@ -351,6 +351,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: A wrong date format or Load More number in a gallery no longer breaks it.
 * Tweak: The dashboard uses bigb- class names, so styles of other plugins no longer change it.
 * Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5.
+* Tweak: The block sidebar has even spacing, clear groups, and Previous and Next buttons to move between gallery items.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

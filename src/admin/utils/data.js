@@ -164,6 +164,7 @@ export const dashboardInfo = (info) => {
           __("Fix: A wrong date format or Load More number in a gallery no longer breaks it.", "3d-image-gallery"),
           __("Tweak: The dashboard uses bigb- class names, so styles of other plugins no longer change it.", "3d-image-gallery"),
           __("Tweak: With data removal on, uninstall also removes the closed sale notice of 2.4.5.", "3d-image-gallery"),
+          __("Tweak: The block sidebar has even spacing, clear groups, and Previous and Next buttons to move between gallery items.", "3d-image-gallery"),
         ],
       },
       {

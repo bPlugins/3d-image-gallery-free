@@ -33,131 +33,224 @@ $primaryColor: #146ef5;
   }
 }
 
-// Sidebar and popover controls of this block only.
-:is(.bigbInspector, .bigb-bPlDropdownPopover) {
-  .components-panel__row .bigb-itemAction {
-    gap: 11px;
+// Space between the controls of a panel. WordPress no longer adds its own.
+@mixin stack($gap) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+
+  > :not(.components-panel__body-title) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
   }
+}
 
-  .bigb-bPlPanelBody .bigb-choose-style {
-    margin-top: 16px;
-    margin-bottom: 20px;
-  }
+.bigbInspector {
+  // WordPress buttons in the brand blue.
+  --wp-components-color-accent: #{$primaryColor};
+  --wp-components-color-accent-darker-10: #0f5fd9;
+  --wp-components-color-accent-darker-20: #095edc;
 
-  .bigb-bPlPanelBody .bigb-itemAction .bigb-removeItem svg,
-  .bigb-bPlPanelBody .bigb-itemAction .bigb-duplicateItem svg {
-    margin: 0 !important;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
+  .bigb-bPlPanelBody.is-opened:not(.bigb-help) {
+    @include stack(16px);
 
-  .bigb-bPlPanelBody .bigb-itemAction .bigb-removeItem,
-  .bigb-bPlPanelBody .bigb-itemAction .bigb-duplicateItem {
-    gap: 3px;
-    padding: 0px 12px !important;
-  }
-
-  .bigb-bPlPanelBody .bigb-add-remove-items {
-    // padding: 0;
-  }
-
-  .bigb-bPlPanelBody .bigb-edit-item {
-    margin-top: 3px;
-    margin-bottom: 15px;
-
-    .bigb-edit-item-heading {
-      font-weight: 600;
-      color: $primaryColor;
+    > .components-panel__body-title {
+      margin-bottom: 0;
     }
   }
 
+  .bigb-stack,
+  .bigb-edit-item {
+    @include stack(16px);
+  }
 
-  /* Album Manager in Inspector */
-  .bigb-album-manager {
-    margin-top: 10px;
+  .bigb-edit-item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ddd;
+  }
 
-    .bigb-album-add-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
+  .bigb-field {
+    @include stack(8px);
+  }
 
-      .components-base-control {
-        flex: 1;
-        margin-bottom: 0;
-      }
+  .bigb-field-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    > :first-child {
+      margin: 0 auto 0 0;
     }
 
-    .bigb-album-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    > .components-panel__row {
+      margin: 0;
+    }
+  }
 
-      .bigb-album-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 3px 8px;
-        background: #f0f2f5;
-        border: 1px solid #dcdcde;
-        border-radius: 4px;
-        font-size: 12px;
+  .bigb-section-title {
+    margin: 0;
+    color: #1e1e1e;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
 
-        .bigb-album-remove {
-          cursor: pointer;
-          padding: 0;
-          min-width: auto;
-          height: auto;
-          color: #757575;
-          &:hover {
-            color: #cc1818;
-          }
+  // A new group inside a panel starts with a line.
+  .bigb-bPlPanelBody > .bigb-section-title:nth-child(n + 3) {
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+  }
+
+  // Rows that open a popover: the icon button lines up with the colour circle.
+  .bigb-bPlDropdown {
+    min-height: 30px;
+
+    .components-dropdown > .components-button {
+      width: 30px;
+      min-width: 30px;
+      height: 30px;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+
+  // Buttons
+  .bigb-wide-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bigb-btn-row {
+    display: flex;
+    gap: 8px;
+
+    .components-button {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: 8px;
+    }
+  }
+
+  // One photo of an item
+  .bigb-image-row {
+    @include stack(12px);
+    padding: 12px;
+    border: 1px solid #ddd;
+
+    .components-panel__row > .components-button {
+      min-width: 30px;
+      width: 30px;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+
+  .bigb-bPlInlineMediaUpload button,
+  .bigb-image-row .components-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Photo list of the Polaroid style
+  .bigb-bPlItemsPanel {
+    @include stack(8px);
+
+    &:empty {
+      display: none;
+    }
+
+    .bigb-itemsPanelHeader {
+      margin: 0 !important;
+    }
+
+    .bigb-itemsPanelBody {
+      padding: 12px;
+    }
+  }
+
+  // Four sides do not fit in one line.
+  .bigb-bPlBoxControl .bigb-sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+
+    .bigb-bplUnitControlWrapper {
+      align-items: stretch;
+      text-align: center;
+
+      // Same selector as the library, or its 17px wide unit wins.
+      .components-base-control.components-input-control.components-number-control .components-base-control__field .components-input-base .components-input-control__container .components-input-control__suffix {
+        width: 32px !important;
+
+        .components-unit-control__select {
+          width: 32px !important;
+          font-size: 11px !important;
         }
       }
     }
-  }
 
-  .bigb-item-albums {
-    margin-top: 10px;
-    margin-bottom: 15px;
-
-    .bigb-item-album-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
+    .bigb-bplBoxControlLinkButton {
+      grid-column: 3;
+      grid-row: 1;
+      border-left: 1px solid #949494;
+      border-radius: 2px;
     }
   }
 
-  /* Bulk Add Button Group */
-  .bigb-bulk-add-item {
+  // Albums
+  .bigb-album-add-row {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-  }
-  /* Style One Inspector Enhancements */
-  .bigb-bulk-add-btn {
-    width: 100%;
-    justify-content: center;
-    display: flex !important;
     align-items: center;
-    gap: 6px;
-    font-weight: 500;
+    gap: 8px;
+
+    .components-base-control {
+      flex: 1;
+    }
+  }
+
+  .bigb-album-chips,
+  .bigb-item-album-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bigb-item-album-list {
+    gap: 8px 16px;
+  }
+
+  .bigb-album-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 4px 4px 8px;
+    border: 1px solid #ddd;
+    background: #f0f0f0;
+    font-size: 12px;
+  }
+
+  .bigb-album-remove {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    color: #757575;
+
+    &:hover {
+      color: #cc1818;
+    }
   }
 
   .bigb-datepicker-input {
-    width: 100%;
-    padding: 6px 10px;
-    font-size: 13px;
-    line-height: normal;
-    color: #1e1e1e;
-    border: 1px solid #949494;
-    border-radius: 4px;
     box-sizing: border-box;
-    background-color: #fff;
-    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid #949494;
+    border-radius: 2px;
+    color: #1e1e1e;
+    font-size: 13px;
 
     &:focus {
       border-color: $primaryColor;
@@ -165,45 +258,20 @@ $primaryColor: #146ef5;
       outline: none;
     }
   }
-
-  .bigb-item-date-section {
-    background: #f9f9f9;
-    padding: 12px;
-    border-radius: 6px;
-    border: 1px solid #e0e0e0;
-    margin-top: 10px;
-    margin-bottom: 10px;
-  }
-
-  // Item panel: Remove is a quiet text button, Duplicate is the plain secondary one.
-  .bigb-bPlPanelBody .bigb-itemAction .bigb-removeItem {
-    background: transparent !important;
-    color: #cc1818 !important;
-    box-shadow: inset 0 0 0 1px #cc1818;
-    svg path,
-    svg {
-      fill: currentColor !important;
-    }
-  }
-
-  .bigb-bPlPanelBody .bigb-itemAction .bigb-duplicateItem {
-    background: transparent !important;
-    color: $primaryColor !important;
-    box-shadow: inset 0 0 0 1px $primaryColor;
-    svg path,
-    svg {
-      fill: currentColor !important;
-    }
-  }
-
-  .bigb-bPlPanelBody .bigb-edit-item > .bigb-addItem {
-    margin-bottom: 16px;
-  }
 }
 
 // A full-width block fills the editor canvas.
 .wp-block[data-type^="bigb/"][data-align="full"] {
   max-width: 100% !important;
+}
+
+// The unit needs room for "rem".
+:is(.bigbInspector .bigb-bPlPanelBody, .bigb-bPlDropdownPopover .components-popover__content) {
+  .components-unit-control-wrapper .components-unit-control__select,
+  .components-input-control__suffix .components-unit-control__unit-label {
+    width: 36px !important;
+    padding: 0;
+  }
 }
 
 // WordPress puts a margin on dashicons inside icon buttons.

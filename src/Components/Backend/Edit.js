@@ -152,7 +152,6 @@ const Edit = (props) => {
       <Settings
         attributes={attributes}
         setAttributes={setAttributes}
-        clientId={clientId}
         activeIndex={activeIndex}
         setActiveIndex={setActiveIndex}
         device={device}

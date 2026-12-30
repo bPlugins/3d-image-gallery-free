@@ -23,7 +23,7 @@ import parseGalleryDate from "../../../../utils/parseGalleryDate";
 import dateFormatOf from "../../../../utils/dateFormatOf";
 
 // Settings Components
-import DeviceSwitch from "../DeviceSwitch";
+import DeviceField from "../DeviceField";
 import {
   Label,
   ColorControl,
@@ -31,8 +31,6 @@ import {
   HelpPanel,
   InlineMediaUpload,
 } from "../../../../../../bpl-tools/Components";
-
-import { closeIcon, gearIcon } from "../../../../../../bpl-tools/utils/icons";
 
 import {
   pxUnit,
@@ -383,9 +381,7 @@ const General = ({
         title={__("Gallery", "3d-image-gallery")}
         initialOpen={true}>
         <SelectControl
-          className="bigb-choose-style bigb-bPlMB10"
           label={__("Choose a Style", "3d-image-gallery")}
-          labelPosition="left"
           value={styleSl}
           options={styleOptions}
           onChange={updateStyle}
@@ -399,25 +395,22 @@ const General = ({
             className="bigb-bPlPanelBody"
             title={`${__("Gallery Images", "3d-image-gallery")} (${(imagesData?.images || []).length})`}
             initialOpen={true}>
-            <div className="bigb-bulk-add-item bigb-bPlMB10">
-              <MediaUploadCheck>
-                <MediaUpload
-                  onSelect={bulkAddImages}
-                  allowedTypes={["image"]}
-                  multiple="add"
-                  render={({ open }) => (
-                    <Button
-                      variant="secondary"
-                      className="bigb-bulk-add-btn"
-                      label={__("Bulk Add from Media Library", "3d-image-gallery")}
-                      onClick={open}>
-                      <Dashicon icon="admin-media" />
-                      {__("Bulk Add from Media Library", "3d-image-gallery")}
-                    </Button>
-                  )}
-                />
-              </MediaUploadCheck>
-            </div>
+            <MediaUploadCheck>
+              <MediaUpload
+                onSelect={bulkAddImages}
+                allowedTypes={["image"]}
+                multiple="add"
+                render={({ open }) => (
+                  <Button
+                    variant="secondary"
+                    className="bigb-wide-btn"
+                    icon="admin-media"
+                    onClick={open}>
+                    {__("Bulk Add from Media Library", "3d-image-gallery")}
+                  </Button>
+                )}
+              />
+            </MediaUploadCheck>
             <ItemsPanel
               styleSl={styleSl}
               attributes={imagesData}
@@ -487,42 +480,41 @@ const General = ({
                     });
                   }}
                 />
-                <div style={{ marginTop: "12px" }}>
-                  <Label className="bigb-bPlMB5">
-                    {__("Apply Global Date (Sets date for all images):", "3d-image-gallery")}
+                <div className="bigb-field">
+                  <Label className="" htmlFor="bigb-global-date">
+                    {__("Apply Global Date (Sets date for all images)", "3d-image-gallery")}
                   </Label>
-                  <div style={{ width: "100%", marginTop: "6px" }}>
-                    <input
-                      type="date"
-                      className="bigb-datepicker-input"
-                      value={format(globalDate, "yyyy-MM-dd")}
-                      onChange={(e) => {
-                        const date = new Date(`${e.target.value}T00:00:00`);
-                        if (Number.isNaN(date.getTime())) return;
-                        setGlobalDate(date);
-                        try {
-                          const formattedDate = format(
-                            date,
-                            dateFormatOf(imagesData?.globalDateFormat),
-                          );
-                          const newImages = (imagesData?.images || []).map(
-                            (img) => ({
-                              ...img,
-                              date: formattedDate,
-                            }),
-                          );
-                          setAttributes({
-                            imagesData: {
-                              ...imagesData,
-                              images: newImages,
-                            },
-                          });
-                        } catch (e) {
-                          // ignore
-                        }
-                      }}
-                    />
-                  </div>
+                  <input
+                    id="bigb-global-date"
+                    type="date"
+                    className="bigb-datepicker-input"
+                    value={format(globalDate, "yyyy-MM-dd")}
+                    onChange={(e) => {
+                      const date = new Date(`${e.target.value}T00:00:00`);
+                      if (Number.isNaN(date.getTime())) return;
+                      setGlobalDate(date);
+                      try {
+                        const formattedDate = format(
+                          date,
+                          dateFormatOf(imagesData?.globalDateFormat),
+                        );
+                        const newImages = (imagesData?.images || []).map(
+                          (img) => ({
+                            ...img,
+                            date: formattedDate,
+                          }),
+                        );
+                        setAttributes({
+                          imagesData: {
+                            ...imagesData,
+                            images: newImages,
+                          },
+                        });
+                      } catch (e) {
+                        // ignore
+                      }
+                    }}
+                  />
                 </div>
               </>
             )}
@@ -533,20 +525,37 @@ const General = ({
       {styleSl === "styleDefault" && (
         <>
           <PanelBody
-            className="bigb-bPlPanelBody bigb-add-remove-items"
+            className="bigb-bPlPanelBody"
             title={__("Add or Remove Items", "3d-image-gallery")}>
             {activeIndex !== null &&
               activeIndex >= 0 &&
               activeIndex < gallery.length && (
                 <div className="bigb-edit-item">
-                  <Label className="bigb-bPlMB5 bigb-edit-item-heading">
-                    {
-                      // translators: %d is the position of the item in the gallery.
-                      sprintf(__("Item %d:", "3d-image-gallery"), activeIndex + 1)
-                    }
-                  </Label>
+                  <div className="bigb-field-head">
+                    <h3 className="bigb-section-title">
+                      {sprintf(
+                        // translators: 1: position of the item in the gallery, 2: number of items.
+                        __("Item %1$d of %2$d", "3d-image-gallery"),
+                        activeIndex + 1,
+                        gallery.length,
+                      )}
+                    </h3>
+                    <Button
+                      size="small"
+                      icon="arrow-up-alt2"
+                      label={__("Previous item", "3d-image-gallery")}
+                      disabled={activeIndex === 0}
+                      onClick={() => setActiveIndex(activeIndex - 1)}
+                    />
+                    <Button
+                      size="small"
+                      icon="arrow-down-alt2"
+                      label={__("Next item", "3d-image-gallery")}
+                      disabled={activeIndex === gallery.length - 1}
+                      onClick={() => setActiveIndex(activeIndex + 1)}
+                    />
+                  </div>
 
-                  <Label>{__("Images", "3d-image-gallery")}</Label>
                   {images?.map((img, i) => (
                     <div key={i} className="bigb-image-row">
                     <PanelRow>
@@ -602,13 +611,11 @@ const General = ({
                     </div>
                   ))}
 
-                  <div
-                    className="bigb-addItem bigb-bulk-add-item"
-                    style={{ marginTop: "8px", gap: "8px" }}>
+                  <div className="bigb-btn-row">
                     <Button
-                      label={__("Add Image", "3d-image-gallery")}
+                      variant="secondary"
+                      icon="plus"
                       onClick={() => updateGallery("images", [...images, ""])}>
-                      <Dashicon icon="plus" />
                       {__("Add Image", "3d-image-gallery")}
                     </Button>
 
@@ -631,9 +638,8 @@ const General = ({
                         multiple="add"
                         render={({ open }) => (
                           <Button
-                            label={__("Bulk Add Images", "3d-image-gallery")}
+                            variant="secondary"
                             onClick={open}>
-                            <Dashicon icon="images-alt2" />
                             {__("Bulk Add Images", "3d-image-gallery")}
                           </Button>
                         )}
@@ -641,20 +647,20 @@ const General = ({
                     </MediaUploadCheck>
                   </div>
 
-                  <Label className="bigb-bPlMB5">{__("Title", "3d-image-gallery")}</Label>
                   <TextControl
+                    label={__("Title", "3d-image-gallery")}
                     value={decodeText(title)}
                     onChange={(val) => updateGallery("title", val)}
                   />
 
-                  <Label>{__("Subtitle", "3d-image-gallery")}</Label>
                   <TextControl
+                    label={__("Subtitle", "3d-image-gallery")}
                     value={decodeText(subtitle)}
                     onChange={(val) => updateGallery("subtitle", val)}
                   />
 
-                  <Label>{__("Custom link", "3d-image-gallery")}</Label>
                   <TextControl
+                    label={__("Custom link", "3d-image-gallery")}
                     value={decodeText(activeItem?.link) || ""}
                     onChange={(val) => updateGallery("link", val)}
                     help={__(
@@ -664,8 +670,8 @@ const General = ({
                   />
 
                   {albums?.length > 0 && (
-                    <div className="bigb-item-albums bigb-bPlMT20">
-                      <Label className="bigb-bPlMB5">
+                    <div className="bigb-field">
+                      <Label className="">
                         {__("Assign to albums", "3d-image-gallery")}
                       </Label>
                       <div className="bigb-item-album-list">
@@ -693,7 +699,7 @@ const General = ({
                   )}
 
                   <ColorsControl
-                    className="bigb-bPlMT20"
+                    label={__("Colors", "3d-image-gallery")}
                     value={cssSafeAttributes(colors)}
                     onChange={(val) => updateGallery("colors", val)}
                     defaults={{
@@ -704,7 +710,7 @@ const General = ({
                   />
 
                   <ColorsControl
-                    label={__("Button Colors:", "3d-image-gallery")}
+                    label={__("Button Colors", "3d-image-gallery")}
                     value={cssSafeAttributes(btnColors)}
                     onChange={(val) => updateGallery("btnColors", val)}
                     defaults={{
@@ -714,61 +720,49 @@ const General = ({
                     }}
                   />
 
-                  <PanelRow className="bigb-itemAction bigb-bPlMT20">
-                    <Button
-                      className="bigb-removeItem"
-                      label={__("Remove", "3d-image-gallery")}
-                      onClick={removeGallery}>
-                      {/* <Dashicon icon="no" /> */}
-                      {closeIcon}
-                      {__("Remove", "3d-image-gallery")}
-                    </Button>
-
-                    <Button
-                      className="bigb-duplicateItem"
-                      label={__("Duplicate", "3d-image-gallery")}
-                      onClick={duplicateGallery}>
-                      {gearIcon}
+                  <div className="bigb-btn-row">
+                    <Button variant="secondary" icon="admin-page" onClick={duplicateGallery}>
                       {__("Duplicate", "3d-image-gallery")}
                     </Button>
-                  </PanelRow>
+                    <Button variant="secondary" isDestructive icon="trash" onClick={removeGallery}>
+                      {__("Remove", "3d-image-gallery")}
+                    </Button>
+                  </div>
                 </div>
               )}
 
-            <div className="bigb-addItem bigb-bulk-add-item">
-              <Button
-                label={__("Add New Gallery Item", "3d-image-gallery")}
-                onClick={addGalleryItem}>
-                <Dashicon icon="plus" />
-                {__("Add New Gallery Item", "3d-image-gallery")}
-              </Button>
+            <Button
+              variant="primary"
+              className="bigb-wide-btn"
+              icon="plus"
+              onClick={addGalleryItem}>
+              {__("Add New Gallery Item", "3d-image-gallery")}
+            </Button>
 
-              <MediaUploadCheck>
-                <MediaUpload
-                  onSelect={bulkAddGalleryItems}
-                  allowedTypes={["image"]}
-                  multiple="add"
-                  render={({ open }) => (
-                    <Button
-                      label={__("Bulk Add from Media Library", "3d-image-gallery")}
-                      onClick={open}>
-                      <Dashicon icon="admin-media" />
-                      {__("Bulk Add from Media Library", "3d-image-gallery")}
-                    </Button>
-                  )}
-                />
-              </MediaUploadCheck>
-            </div>
+            <MediaUploadCheck>
+              <MediaUpload
+                onSelect={bulkAddGalleryItems}
+                allowedTypes={["image"]}
+                multiple="add"
+                render={({ open }) => (
+                  <Button
+                    variant="secondary"
+                    className="bigb-wide-btn"
+                    icon="admin-media"
+                    onClick={open}>
+                    {__("Bulk Add from Media Library", "3d-image-gallery")}
+                  </Button>
+                )}
+              />
+            </MediaUploadCheck>
           </PanelBody>
 
           <PanelBody
             className="bigb-bPlPanelBody"
             title={__("Gallery Settings", "3d-image-gallery")}
             initialOpen={false}>
-            <Label className="bigb-bPlMB5">
-              {__("Slide Speed (in seconds):", "3d-image-gallery")}
-            </Label>
             <RangeControl
+              label={__("Slide Speed (in seconds)", "3d-image-gallery")}
               value={slideSpeed}
               onChange={(val) => setAttributes({ slideSpeed: val })}
               min={0.5}
@@ -778,7 +772,6 @@ const General = ({
             />
 
             <SelectControl
-              className="bigb-bPlMT20"
               label={__("Aspect Ratio", "3d-image-gallery")}
               value={aspectRatio}
               options={[
@@ -794,7 +787,6 @@ const General = ({
 
             {aspectRatio !== "original" && (
               <SelectControl
-                className="bigb-bPlMT10"
                 label={__("Thumbnail Object Fit", "3d-image-gallery")}
                 value={objectFit}
                 options={[
@@ -808,9 +800,7 @@ const General = ({
 
             {(!aspectRatio || aspectRatio === "original") && (
               <UnitControl
-                className="bigb-bPlMT20"
-                label={__("Item Height:", "3d-image-gallery")}
-                labelPosition="left"
+                label={__("Item Height", "3d-image-gallery")}
                 value={itemHeight}
                 onChange={(val) => setAttributes({ itemHeight: val })}
                 units={[pxUnit(), emUnit()]}
@@ -822,37 +812,33 @@ const General = ({
             className="bigb-bPlPanelBody"
             title={__("Layout Settings", "3d-image-gallery")}
             initialOpen={false}>
-            <PanelRow>
-              <Label className="bigb-bPlMB5">{__("Columns:", "3d-image-gallery")}</Label>
-              <DeviceSwitch />
-            </PanelRow>
-            <RangeControl
-              value={columns?.[device]}
-              onChange={(val) => {
-                setAttributes({
-                  columns: { ...columns, [device]: val },
-                });
-              }}
-              min={1}
-              max={6}
-              step={1}
-              beforeIcon="grid-view"
-              help={__("Tablet is used on screens up to 768px wide, Mobile up to 576px.", "3d-image-gallery")}
-            />
+            <DeviceField label={__("Columns", "3d-image-gallery")}>
+              <RangeControl
+                label={__("Columns", "3d-image-gallery")}
+                hideLabelFromVision
+                value={columns?.[device]}
+                onChange={(val) => {
+                  setAttributes({
+                    columns: { ...columns, [device]: val },
+                  });
+                }}
+                min={1}
+                max={6}
+                step={1}
+                beforeIcon="grid-view"
+                help={__("Tablet is used on screens up to 768px wide, Mobile up to 576px.", "3d-image-gallery")}
+              />
+            </DeviceField>
 
             <UnitControl
-              className="bigb-bPlMT20"
-              label={__("Column Gap:", "3d-image-gallery")}
-              labelPosition="left"
+              label={__("Column Gap", "3d-image-gallery")}
               value={columnGap}
               onChange={(val) => setAttributes({ columnGap: val })}
               units={[pxUnit(), perUnit(), emUnit()]}
             />
 
             <UnitControl
-              className="bigb-bPlMT20"
-              label={__("Row Gap:", "3d-image-gallery")}
-              labelPosition="left"
+              label={__("Row Gap", "3d-image-gallery")}
               value={rowGap}
               onChange={(val) => setAttributes({ rowGap: val })}
               units={[pxUnit(), perUnit(), emUnit()]}
@@ -867,15 +853,7 @@ const General = ({
             className="bigb-bPlPanelBody"
             title={__("Advanced Settings", "3d-image-gallery")}
             initialOpen={false}>
-            <ToggleControl
-              label={__("Disable Right Click", "3d-image-gallery")}
-              checked={disableRightClick}
-              onChange={(val) => setAttributes({ disableRightClick: val })}
-              help={__(
-                "Blocks the right-click menu on photos. The lightbox Download button has its own switch below.",
-                "3d-image-gallery",
-              )}
-            />
+            <h3 className="bigb-section-title">{__("Lightbox", "3d-image-gallery")}</h3>
             <ToggleControl
               label={__("Enable Lightbox Popup", "3d-image-gallery")}
               checked={enableLightbox}
@@ -921,6 +899,7 @@ const General = ({
                 />
               </>
             )}
+            <h3 className="bigb-section-title">{__("Load More", "3d-image-gallery")}</h3>
             <ToggleControl
               label={__("Enable Load More", "3d-image-gallery")}
               checked={enableLoadMore}
@@ -944,9 +923,8 @@ const General = ({
                   value={decodeText(loadMoreBtnText)}
                   onChange={(val) => setAttributes({ loadMoreBtnText: val })}
                 />
-                <div style={{ marginTop: "15px" }}>
                   <ColorsControl
-                    label={__("Button Colors:", "3d-image-gallery")}
+                    label={__("Button Colors", "3d-image-gallery")}
                     value={cssSafeAttributes(loadMoreBtnColors)}
                     onChange={(val) =>
                       setAttributes({ loadMoreBtnColors: val })
@@ -957,7 +935,6 @@ const General = ({
                       bg: "#146ef5",
                     }}
                   />
-                </div>
                 <RangeControl
                   label={__("Button Font Size", "3d-image-gallery")}
                   value={loadMoreBtnTypo?.fontSize}
@@ -985,6 +962,17 @@ const General = ({
                 />
               </>
             )}
+
+            <h3 className="bigb-section-title">{__("Protection", "3d-image-gallery")}</h3>
+            <ToggleControl
+              label={__("Disable Right Click", "3d-image-gallery")}
+              checked={disableRightClick}
+              onChange={(val) => setAttributes({ disableRightClick: val })}
+              help={__(
+                "Blocks the right-click menu on photos. The lightbox Download button has its own switch.",
+                "3d-image-gallery",
+              )}
+            />
           </PanelBody>
 
           <PanelBody
@@ -1023,12 +1011,14 @@ const General = ({
               </>
             )}
 
-            <div className="bigb-album-manager">
-              <Label className="bigb-bPlMB5">
-                {__("Manage Albums / Categories:", "3d-image-gallery")}
+            <div className="bigb-field">
+              <Label className="">
+                {__("Manage Albums / Categories", "3d-image-gallery")}
               </Label>
               <div className="bigb-album-add-row">
                 <TextControl
+                  label={__("New album name", "3d-image-gallery")}
+                  hideLabelFromVision
                   placeholder={__("New album name...", "3d-image-gallery")}
                   value={newAlbumName}
                   onChange={setNewAlbumName}

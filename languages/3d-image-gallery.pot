@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T04:01:15+00:00\n"
+"POT-Creation-Date: 2026-12-30T05:03:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -1350,10 +1350,6 @@ msgid "Image"
 msgstr ""
 
 #: build/index.js
-msgid "Title"
-msgstr ""
-
-#: build/index.js
 msgid "Alt Text"
 msgstr ""
 
@@ -1363,6 +1359,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Decorative image (no alt text)"
+msgstr ""
+
+#: build/index.js
+msgid "Title"
 msgstr ""
 
 #: build/index.js
@@ -1382,11 +1382,11 @@ msgid "Date Format"
 msgstr ""
 
 #: build/index.js
-msgid "Item Date:"
+msgid "Item Date"
 msgstr ""
 
 #: build/index.js
-msgid "Assign to Albums:"
+msgid "Assign to albums"
 msgstr ""
 
 #: build/index.js
@@ -1418,20 +1418,24 @@ msgid "Global Date Format"
 msgstr ""
 
 #: build/index.js
-msgid "Apply Global Date (Sets date for all images):"
+msgid "Apply Global Date (Sets date for all images)"
 msgstr ""
 
 #: build/index.js
 msgid "Add or Remove Items"
 msgstr ""
 
-#. translators: %d is the position of the item in the gallery.
+#. translators: 1: position of the item in the gallery, 2: number of items.
 #: build/index.js
-msgid "Item %d:"
+msgid "Item %1$d of %2$d"
 msgstr ""
 
 #: build/index.js
-msgid "Images"
+msgid "Previous item"
+msgstr ""
+
+#: build/index.js
+msgid "Next item"
 msgstr ""
 
 #: build/index.js
@@ -1467,19 +1471,19 @@ msgid "If provided, clicking this item will open the link instead of the lightbo
 msgstr ""
 
 #: build/index.js
-msgid "Assign to albums"
+msgid "Colors"
 msgstr ""
 
 #: build/index.js
-msgid "Button Colors:"
-msgstr ""
-
-#: build/index.js
-msgid "Remove"
+msgid "Button Colors"
 msgstr ""
 
 #: build/index.js
 msgid "Duplicate"
+msgstr ""
+
+#: build/index.js
+msgid "Remove"
 msgstr ""
 
 #: build/index.js
@@ -1491,7 +1495,7 @@ msgid "Gallery Settings"
 msgstr ""
 
 #: build/index.js
-msgid "Slide Speed (in seconds):"
+msgid "Slide Speed (in seconds)"
 msgstr ""
 
 #: build/index.js
@@ -1539,7 +1543,7 @@ msgid "Fill (Stretch)"
 msgstr ""
 
 #: build/index.js
-msgid "Item Height:"
+msgid "Item Height"
 msgstr ""
 
 #: build/index.js
@@ -1547,7 +1551,7 @@ msgid "Layout Settings"
 msgstr ""
 
 #: build/index.js
-msgid "Columns:"
+msgid "Columns"
 msgstr ""
 
 #: build/index.js
@@ -1555,11 +1559,11 @@ msgid "Tablet is used on screens up to 768px wide, Mobile up to 576px."
 msgstr ""
 
 #: build/index.js
-msgid "Column Gap:"
+msgid "Column Gap"
 msgstr ""
 
 #: build/index.js
-msgid "Row Gap:"
+msgid "Row Gap"
 msgstr ""
 
 #: build/index.js
@@ -1567,11 +1571,7 @@ msgid "Advanced Settings"
 msgstr ""
 
 #: build/index.js
-msgid "Disable Right Click"
-msgstr ""
-
-#: build/index.js
-msgid "Blocks the right-click menu on photos. The lightbox Download button has its own switch below."
+msgid "Lightbox"
 msgstr ""
 
 #: build/index.js
@@ -1610,6 +1610,10 @@ msgstr ""
 msgid "Allow visitors to share or copy the direct image link."
 msgstr ""
 
+#: build/index.js build/view.js
+msgid "Load More"
+msgstr ""
+
 #: build/index.js
 msgid "Enable Load More"
 msgstr ""
@@ -1632,6 +1636,18 @@ msgstr ""
 
 #: build/index.js
 msgid "Button Border Radius"
+msgstr ""
+
+#: build/index.js
+msgid "Protection"
+msgstr ""
+
+#: build/index.js
+msgid "Disable Right Click"
+msgstr ""
+
+#: build/index.js
+msgid "Blocks the right-click menu on photos. The lightbox Download button has its own switch."
 msgstr ""
 
 #: build/index.js
@@ -1663,7 +1679,11 @@ msgid "Right"
 msgstr ""
 
 #: build/index.js
-msgid "Manage Albums / Categories:"
+msgid "Manage Albums / Categories"
+msgstr ""
+
+#: build/index.js
+msgid "New album name"
 msgstr ""
 
 #: build/index.js
@@ -1776,10 +1796,6 @@ msgstr ""
 
 #: build/index.js
 msgid "Cards & Grid Layout"
-msgstr ""
-
-#: build/index.js
-msgid "Columns"
 msgstr ""
 
 #: build/index.js
@@ -1903,10 +1919,6 @@ msgid "Filter Buttons Style"
 msgstr ""
 
 #: build/index.js
-msgid "Button Colors"
-msgstr ""
-
-#: build/index.js
 msgid "Active Button Colors"
 msgstr ""
 
@@ -1944,10 +1956,6 @@ msgstr ""
 
 #: build/index.js build/view.js
 msgid "Gallery image"
-msgstr ""
-
-#: build/index.js build/view.js
-msgid "Load More"
 msgstr ""
 
 #: build/index.js build/view.js
