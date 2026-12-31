@@ -21,6 +21,7 @@ const REPLACEMENTS = {
 	"Risk-free purchase": "For full-price purchases",
 	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
 	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro for six more layouts, the Media Highlights block and priority support.",
+	"Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.": "Upgrade to Pro for six more layouts, the Media Highlights block and priority support.",
 	"Upgrade or downgrade any time.": "You can move to a bigger plan any time.",
 	// This plugin has no docs page yet, so the guide links open its FAQ.
 	"'https://bplugins.com/docs/'": "'https://wordpress.org/plugins/3d-image-gallery/#faq'",
@@ -110,7 +111,8 @@ const prefixClasses = (source) => {
 		.reduce((text, [start, end, names]) => text.slice(0, start) + names + text.slice(end), out);
 };
 
-const addImport = (source, line) => source.replace(/^import /m, line + '\nimport ');
+// Some bpl-tools versions have the import already, and a second one breaks the build.
+const addImport = (source, line) => source.includes(line) ? source : source.replace(/^import /m, line + '\nimport ');
 
 module.exports = function wordingLoader(source) {
 	let out = source;
