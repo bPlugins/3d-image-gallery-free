@@ -221,7 +221,7 @@ The dashboard pages make no requests on their own: the plans and features on the
 
 == Third-Party Libraries ==
 
-This plugin uses the following third-party libraries. Their license texts are in `assets/licenses.txt` and `assets/fonts/OFL.txt`.
+This plugin uses the following third-party libraries and icons. Their license texts are in `assets/licenses.txt` and `assets/fonts/OFL.txt`.
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
 * [Lucide](https://lucide.dev) icons via lucide-react 1.97.0 - ISC License (bundled in the block scripts, used in the lightbox).
@@ -230,6 +230,9 @@ This plugin uses the following third-party libraries. Their license texts are in
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [dnd kit](https://github.com/clauderic/dnd-kit): core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script).
+* [Font Awesome Free](https://fontawesome.com) icons by Fonticons, Inc. - CC BY 4.0 (compiled into the block editor and dashboard scripts).
+* [Material Icons](https://github.com/google/material-design-icons) by Google - Apache License 2.0 (compiled into the block and dashboard scripts).
+* [Feather](https://github.com/feathericons/feather) icons by Cole Bemis - MIT License (compiled into the block and dashboard scripts).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

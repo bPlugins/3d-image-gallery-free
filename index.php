@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Image Gallery Block
- * Plugin URI: https://bplugins.com/
+ * Plugin URI: https://bplugins.com/products/3d-image-gallery/
  * Description: Create and display photo gallery/photo album
  * Version: 2.4.6
  * Requires at least: 6.5
