@@ -45,6 +45,9 @@ jobs:
           if ls build/*.map build/bpl-icons-*.js 2>/dev/null | grep .; then
             echo "Dev build files found in build/"; exit 1
           fi
+          if find build -name '*.LICENSE.txt' | grep .; then
+            echo "License texts belong in assets/licenses.txt, not in build/"; exit 1
+          fi
           if ls build/images 2>/dev/null | grep -E '\.[0-9a-f]{8}\.(jpg|png|webp)$'; then
             echo "Image names in build/images must not carry a hash"; exit 1
           fi

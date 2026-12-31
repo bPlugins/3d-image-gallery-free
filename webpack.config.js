@@ -1,5 +1,6 @@
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
+const TerserPlugin = require("terser-webpack-plugin");
 const path = require("path");
 const prefixClass = require("./scripts/prefix-class");
 
@@ -197,5 +198,13 @@ module.exports = {
     "view": "./src/view.js",
   },
   plugins: [...plugins, new ESLintPlugin(), new AssetPhpGuard()],
-  optimization: {},
+  optimization: {
+    // License comments stay in the scripts, so the build makes no *.LICENSE.txt files.
+    minimizer: [
+      new TerserPlugin({
+        extractComments: false,
+        terserOptions: { compress: { passes: 2 } },
+      }),
+    ],
+  },
 };
