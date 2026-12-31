@@ -53,6 +53,7 @@ import {
 } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
 import decodeText from "../../../../utils/decodeText";
+import convertPxEm from "../../../../utils/convertPxEm";
 import useUndoStep, { isListChange } from "../../../../utils/useUndoStep";
 
 const General = ({
@@ -109,8 +110,9 @@ const General = ({
 
   const addAlbum = () => {
     const trimmed = (newAlbumName || "").trim();
-    // "R&D" can be saved as "R&amp;D".
-    if (!trimmed || albums.some((name) => decodeText(name) === trimmed)) return;
+    // "R&D" can be saved as "R&amp;D". "nature" and "Nature" would make two filter buttons.
+    const key = trimmed.toLowerCase();
+    if (!trimmed || albums.some((name) => decodeText(name).toLowerCase() === key)) return;
     undoStep(() => setAttributes({ albums: [...albums, trimmed] }));
     setNewAlbumName("");
   };
@@ -824,7 +826,7 @@ const General = ({
               <UnitControl
                 label={__("Item Height", "3d-image-gallery")}
                 value={itemHeight}
-                onChange={(val) => setAttributes({ itemHeight: val })}
+                onChange={(val) => setAttributes({ itemHeight: convertPxEm(itemHeight, val) })}
                 units={[pxUnit(), emUnit()]}
               />
             )}

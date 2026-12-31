@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { __ } from "@wordpress/i18n";
 import { Modal } from "../Modal";
 import Watermark from "../Watermark";
+import EmptyAlbum from "../EmptyAlbum";
 import cssSafeAttributes from "../../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../../utils/safeNav";
 import focusFirstNew from "../../../utils/focusFirstNew";
@@ -168,6 +169,7 @@ const PolaroidImageGallary = ({
             );
           })}
         </div>
+        <EmptyAlbum activeAlbum={activeAlbum} count={images.length} />
         {enableLoadMore && visibleCount < images.length && (
           <div style={{ textAlign: "center", marginTop: "30px", marginBottom: "30px" }}>
             <button 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T06:43:52+00:00\n"
+"POT-Creation-Date: 2026-12-31T07:12:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -1956,6 +1956,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Button Typography"
+msgstr ""
+
+#: build/index.js build/view.js
+msgid "No photos in this album yet."
 msgstr ""
 
 #: build/index.js build/view.js

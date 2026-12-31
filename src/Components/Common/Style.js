@@ -197,6 +197,7 @@ ${gallerySl} .bigb-gallery-items {
 ${polaroidContainerSl}{
 		  box-shadow: ${shadowValue};
 		  width: ${width?.desktop};
+		  max-width: 100%;
 		  overflow: visible;
 		}
 

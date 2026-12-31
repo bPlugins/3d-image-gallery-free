@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import Watermark from "./Watermark";
+import EmptyAlbum from "./EmptyAlbum";
 import cssSafeAttributes from "../../utils/cssSafeAttributes";
 import { isSafeHttpUrl, safeNavigate } from "../../utils/safeNav";
 import shareLink from "../../utils/shareLink";
@@ -500,10 +501,11 @@ const Gallery = ({
     setPopupImgIndex(((newIndex % total) + total) % total);
   }, []);
 
-  // An item without a photo has nothing to show in the lightbox.
+  // An item without a photo has nothing to show in the lightbox. Photos behind
+  // Load More are in it too, as in the Polaroid style.
   const lightboxItems = useMemo(
-    () => displayedItems.filter((item) => item?.images?.length > 0),
-    [displayedItems],
+    () => visibleItems.filter((item) => item?.images?.length > 0),
+    [visibleItems],
   );
 
   const navigateItem = useCallback(
@@ -732,6 +734,7 @@ const Gallery = ({
           );
         })}
       </div>
+      <EmptyAlbum activeAlbum={activeAlbum} count={visibleItems.length} />
       {enableLoadMore && visibleCount < visibleItems.length && (
         <div
           style={{

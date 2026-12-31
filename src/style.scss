@@ -894,6 +894,16 @@ $primaryColor: #146ef5;
   }
 }
 
+.wp-block-bigb-image-gallery .bigb-empty-album {
+  margin: 24px 0;
+  text-align: center;
+  opacity: 0.7;
+}
+
+// In the lightbox the arrows and dots sit in the bottom right corner.
+.wp-block-bigb-image-gallery .bigb-popup .bigbWatermark--bottom-right {
+  bottom: 76px;
+}
 
 /* Keyboard focus ring (IG-008). :focus-visible only, so mouse and touch users
    see no change. Covers every clickable gallery card, the filter and load-more
