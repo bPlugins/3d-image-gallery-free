@@ -38,7 +38,7 @@
     "@dnd-kit/utilities": "3.2.2",
     "date-fns": "^4.4.0",
     "immer": "^11.2.26",
-    "lucide-react": "^1.96.0",
+    "lucide-react": "^1.97.0",
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {

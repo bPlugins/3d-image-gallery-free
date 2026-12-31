@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 import { InspectorControls, BlockControls } from "@wordpress/block-editor";
 import {
@@ -32,6 +33,15 @@ const Settings = ({
   const { gallery = [], styleSl } = attributes;
   const undoStep = useUndoStep();
 
+  // A photo clicked in the preview opens the General tab, where its settings are.
+  const openTab = useRef("");
+  const [tabsKey, setTabsKey] = useState(0);
+  useEffect(() => {
+    if (photoClicks && openTab.current === "style") setTabsKey((key) => key + 1);
+  }, [photoClicks]);
+  // The last click the sidebar has scrolled to, so a tab change does not scroll again.
+  const shownClick = useRef(0);
+
   const props = {
     attributes,
     setAttributes,
@@ -41,6 +51,7 @@ const Settings = ({
     activePhoto,
     setActivePhoto,
     photoClicks,
+    shownClick,
   };
 
   // Add new gallery item
@@ -81,15 +92,14 @@ const Settings = ({
     <>
       <InspectorControls>
         <TabPanel
+          key={tabsKey}
           className="bigb-bPlTabPanel bigbInspector"
           activeClass="bigb-activeTab"
           tabs={generalStyleTabs}>
-          {(tab) => (
-            <>
-              {"general" === tab.name && <General {...props} />}
-              {"style" === tab.name && <Style {...props} />}
-            </>
-          )}
+          {(tab) => {
+            openTab.current = tab.name;
+            return "general" === tab.name ? <General {...props} /> : <Style {...props} />;
+          }}
         </TabPanel>
       </InspectorControls>
 

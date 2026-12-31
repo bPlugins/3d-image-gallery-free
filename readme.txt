@@ -224,7 +224,7 @@ The dashboard pages make no requests on their own: the plans and features on the
 This plugin uses the following third-party libraries. Their license texts are in `assets/licenses.txt` and `assets/fonts/OFL.txt`.
 
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `assets/fonts` for the plugin's admin screens, so the dashboard makes no request to Google).
-* [Lucide](https://lucide.dev) icons via lucide-react 1.96.0 - ISC License (bundled in the block scripts, used in the lightbox).
+* [Lucide](https://lucide.dev) icons via lucide-react 1.97.0 - ISC License (bundled in the block scripts, used in the lightbox).
 * [date-fns](https://github.com/date-fns/date-fns) 4.4.0 - MIT License (bundled in the block editor script, used to show image dates).
 * Sample photos - WordPress Photo Directory, CC0: [city](https://wordpress.org/photos/photo/5586a9e729/), [coffee](https://wordpress.org/photos/photo/3996acf821/), [autumn](https://wordpress.org/photos/photo/1506b11743/), [bicycle](https://wordpress.org/photos/photo/9446786923/), [colorful](https://wordpress.org/photos/photo/9446af3b5c/), [beach](https://wordpress.org/photos/photo/6866b0fad1/) (ship with the plugin, source in `src/assets/demo`; shown in the editor as the samples of a new Polaroid gallery).
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
@@ -290,7 +290,7 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: The keyboard focus is visible on the filter buttons.
 * Tweak: Photos saved without a Media Library id are looked up with one query per gallery.
 * Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in the editor too.
-* Fix: The lightbox item has its own id, so no id appears twice on the page.
+* Fix: Gallery items and the lightbox item have their own ids, so no id appears twice on the page. Custom CSS for ids like `#galleryItem-0` no longer works; the class names still do.
 * Tweak: Gallery posts no longer show in the site search.
 * Fix: The uninstall setting says that your galleries are kept.
 * Tweak: The upgrade link on the Welcome tab no longer shows a crown icon.
@@ -357,7 +357,9 @@ This plugin uses the following third-party libraries. Their license texts are in
 * Fix: On right-to-left sites the lightbox counter shows the numbers in the right order.
 * Fix: The free plugin no longer turns itself off when the Pro folder was deleted by hand.
 * Fix: With data removal on, uninstall also cleans up when several plugins are deleted at once, or while a plugin of another author has the text domain image-gallery.
-* Tweak: Every box and button of the block sidebar has a name for screen readers, and the dashboard texts are easier to read.
+* Tweak: The boxes and buttons in the panels of the block sidebar have names for screen readers, and the dashboard texts are easier to read.
+* Fix: Without JavaScript the photos stay inside the page.
+* Fix: An album with "&" in its name can no longer be added twice.
 
 = 2.4.5 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

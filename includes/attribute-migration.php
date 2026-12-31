@@ -308,7 +308,7 @@ function bigb_free_render_seo_fallback($attributes) {
             $alt = '' !== $image['title'] ? $image['title'] : $image['caption'];
         }
         printf(
-            '<figure class="bigb-seo-image"><img src="%s" alt="%s" loading="lazy" />%s</figure>',
+            '<figure class="bigb-seo-image"><img src="%s" alt="%s" loading="lazy" style="max-width:100%%;height:auto" />%s</figure>',
             esc_url($image['url']),
             strtr(esc_attr($alt), $brackets), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by esc_attr(), then brackets become entities.
             '' !== $image['caption']

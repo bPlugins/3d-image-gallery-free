@@ -58,7 +58,7 @@ if ( $bigb_pro_active ) {
 	} );
 
 	// Says why the plugin is not active. Shown once, on the request that switches it off.
-	add_action( 'admin_notices', static function () use ( &$bigb_just_activated ) {
+	$bigb_off_notice = static function () use ( &$bigb_just_activated ) {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
@@ -66,17 +66,21 @@ if ( $bigb_pro_active ) {
 			? __( 'Image Gallery Block was not activated because another version of it is already active.', '3d-image-gallery' )
 			: __( 'Image Gallery Block was turned off because another version of it is already active.', '3d-image-gallery' );
 		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
-	} );
+	};
+	add_action( 'admin_notices', $bigb_off_notice );
+	add_action( 'network_admin_notices', $bigb_off_notice );
 	return;
 }
 
 	// A copy in another folder has loaded first. Two cannot run together, so this one stays idle.
 	if ( defined( 'BIGB_PLUGIN_VERSION' ) ) {
-		add_action( 'admin_notices', static function () {
-			if ( 'plugins' === get_current_screen()->id && current_user_can( 'activate_plugins' ) ) {
+		$bigb_two_copies_notice = static function () {
+			if ( in_array( get_current_screen()->id, array( 'plugins', 'plugins-network' ), true ) && current_user_can( 'activate_plugins' ) ) {
 				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Two copies of Image Gallery Block are active, so only one of them runs. Please deactivate the copy you do not need.', '3d-image-gallery' ) . '</p></div>';
 			}
-		} );
+		};
+		add_action( 'admin_notices', $bigb_two_copies_notice );
+		add_action( 'network_admin_notices', $bigb_two_copies_notice );
 		return;
 	}
 

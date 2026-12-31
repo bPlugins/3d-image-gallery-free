@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T11:02:32+00:00\n"
+"POT-Creation-Date: 2026-12-31T03:27:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -361,7 +361,7 @@ msgstr ""
 msgid "Image Gallery Block was turned off because another version of it is already active."
 msgstr ""
 
-#: index.php:77
+#: index.php:79
 msgid "Two copies of Image Gallery Block are active, so only one of them runs. Please deactivate the copy you do not need."
 msgstr ""
 
@@ -646,7 +646,7 @@ msgid "Fix: Polaroid galleries made with 2.4.5 show the plugin's demo photos in 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Fix: The lightbox item has its own id, so no id appears twice on the page."
+msgid "Fix: Gallery items and the lightbox item have their own ids, so no id appears twice on the page. Custom CSS for ids like #galleryItem-0 no longer works; the class names still do."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -914,7 +914,15 @@ msgid "Fix: With data removal on, uninstall also cleans up when several plugins 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Tweak: Every box and button of the block sidebar has a name for screen readers, and the dashboard texts are easier to read."
+msgid "Tweak: The boxes and buttons in the panels of the block sidebar have names for screen readers, and the dashboard texts are easier to read."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Without JavaScript the photos stay inside the page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: An album with \"&\" in its name can no longer be added twice."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3130,7 +3138,7 @@ msgid "Yes. You can request a refund within 14 days of a full-price purchase if 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Upgrade to Pro and get every feature, future updates, and priority support."
+msgid "Upgrade to Pro for six more layouts, the Media Highlights block and priority support."
 msgstr ""
 
 #: build/admin/dashboard.js

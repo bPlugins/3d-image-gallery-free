@@ -20,7 +20,7 @@ const REPLACEMENTS = {
 	"14 days money back": "14-day refund policy",
 	"Risk-free purchase": "For full-price purchases",
 	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
-	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
+	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro for six more layouts, the Media Highlights block and priority support.",
 	"Upgrade or downgrade any time.": "You can move to a bigger plan any time.",
 	// This plugin has no docs page yet, so the guide links open its FAQ.
 	"'https://bplugins.com/docs/'": "'https://wordpress.org/plugins/3d-image-gallery/#faq'",
@@ -101,6 +101,8 @@ const prefixClasses = (source) => {
 	};
 	traverse(parse(out, { sourceType: 'module', plugins: ['jsx'] }), {
 		JSXAttribute: ({ node }) => /classname$/i.test(node.name.name) && visit(node.value),
+		// className = 'iconButton' in the props of a component.
+		AssignmentPattern: ({ node }) => node.left.name === 'className' && visit(node.right),
 		VariableDeclarator: ({ node }) => node.id.name === 'cls' && node.init?.type === 'TemplateLiteral' && visit(node.init),
 	});
 	return edits

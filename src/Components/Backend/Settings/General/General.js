@@ -64,6 +64,7 @@ const General = ({
   activePhoto,
   setActivePhoto,
   photoClicks,
+  shownClick,
 }) => {
   const {
     gallery = [],
@@ -99,7 +100,8 @@ const General = ({
   // A photo clicked in the preview comes into view in the sidebar.
   const photosPanel = useRef(null);
   useEffect(() => {
-    if (!photoClicks) return;
+    if (photoClicks === shownClick.current) return;
+    shownClick.current = photoClicks;
     photosPanel.current
       ?.querySelector(".bigb-bPlItemsPanel")
       ?.children[activePhoto]?.scrollIntoView({ block: "start" });
@@ -107,7 +109,8 @@ const General = ({
 
   const addAlbum = () => {
     const trimmed = (newAlbumName || "").trim();
-    if (!trimmed || albums.includes(trimmed)) return;
+    // "R&D" can be saved as "R&amp;D".
+    if (!trimmed || albums.some((name) => decodeText(name) === trimmed)) return;
     undoStep(() => setAttributes({ albums: [...albums, trimmed] }));
     setNewAlbumName("");
   };
@@ -561,15 +564,16 @@ const General = ({
                       size="small"
                       icon="arrow-up-alt2"
                       label={__("Previous item", "3d-image-gallery")}
-                      disabled={activeIndex === 0}
-                      onClick={() => setActiveIndex(activeIndex - 1)}
+                      // Unlike disabled, this keeps the keyboard focus on the button.
+                      aria-disabled={activeIndex === 0}
+                      onClick={() => activeIndex > 0 && setActiveIndex(activeIndex - 1)}
                     />
                     <Button
                       size="small"
                       icon="arrow-down-alt2"
                       label={__("Next item", "3d-image-gallery")}
-                      disabled={activeIndex === gallery.length - 1}
-                      onClick={() => setActiveIndex(activeIndex + 1)}
+                      aria-disabled={activeIndex === gallery.length - 1}
+                      onClick={() => activeIndex < gallery.length - 1 && setActiveIndex(activeIndex + 1)}
                     />
                   </div>
 
