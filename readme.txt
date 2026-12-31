@@ -195,11 +195,11 @@ The non-minified source code for this plugin is available on our public reposito
 
 This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is in the `src/` directory of the GitHub repository; it is not in the plugin zip.
 
-The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1, commit 93af000). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1, commit 0d99103). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
 1. Clone the plugin repository: https://github.com/bPlugins/3d-image-gallery-free and check out the tag of the version you want, for example `git checkout v2.4.6`. The code of older releases is in these commits: 2.4.5 `67f85cf`, 2.4.4 tag `v2.4.4`, 2.4.3 `708f10e`, 2.4.1 tag `v2.4.1`, 2.4.0 `604201f`, 2.3.0 `6699b25` (2.4.0 and 2.3.0 differ only in the header of `index.php` and in `readme.txt`). The wordpress.org SVN tags 1.0.7, 2.0.0, 2.0.1, 2.0.2, 2.2.10, 2.2.11, 2.3.0, 2.4.0 and 2.4.5 were changed after they were first added; the commits named here match their final state. Version 2.4.2 and the versions before 2.3.0 have no exact commit in the repository; the tag `v2.2.11` differs from the released 2.2.11
-2. Clone bpl-tools next to it, check out that commit with `git checkout 93af000`, and run `npm install` in the `bpl-tools` folder
+2. Clone bpl-tools next to it, check out that commit with `git checkout 0d99103`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 

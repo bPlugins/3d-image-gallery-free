@@ -70,17 +70,6 @@ const dropUnusedBplStyles = {
   },
 };
 
-// The build leaves out the first icon of the upgrade link (scripts/wording-loader.js), so
-// the outlined arrow comes first and must not get that icon's filled look.
-const keepUpgradeArrowOutlined = {
-  postcssPlugin: "keep-upgrade-arrow-outlined",
-  Rule(rule) {
-    if (rule.selector.endsWith(".ghostBtn svg:first-child")) {
-      rule.walkDecls(/^(fill|stroke)$/, (decl) => decl.remove());
-    }
-  },
-};
-
 // Shared bpl-tools names get this plugin's prefix, or the rules would also style other
 // plugins that use the library. scripts/wording-loader.js renames them in the scripts.
 const prefixSharedNames = {
@@ -126,7 +115,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, keepUpgradeArrowOutlined, prefixSharedNames],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, prefixSharedNames],
       },
     },
   };
