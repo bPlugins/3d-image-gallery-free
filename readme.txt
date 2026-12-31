@@ -1,4 +1,4 @@
-=== Image Gallery Block ===
+=== Image Gallery Block – Showcase Photos in Stunning Responsive Grids ===
 Contributors: bplugins, himur98, abuhayat
 Tags: gallery, image gallery, photo gallery, portfolio, lightbox
 Tested up to: 7.2
@@ -242,7 +242,7 @@ This plugin uses the following third-party libraries and icons. Their license te
 
 == Changelog ==
 
-= 2.4.6 - 20 December 2026 =
+= 2.4.6 - 31 December 2026 =
 * Fix: A broken card value in a gallery no longer stops the page from loading.
 * Fix: A broken card value no longer stops the block from opening in the editor.
 * Security: Text typed into block markup can no longer add its own CSS to the page.
