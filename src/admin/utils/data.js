@@ -51,7 +51,17 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
       {
-        version: "2.4.6 - 20 Dec 26",
+        version: "2.4.7",
+        type: "update",
+        list: [
+          __("Fix: Polaroid cards wider than 300px keep their width again. Cards in several columns no longer overlap.", "3d-image-gallery"),
+          __("Fix: New cards no longer show \"Title 1\" and \"Subtitle 1\" to visitors, and the names in the editor can be translated.", "3d-image-gallery"),
+          __("Fix: A photo without a title and subtitle no longer shows an empty box on hover.", "3d-image-gallery"),
+          __("Fix: The lightbox watermark sits at the corner again when the gallery has one photo.", "3d-image-gallery"),
+        ],
+      },
+      {
+        version: "2.4.6 - 31 Dec 26",
         type: "update",
         list: [
           __("Fix: A broken card value in a gallery no longer stops the page from loading.", "3d-image-gallery"),

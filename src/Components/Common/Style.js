@@ -90,6 +90,10 @@ const Style = ({ attributes: savedAttributes, clientId: rawId }) => {
   const isTabletDateMarginSet =
     date?.margin?.tablet && tabletDateMargin !== "8px 0px 8px 0px";
 
+  // A Polaroid card wider than 300px widens its column.
+  const cardColumn = (size) =>
+    /^[\d.]+(px|r?em|v[wh])$/.test(size || "") ? `max(300px, ${size})` : "300px";
+
   // Polaroid layout
   const polaroidMainBlockSl = `${mainSl} .bigbImageGallery.${styleClass(styleSl)} .bigb-polaroid-gallery`;
   const polaroidWrapperSl = `${polaroidMainBlockSl} .bigb-polaroid-wrapper`;
@@ -210,7 +214,7 @@ ${polaroidContainerSl}{
 		}
 			
 		${polaroidWrapperSl} {
-		  grid-template-columns: repeat(${columns?.desktop}, minmax(0, 300px));
+		  grid-template-columns: repeat(${columns?.desktop}, minmax(0, ${cardColumn(width?.desktop)}));
 		  gap: ${cardGap?.desktop};
 		}
 
@@ -266,7 +270,7 @@ ${tabBreakpoint}{
 			}
 
 			${polaroidWrapperSl} {
-			  grid-template-columns: repeat(${columns?.tablet}, minmax(0, 300px));
+			  grid-template-columns: repeat(${columns?.tablet}, minmax(0, ${cardColumn(width?.tablet || width?.desktop)}));
 			  gap: ${cardGap?.tablet};
 			}
 
@@ -300,7 +304,7 @@ ${tabBreakpoint}{
 			}
 
 			${polaroidWrapperSl} {
-			  grid-template-columns: repeat(${columns?.mobile}, minmax(0, 300px));
+			  grid-template-columns: repeat(${columns?.mobile}, minmax(0, ${cardColumn(width?.mobile || width?.tablet || width?.desktop)}));
 			  gap: ${cardGap?.mobile};
 			}
 

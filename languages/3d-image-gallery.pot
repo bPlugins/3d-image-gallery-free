@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T07:12:10+00:00\n"
+"POT-Creation-Date: 2026-12-31T08:58:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: 3d-image-gallery\n"
@@ -451,6 +451,22 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "The Image Gallery Block Plugin for WordPress allows you to create beautifully designed and interactive image galleries directly within your content. With grid and Polaroid layouts, a lightbox and album filters, this plugin helps you present your images in a visually engaging way, making it easier to capture your audience's attention and enhance your message."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: Polaroid cards wider than 300px keep their width again. Cards in several columns no longer overlap."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: New cards no longer show \"Title 1\" and \"Subtitle 1\" to visitors, and the names in the editor can be translated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: A photo without a title and subtitle no longer shows an empty box on hover."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fix: The lightbox watermark sits at the corner again when the gallery has one photo."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2026,6 +2042,16 @@ msgstr ""
 
 #: build/admin/dashboard.js build/index.js build/view.js
 msgid "All"
+msgstr ""
+
+#. translators: %d: number of the card in the gallery
+#: build/index.js
+msgid "Title %d"
+msgstr ""
+
+#. translators: %d: number of the card in the gallery
+#: build/index.js
+msgid "Subtitle %d"
 msgstr ""
 
 #: build/index.js

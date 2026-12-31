@@ -59,8 +59,8 @@ const Settings = ({
     const newGallery = [
       ...gallery,
       {
-        title: `Title ${gallery.length + 1}`,
-        subtitle: `Subtitle ${gallery.length + 1}`,
+        title: "",
+        subtitle: "",
         images: [],
         colors: {
           color: "#fff",

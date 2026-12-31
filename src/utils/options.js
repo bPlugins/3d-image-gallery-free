@@ -368,8 +368,8 @@ export const styleItems = {
 export const galleryAttr = [
   {
     id: 1,
-    title: "Title 1",
-    subtitle: "Subtitle 1",
+    title: "",
+    subtitle: "",
     images: [],
     colors: {
       color: "#fff",
@@ -384,8 +384,8 @@ export const galleryAttr = [
   },
   {
     id: 2,
-    title: "Title 2",
-    subtitle: "Subtitle 2",
+    title: "",
+    subtitle: "",
     images: [],
     colors: {
       color: "#fff",
@@ -400,8 +400,8 @@ export const galleryAttr = [
   },
   {
     id: 3,
-    title: "Title 3",
-    subtitle: "Subtitle 3",
+    title: "",
+    subtitle: "",
     images: [],
     colors: {
       color: "#fff",

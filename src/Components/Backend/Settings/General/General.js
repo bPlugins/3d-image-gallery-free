@@ -53,6 +53,7 @@ import {
 } from "../../../../utils/imageModel";
 import { lookupAttachmentMetaDebounced } from "../../../../utils/attachmentLookup";
 import decodeText from "../../../../utils/decodeText";
+import { titleHint, subtitleHint } from "../../../../utils/cardNames";
 import convertPxEm from "../../../../utils/convertPxEm";
 import useUndoStep, { isListChange } from "../../../../utils/useUndoStep";
 
@@ -142,8 +143,8 @@ const General = ({
     const newGallery = [
       ...gallery,
       {
-        title: `Title ${gallery.length + 1}`,
-        subtitle: `Subtitle ${gallery.length + 1}`,
+        title: "",
+        subtitle: "",
         images: [],
         colors: {
           color: "#fff",
@@ -168,9 +169,8 @@ const General = ({
     const items = Array.isArray(media) ? media : [media];
     if (!items.length) return;
 
-    const startCount = gallery.length;
-    const newItems = items.map((item, i) => ({
-      title: item?.title || `Title ${startCount + i + 1}`,
+    const newItems = items.map((item) => ({
+      title: item?.title || "",
       subtitle: "",
       images: [item?.url],
       imageMeta: [metaFromMedia(item)],
@@ -673,12 +673,14 @@ const General = ({
 
                   <TextControl
                     label={__("Title", "3d-image-gallery")}
+                    placeholder={titleHint(activeIndex)}
                     value={decodeText(title)}
                     onChange={(val) => updateGallery("title", val)}
                   />
 
                   <TextControl
                     label={__("Subtitle", "3d-image-gallery")}
+                    placeholder={subtitleHint(activeIndex)}
                     value={decodeText(subtitle)}
                     onChange={(val) => updateGallery("subtitle", val)}
                   />

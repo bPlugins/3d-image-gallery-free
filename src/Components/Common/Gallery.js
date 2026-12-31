@@ -726,10 +726,12 @@ const Gallery = ({
                 location="gallery"
               />
               {item?.images?.length > 0 && <GalleryLoader />}
-              <GalleryHeader
-                title={item?.title || ""}
-                subtitle={item?.subtitle || ""}
-              />
+              {(item?.title || item?.subtitle) && (
+                <GalleryHeader
+                  title={item?.title || ""}
+                  subtitle={item?.subtitle || ""}
+                />
+              )}
             </div>
           );
         })}

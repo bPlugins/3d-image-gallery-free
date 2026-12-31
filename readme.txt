@@ -242,6 +242,12 @@ This plugin uses the following third-party libraries and icons. Their license te
 
 == Changelog ==
 
+= 2.4.7 =
+* Fix: Polaroid cards wider than 300px keep their width again. Cards in several columns no longer overlap.
+* Fix: New cards no longer show "Title 1" and "Subtitle 1" to visitors, and the names in the editor can be translated.
+* Fix: A photo without a title and subtitle no longer shows an empty box on hover.
+* Fix: The lightbox watermark sits at the corner again when the gallery has one photo.
+
 = 2.4.6 - 31 December 2026 =
 * Fix: A broken card value in a gallery no longer stops the page from loading.
 * Fix: A broken card value no longer stops the block from opening in the editor.

@@ -20,6 +20,8 @@ import { hasHiddenSamples } from "../../utils/samples";
 import { metaFromMedia } from "../../utils/imageModel";
 import cleanAttributes from "../../utils/cleanAttributes";
 import { decodeDeep } from "../../utils/decodeText";
+import { isEmptyShell } from "../../utils/styleSwitch";
+import { titleHint, subtitleHint } from "../../utils/cardNames";
 import {
   migrateStyleOneAttributes,
   needsMigration,
@@ -42,7 +44,11 @@ const Edit = (props) => {
     const decoded = decodeDeep(attributes);
     return {
       ...decoded,
-      gallery: withBundledDemoImages(decoded.gallery || []),
+      gallery: withBundledDemoImages(decoded.gallery || []).map((item, i) =>
+        attributes.hideSamples && isEmptyShell(item)
+          ? { ...item, title: item.title || titleHint(i), subtitle: item.subtitle || subtitleHint(i) }
+          : item,
+      ),
       imagesData: withBundledDemoImages(decoded.imagesData),
       styles: withBundledDemoImages(decoded.styles),
     };
@@ -96,6 +102,18 @@ const Edit = (props) => {
     }
   }, [clientId, cId, hasDuplicateId]);
 
+  // Sample cards start with the English names of block.json. Clear them, so a card that
+  // gets a photo does not show them to visitors. Galleries from before 2.4.6 stay as they are.
+  useEffect(() => {
+    const isNamedShell = (item) => isEmptyShell(item) && (item?.title || item?.subtitle);
+    if (attributes.hideSamples && gallery.some(isNamedShell)) {
+      markNotPersistent?.();
+      setAttributes({
+        gallery: gallery.map((item) => (isNamedShell(item) ? { ...item, title: "", subtitle: "" } : item)),
+      });
+    }
+  }, []); // Run only once on mount
+
   // Migrate old blocks to the new structure.
   useEffect(() => {
     if (needsMigration(savedAttributes)) {
@@ -129,8 +147,8 @@ const Edit = (props) => {
   const bulkAddFromPlaceholder = (media) => {
     const items = Array.isArray(media) ? media : [media];
     if (!items.length) return;
-    const newItems = items.map((item, i) => ({
-      title: item?.title || `Title ${i + 1}`,
+    const newItems = items.map((item) => ({
+      title: item?.title || "",
       subtitle: "",
       images: [item?.url],
       imageMeta: [metaFromMedia(item)],
@@ -144,8 +162,8 @@ const Edit = (props) => {
 
   const addSingleFromPlaceholder = () => {
     const newItem = {
-      title: "Title 1",
-      subtitle: "Subtitle 1",
+      title: "",
+      subtitle: "",
       images: [],
       colors: { color: "#fff", bgType: "solid", bg: "#505a64d9" },
       btnColors: { color: "#fff", bgType: "solid", bg: "#000a1480" },
